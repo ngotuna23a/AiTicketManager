@@ -1,0 +1,160 @@
+# Final Owner Approval Handoff
+
+## Latest follow-up — authorized Git delivery
+
+Owner requested staged commits and push to `https://github.com/ngotuna23a/AiTicketManager.git`, then explicitly said continue after a workspace-credit approval failure. Approval checks now work normally; no bypass. Local main has new grouped commits:66d0394 design, be7b4d1 backend,23273fb frontend,8681778 tests. Evidence/handoff commit and push verification pending; see GIT_DELIVERY.md. Origin configured to the requested initially empty repository. Actual .env/DB/artifacts stay ignored/local, no credentials read. Source/design still matches the final independent-review snapshot; no code or Owner data changes. Earlier unborn-HEAD/no-push statements below are historical, not current Git state.
+
+**Latest task: Module Enhancement & Product Polish — COMPLETE.** GO WITH CONDITIONS; selected scope PASS.69 tests (32 unit/37 integration, all44 earlier cases retained), TypeScript/build/OpenAPI PASS;10 baseline+11 enhancement Chrome groups PASS,0 JS exceptions.2/2 independent review/fix rounds done;3 findings resolved, none remaining identified in scope. No .env/credential access, new dependency, DB schema/index change or Live API in this task. **STOP at Final Owner Approval Gate.** Read MODULE_ENHANCEMENT_PLAN.md and MODULE_ENHANCEMENT_REPORT.md. Earlier sections below are historical and may refer to retired process IDs/snapshots.
+
+## Current enhancement delivery — authoritative
+
+- Main UI: http://127.0.0.1:5173, API: http://127.0.0.1:8000, Swagger:/docs. New backend PID24500/session73886 replaced only our original process26876; frontend dev session42025 remains. Runtime **MOCK**, attempts1, existing `backend/demo-smoke.db` preserved.
+- Owner24 demo Tickets unchanged: total/status/priority and full-response fingerprint identical before/after restart (`fef77bc11bc6acf5b30fb62e8ac6ccda4e8690734ccedf74e13ab412c81855e2`). Default app shows24 total,10 rows/page,25% resolution. Do not run empty-DB smoke or clear this database.
+- Isolated test pair: frontend5175/session97111 → API8002/PID27176/session79010, database artifacts/module-enhancement-smoke.db. Fixtures cleaned after successful runs, empty. Older audit pair5174/8001 is historical; use5173 for delivered Owner demo.
+- Final source/design snapshot: docs/MODULE_REVIEW_FIX_SNAPSHOT.json,56 files, digest `eeedc6bc11b3e787dea84831e43b11234d26e3e8b389b9a2265aae0101d196ee`. Reviewer independently69 testsPASS in6.73s and checked corrected UI3/03 page-size and stale-error recovery. Source/design unchanged after review; README/evidence/handoff finalized afterward.
+- Delivered: search/category/status/priority filters,4 stable sorts, optional page/page_size with array+metadata headers; derived dashboard KPIs/bars; toasts/read cancellation/refresh/stale404 fixes; opt-in max2 transient HTTP/transport retry, default1/no fallback. All9 valid status transitions and existing native delete confirmation/HITL preserved.
+- Optional persisted reasoning/suggested resolution deferred to avoid a DB/API migration within4h target. Live prompt-injection resistance, new live workflow, production/load/exhaustive accessibility remain NOT VERIFIED. No unresolved selected-scope FAIL/BLOCKED item.
+- Git main/unborn HEAD, project files untracked; no commit/push/publish. A credits-related automatic-approval failure temporarily blocked one patch batch; after Owner said continue the action passed normal review and completed, no bypass.
+
+Restart main demo if sessions expired (PowerShell in backend; does not load actual .env):
+
+```powershell
+$env:AI_MODE = 'mock'
+$env:AI_MAX_ATTEMPTS = '1'
+$env:DATABASE_URL = 'sqlite:///./demo-smoke.db'
+$env:FRONTEND_ORIGIN = 'http://127.0.0.1:5173'
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Frontend cwd: `npm run dev`. Backend tests: `..\.venv\Scripts\python.exe -m pytest -q`; frontend build: `npm run build`. UI scripts require EMPTY isolated mock DB: set SMOKE_API_URL=http://127.0.0.1:8002 and SMOKE_FRONTEND_URL=http://127.0.0.1:5175 then run scripts/ui_smoke.py and scripts/enhancement_ui_smoke.py from root with .venv Python. No further Live API without explicit authorization; actual .env kept private/unmodified.
+
+Date: 2026-12-06 (Asia/Bangkok). Feasibility: **GO WITH CONDITIONS**, installation condition resolved by Owner approval. Final: **PASS (Offline MVP)** after Owner-requested final hardening. Phases0–6 and final hardening complete. **STOP at Final Owner Approval Gate.**
+
+## Workspace and Git
+
+- Project: `D:\AI-Ticket-Management`.
+- Branch: `main`, unborn HEAD (no commits). No remotes/push/merge/tag/release/publication performed.
+- Working tree: untracked `.gitignore`, `AGENTS.md`, original `AI_TICKET_MANAGEMENT_PLAN.md`, `README.md`, `backend/`, `frontend/`, `docs/`, `scripts/`. Original Owner plan preserved unchanged. Runtime artifacts ignored.
+- Git initialized under sandbox identity; escalated Git can report dubious ownership. Use command-scoped `git -c safe.directory=D:/AI-Ticket-Management status --short --branch`; no global Git safety setting changed.
+- Environment: Windows, Python 3.13.9, Node 26.14.0, npm 11.21.3, Git 2.54.0.windows.1. Local venv/node_modules installed with Owner permission.
+
+## Completed deliverables
+
+- FEASIBILITY.md, requirements.md (INVEST/GWT/traceability), uiux.md (IA/hierarchy/three wireframes/forms/states).
+- architecture.md C1/C2/C3 + folder map, erd.md + dictionary, canonical openapi.yaml 3.0.3, class-diagram.md, three sequence-diagrams.md flows; design gate preceded implementation.
+- FastAPI/SQLAlchemy/SQLite three-tier backend: seven operations, idempotent category seed, FK enforcement, safe errors, local CORS, UTC DTOs, strict input/output, atomic classification stale guard.
+- React/TypeScript/Vite three screens, forms, filters, dashboard, loading/empty/error/success, explicit provider mode, Gemini external-provider notice, delete confirmation, responsive CSS.
+- Deterministic offline MockClassifier; configurable GeminiClassifier, finite timeout, no tools, one SDK attempt, strict result validation, controlled config/provider errors; no silent fallback.
+- Tests, exact direct/resolved dependency locks, safe .env.example templates, .gitignore, README setup/demo/CV bullets, TEST_REPORT.md, REVIEW.md, SHA-256 manifests, actual-app synthetic screenshots.
+- FINAL_REVIEW_REPORT.md classifies PASS/FAIL/NOT VERIFIED; GEMINI_LIVE_SETUP.md gives masked local key entry and cleanup without sharing keys through chat. No Live API was called.
+- Hardened NUL validation, tiny positive timeout rounding and fixed Gemini Developer API/backend selection; pytest9.0.3 patches known tmpdir advisory; key-file ignore patterns added. Design documents and traceability reconciled with actual DTOs/tests.
+
+## Final verification
+
+| Check | Result |
+|---|---|
+| Full backend suite | 44 PASS (22 unit,22 integration),0 failed/skipped; latest2.22s |
+| Dependencies | pip check: No broken requirements found |
+| Known advisories | OSV57 pinned Python packages0 findings after fix; npm audit0 vulnerabilities |
+| OpenAPI | 3.0.3 validator PASS, runtime route/schema/status/payload drift checks PASS |
+| Frontend | strict TypeScript check + Vite production build PASS |
+| Real UI | Chrome headless, 10 workflow checks PASS, zero JS exceptions; desktop/mobile screenshots inspected |
+| Swagger | canonical contract rendered, all seven operations visible |
+| Gemini | fake client + actual SDK MockTransport PASS; live NOT VERIFIED |
+| Independent review | Prior2/2 rounds cover earlier41-test snapshot; latest hardening self-reviewed, new independent review NOT VERIFIED |
+
+Current source/config/lock/OpenAPI manifest: `docs/FINAL_REVIEW_SNAPSHOT.json`,44 files, digest `93a936a124bb987a1fca35df5eeb13671669a96a40eedcefb67bf13602c87dab`. No source changes after this snapshot; documentation finalized afterward. Prior independent manifests/findings retained in REVIEW.md and superseded for current code by final self-review evidence.
+
+## Running local demo
+
+- Latest hardened frontend: http://127.0.0.1:5174 (exec session69938), using VITE_API_BASE_URL=http://127.0.0.1:8001.
+- Latest backend: http://127.0.0.1:8001, Swagger http://127.0.0.1:8001/docs (PID20884, exec session90219), AI_MODE=mock, FRONTEND_ORIGIN=http://127.0.0.1:5174, DATABASE_URL=sqlite:///D:/AI-Ticket-Management/artifacts/final-hardening-smoke.db, access log disabled. Its synthetic test Ticket was removed by smoke; no Owner database touched.
+- Prior8000/5173 demo remains untouched. Backend8000 still has the earlier code loaded; restart it before using those default ports to review current hardening. Normal startup uses tickets.db unless DATABASE_URL is set.
+- Headless Chrome closed after smoke; audit servers left running for Owner review. Process/session IDs may expire. Standard startup commands below use default ports; alternate audit startup uses8001/5174 as described in FINAL_REVIEW_REPORT.md.
+
+## Exact commands (PowerShell)
+
+From project root, only if reconstructing the environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.lock.txt
+Set-Location frontend
+npm ci
+```
+
+Backend, terminal 1:
+
+```powershell
+Set-Location D:\AI-Ticket-Management\backend
+$env:AI_MODE = 'mock'
+$env:DATABASE_URL = 'sqlite:///./demo-smoke.db'
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Frontend, terminal 2:
+
+```powershell
+Set-Location D:\AI-Ticket-Management\frontend
+npm run dev
+```
+
+Verification:
+
+```powershell
+Set-Location D:\AI-Ticket-Management\backend
+..\.venv\Scripts\python.exe -m pytest -q
+..\.venv\Scripts\python.exe -m pip check
+Set-Location ..\frontend
+npm run build
+Set-Location ..
+.\.venv\Scripts\python.exe scripts/ui_smoke.py
+```
+
+For the currently running audit pair instead of default smoke ports:
+
+```powershell
+$env:SMOKE_FRONTEND_URL = 'http://127.0.0.1:5174'
+$env:SMOKE_API_URL = 'http://127.0.0.1:8001'
+.\.venv\Scripts\python.exe scripts/ui_smoke.py
+.\.venv\Scripts\python.exe scripts/audit_dependencies.py
+```
+
+UI smoke requires installed Chrome, free debug port9223, matching API/frontend URLs and an EMPTY isolated mock DB. Never use an Owner database. Defaults8000/5173 can be overridden as above. If interrupted leaving its test record, use a fresh isolated DB rather than deleting/resetting an Owner DB. Ignored audit artifacts: artifacts/; synthetic screenshots: docs/screenshots/.
+
+## Owner review and remaining gates
+
+1. Dashboard → Tickets → Create with synthetic invoice/urgent text.
+2. Filter OPEN/MEDIUM → detail → Classify; observe Mock/Demo and saved summary/category/priority.
+3. Edit description/status; observe cleared summary and updated dashboard.
+4. Test Delete cancel/confirm; inspect Swagger, design docs and README CV bullets.
+
+No unresolved offline FAIL/blocker or mandatory pending implementation. Review FINAL_REVIEW_REPORT.md before approval. Live Gemini remains NOT VERIFIED and needs separate explicit Owner permission, safe local key configuration and a verified model; follow GEMINI_LIVE_SETUP.md and never send a key through chat. Push/publication/release/production approval remain separate gates. **Do not auto-continue beyond Final Owner Approval Gate.**
+
+Environment caveat: sandbox startup and browser/node_repl helpers failed with `setup refresh had errors`; approved escalated commands and installed Chrome headless fallback worked. No extra browser dependency installed. Swagger CDN needs network; mock app works offline after dependency install. No actual .env/credential file read or modified; safe templates created.
+
+Review limits: local single-user demo; no auth/migration/pagination/cloud, live AI, load/performance tests, independent penetration test, measured coverage percentage or exhaustive accessibility testing. Limited source/known-advisory security audit completed; absence of matches is not an absolute security guarantee. No production readiness or real AI accuracy claim.
+
+## Owner follow-up: .env convenience
+
+- Owner chose Gemini and requested local .env convenience. Created backend/.env from safe .env.example only when absent; template has blank key/model and mock mode. Did not read it back or overwrite any existing credential file. Owner must edit it privately; never send the key through chat.
+- Use a fresh PowerShell terminal in backend cwd and run the --env-file .env command above. Existing terminal variables override file values; the earlier explicit `$env:AI_MODE='mock'` in demo instructions also overrides a Gemini file setting. Choose mock explicitly for automated/smoke testing; for manual live review, follow GEMINI_LIVE_SETUP.md and obtain separate approval first.
+- App still reads process env. Uvicorn injects the file before import; no automatic dotenv load in source and no Live API during startup. python-dotenv1.2.4 was already installed/locked and is now a direct requirement. No new installation needed.
+- FINAL_REVIEW_SNAPSHOT.json and its digest predate this follow-up (requirements.txt and docs changed); they must not be claimed as the current exact snapshot. Prior full-suite evidence remains historical. Targeted verification PASS: temporary non-secret env-file loaded by Uvicorn, existing process variable precedence retained, app import succeeded; python-dotenv1.2.4 installed/locked; pip check PASS; backend/.env Git-ignored. Actual backend/.env was not read. No full suite rerun for this documentation/CLI-only follow-up.
+- Gate remains Final Owner Approval. No Live API, commit/push/publish authorized by creating a blank local config.
+
+## Latest follow-up: Owner-authorized live key check
+
+- Owner filled the local key/model and requested verification. Loaded only for the private check process; never printed key/model values, file contents or raw provider responses. Did not modify .env or touch Owner Tickets/DB.
+- Configuration presence PASS; persistent AI_MODE is not set to gemini. Tell Owner to set AI_MODE=gemini locally and restart backend with --env-file .env; do not edit/read back their credential file without a specific request.
+- Fixed newly observed real API400: SDK included unsupported additional_properties when deriving response_schema from strict Pydantic DTO. Adapter now sends explicit minimal provider Schema (category/priority enums, required summary); strict local DTO still rejects extra/invalid fields, long/blank/NUL summary. No API contract/architecture change.
+- `..\.venv\Scripts\python.exe -m pytest -q` from backend:44 passed in2.19s. Actual-SDK offline wire test asserts required fields/enums and absence of both additional_properties/additionalProperties in provider responseSchema.
+- Live evidence: three rejected schema diagnostics; a post-fix API/TestClient+temporary DB attempt returned safe503; final direct Gemini adapter call succeeded with synthetic invoice input (BILLING/LOW, valid summary). No real customer data sent. Key/model authentication and one live adapter call PASS; live API persistence/UI/full quality/quota reliability NOT VERIFIED. Do not infer cause of the earlier503.
+- No key/model identifiers persisted. Prior snapshot manifests predate this adapter/test change. See TEST_REPORT and README for updated limited live status. Stop at Final Owner Approval Gate; no further automatic live calls, commit/push/publish.
+
+## Latest runtime data: demo Tickets
+
+- Owner requested ready-made demo Tickets, then an expanded dataset. Main API http://127.0.0.1:8000 now has24 synthetic [Demo] records, IDs1–24. Original6 preserved unchanged;18 added in the latest request. Use http://127.0.0.1:5173/tickets (the separate5174 audit UI points to a different backend/DB).
+- Topics include checkout/API failures, mobile layout, invoices/refunds, account access/profile, report export/search/timestamps and general suggestions/help. Manual categories cover TECHNICAL/BILLING/ACCOUNT/OTHER; latest counters verified OPEN10/IN_PROGRESS8/RESOLVED6 and LOW6/MEDIUM12/HIGH6 (total24).
+- Metadata/summary left null,0 AI calls. Mode reported MOCK when seeded. No source/schema change or permanent auto-seed; no previous records overwritten. API reads and counters verified, no test-suite rerun needed for runtime demo-data creation.
+- Default8000 database is no longer empty: do not run the empty-database UI smoke against it or reset it. Use a fresh isolated mock DB for future automated browser tests. No .env/credentials touched.
