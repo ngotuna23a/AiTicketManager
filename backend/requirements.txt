@@ -1,0 +1,11 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+python-dotenv==1.2.4
+SQLAlchemy==2.0.43
+pydantic==2.12.5
+google-genai==3.7.0
+PyYAML==6.0.3
+httpx==0.28.1
+httpx2==2.18.0
+pytest==9.0.3
+openapi-spec-validator==0.9.0
