@@ -1,0 +1,94 @@
+# Progress
+
+**Git delivery follow-up:** Owner authorized commit/push to ngotuna23a/AiTicketManager. Four local deliverable-group commits created (design/backend/frontend/tests), evidence/handoff commit next; push verification pending. See GIT_DELIVERY.md. Earlier no-commit/no-push statements are historical task gates, superseded only for this authorized Git delivery.
+
+**Latest task: Module Enhancement & Product Polish — DONE, selected scope PASS (GO WITH CONDITIONS).**69 tests/TypeScript/build/OpenAPI and21 browser workflow groups PASS;2 independent review/fix rounds complete.24 demo records preserved exactly. Optional persisted AI reasoning/resolution deferred, no Live API or schema/new dependency changes. **STOP at Final Owner Approval Gate.** Earlier phase entries below are historical.
+
+| Phase | Status | Files / decisions / verification | Next |
+|---|---|---|---|
+| 0 | DONE | Full plan read; environment inspected; FEASIBILITY.md; AGENTS.md; .gitignore; local Git initialized; GO WITH CONDITIONS | permission + requirements |
+| 1 | DONE | requirements.md: 7 stories, GWT, each INVEST dimension, BR/NFR and traceability; reviewed against baseline | Phase 2 |
+| 2 | DONE | uiux.md: IA → hierarchy → 3 wireframes + form/state matrix → accessible responsive UX; routes match stories | Phase 3 |
+| 3 | DONE | C1/C2/C3 + tree; ERD/dictionary; canonical openapi.yaml 3.0.3; class diagram; 3 sequence diagrams; design traceability reviewed before implementation; validator pending | Phase 4 |
+| 4 | DONE | backend 3-tier + SQLite seed/FK + strict DTOs, 7 operations, guarded classify, mock/Gemini; frontend 3 screens/forms/typed client/CSS; isolated unit/API tests alongside implementation; dependencies installed | Phase 5 verification/fixes |
+| 5 | DONE | 39 tests PASS; TypeScript/build PASS; OpenAPI validator + drift PASS; Chrome headless 10 UI checks + Swagger PASS, screenshots visually inspected; TEST_REPORT.md; initial failures fixed | Phase 6 independent review/hardening |
+| 6 | DONE | 2/2 independent review rounds; Medium ID overflow fixed; final 32-file source snapshot verified; 41 tests PASS (independent 2.52s); final Chrome10 checks PASS; README/locks/review packet/DoD/handoff complete | STOP: Local Delivery / Owner Review Gate |
+
+No live AI, push, release, or publish authorized. Owner approved local dependency installation and continuing all Phases. Registry metadata and venv creation verified. Sandbox process setup later failed; escalated project commands work.
+
+Phase 3 decisions: grouped entities.py, schemas/tickets.py and ai/classifiers.py; shared dependencies.py/errors.py; no empty hooks or CategoryRepository. Runtime mode extension avoids an eighth product endpoint. Architecture/scope unchanged.
+
+## Final status — PASS (Offline MVP)
+
+- Phases 0–6 completed in order. No architecture/scope deviation; small technical decisions documented above and in architecture.md.
+- Latest final hardening verification: 44 tests (22 unit +22 integration), zero failures/skips; TypeScript/Vite build; OAS3.0.3 validation/drift; real Chrome desktop/mobile/error/CRUD/mock/Swagger smoke all PASS.
+- Independent review 2/2 complete; R-01 Medium fixed; no remaining Critical/High/Medium identified in performed scope. See REVIEW.md and source manifests.
+- All required design docs, backend/frontend, safe env templates, exact/resolved dependencies, tests/report, screenshots, README and HANDOFF delivered.
+- Current mode MOCK. Live Gemini NOT VERIFIED, no live calls made. No production readiness assertion. No commit/push/tag/release/merge/publication performed.
+- Prior demo8000/5173 was left untouched. Latest hardened source is running separately at http://127.0.0.1:5174 and http://127.0.0.1:8001/docs using an isolated audit database.
+
+## Final Delivery Hardening — DONE
+
+- Owner explicitly requested further hardening after Local Delivery. Current stop point supersedes the earlier gate: **Final Owner Approval Gate**.
+- Read AGENTS/PLAN/PROGRESS/HANDOFF/TEST_REPORT; reconciled INVEST/IA/UI/C4/ERD/UML/API/source/tests and English README/CV evidence.
+- Fixed NUL validation500s (user422 / AI502), submillisecond timeout0, and implicit SDK backend/base-URL overrides. Canonical OpenAPI and regression tests updated.
+- Patched pytest9.0.3 under existing local dependency authorization; saved resolved lock. OSV57 packages0 findings, npm audit0 vulnerabilities, pip check PASS, targeted secret scan0 matches. Broadened key-file ignore patterns; no actual credential file opened/modified.
+- Updated requirements.md, uiux.md, architecture.md, erd.md, class-diagram.md, README.md, TEST_REPORT.md. New FINAL_REVIEW_REPORT.md, FINAL_REVIEW_SNAPSHOT.json, GEMINI_LIVE_SETUP.md and reproducible scripts/audit_dependencies.py; smoke script supports separate URL overrides.
+- Tests44 PASS in2.22s, build PASS, actual Chrome10 checks PASS on separate8001/5174 servers. No scope/stack/architecture change, live API call, commit/push/publish.
+- New source self-reviewed; prior independent review remains historical. Live key/model/quota/network and production security remain NOT VERIFIED. No unresolved FAIL found in offline scope. **STOP for Owner approval.**
+
+## Owner follow-up — local .env convenience
+
+- Owner retained Gemini and requested convenient local key entry. Created backend/.env from safe template only if absent; any existing .env remains unread/unchanged. Key/model blank, mock default; .env is Git-ignored.
+- Uvicorn --env-file .env loads configuration before app import; process env still takes precedence. Declared already-installed python-dotenv1.2.4 directly, lock unchanged. Updated README and GEMINI_LIVE_SETUP; no architecture or AI-call behavior change.
+- Targeted verification PASS: Uvicorn env-file loading from temporary non-secret fixture, process precedence and app import; python-dotenv installed/locked, pip check clean and actual backend/.env Git-ignored. Actual credential file not read; no full-suite rerun needed for CLI/docs-only change.
+- No key requested/read, no live call or Git publication. Current follow-up verification is in HANDOFF; earlier FINAL_REVIEW_SNAPSHOT remains a historical pre-follow-up snapshot.
+
+## Owner-requested Gemini key check
+
+- Owner explicitly requested checking the key they entered. Loaded config privately in the check process; no key/model value, credential contents or raw provider payload recorded. No .env modification or Owner Ticket/database access.
+- Key/model present; Gemini mode not selected in .env. Tested Gemini adapter explicitly in the isolated check process without changing persistent mode.
+- Found real provider schema incompatibility: Pydantic extra=forbid was serialized to unsupported additional_properties in response_schema (HTTP400). Fixed adapter to send a minimal supported provider Schema and retain strict ClassificationResult validation locally. Added actual SDK wire-payload regression assertions.
+- Automated suite after fix:44 PASS in2.19s (offline). Three schema-rejected attempts, one post-fix API-on-temporary-DB check returned safe503, final direct live adapter check PASS with synthetic invoice input: BILLING/LOW and valid summary. No retry loop; no claim that transient503 cause is known.
+- Live connectivity/authentication/structured adapter result PASS for this one configured key/model case. Live API persistence/UI remains NOT VERIFIED (the isolated API attempt did not succeed); original mock tests remain PASS. Owner must set AI_MODE=gemini and restart with --env-file .env to use live mode in the app.
+- Current delivery remains at Final Owner Approval Gate; no push/publish. Other live calls require a new task/approval.
+
+## Owner-requested demo Tickets
+
+- Created6 synthetic [Demo] Tickets (IDs1–6) through the main local API8000, without modifying prior records or adding permanent seed code.
+- Verified GET persistence and dashboard: OPEN3 / IN_PROGRESS2 / RESOLVED1; LOW2 / MEDIUM2 / HIGH2. All4 categories represented, assigned manually through PATCH.
+- No AI calls; summary/source/classified_at remain null so Owner can demonstrate classification. Backend8000 reported MOCK at creation time. UI for these records: http://127.0.0.1:5173/tickets.
+
+## Expanded demo dataset
+
+- Owner requested a fuller-looking workspace. Added18 more synthetic [Demo] Tickets (IDs7–24) via main API8000; total24. Original6 records verified unchanged.
+- Verified dashboard totals: OPEN10 / IN_PROGRESS8 / RESOLVED6; LOW6 / MEDIUM12 / HIGH6. Topics vary across all4 fixed categories; no real customer data or new product features.
+- Manual metadata only; no classify requests/AI calls. GET persistence, preservation of existing records and stats sums checked. Runtime data only, no application code or tests changed.
+
+## Module Enhancement — Assessment and Design DONE
+
+- New Owner brief accepted; GO WITH CONDITIONS. Baseline44 regression tests PASS, current API/UI inspected read-only,24 demo records preserved. MODULE_ENHANCEMENT_PLAN.md contains Impact/Effort/Risk ranking,225m+15m budget and compatibility design before source edits.
+- Selected additive search/category/sort/optional pagination, derived dashboard KPIs/bars, toasts/stale-detail fixes and opt-in bounded AI retries. Existing default list body/status policy/delete confirmation/HITL remain. Optional reasoning/resolution deferred to avoid DB/API migration. No Live API or new dependency.
+- Next: implementation → tests → at most2 independent review/fix rounds → Final Owner Approval Gate.
+
+## Module Enhancement — Implementation/Testing DONE, Review next
+
+- Added backward-compatible search/category/sort/pagination queries + headers/CORS, shared repository predicates/count, opt-in transient SDK retry1/2 and tests. No DB schema/index change.
+- Added useResource/Toast presentation helpers; enhanced3 pages with pager/search controls, derived resolution/high KPI/status bars, safe flash notices and stale404 fixes. Responsive table visually checked; retained working native confirmation and category/priority HITL.
+-67 tests PASS (44 original retained +23 new), TypeScript/build PASS, baseline10 and enhancement9 Chrome workflow groups PASS; no Live API. OSV57 packages0/npm0/pip check PASS; isolated EXPLAIN documents scan/sort, no unproven index change.
+- Design requirements/C4/ERD/OpenAPI/Class/Sequence updated. See MODULE_ENHANCEMENT_REPORT.md. Next: exact snapshot independent review (max2 rounds) and fixes/final verification.
+
+## Module Enhancement — Review/Fix/Delivery DONE
+
+| Phase | Status | Final evidence |
+|---|---|---|
+| Assessment/design | DONE | MODULE_ENHANCEMENT_PLAN.md: Impact/Effort/Risk,225m+15m target, additive contract design before source edits |
+| Implementation | DONE | Existing3 modules enhanced, no new module/schema/index/dependency; default Ticket[] preserved |
+| Technical quality/security | DONE | Reused read hook/toast/filter predicates, temp2000-row EXPLAIN reviewed; OSV57 pins0/npm0/pip check PASS; secret scan72 text files0 matches, no credentials opened |
+| Verification/review/fix | DONE |69 testsPASS (all44 baseline retained), TypeScript/build PASS,10 baseline+11 enhancement Chrome groups PASS;2 independent rounds,3 findings fixed |
+| Delivery | DONE | README/CV/design/TEST_REPORT/REPORT/HANDOFF updated, current local main app verified with24 preserved demo records; Final Owner Approval Gate |
+
+- Round1 independent67 PASS/3 findings (Medium stale AI error, Low custom page_size UI, Low retry transport documentation); all fixed with browser/SDK regressions. Round2 independent69 PASS in6.73s,0 JS exceptions, no unresolved Critical/High/Medium/Low found.
+- Final reviewed source/design: MODULE_REVIEW_FIX_SNAPSHOT.json56 files, digest eeedc6bc11b3e787dea84831e43b11234d26e3e8b389b9a2265aae0101d196ee. No source/design changes afterward; delivery docs outside snapshot finalized later.
+- Current app http://127.0.0.1:5173 / API8000 (backend PID24500/session73886) serves enhanced code in MOCK. Before/after24-record fingerprint identical;10 rows per page and25% resolution verified read-only. Separate test pair5175/8002 remains isolated/empty after fixture cleanup.
+- No Live API/commit/push/publish. Reasoning/suggested resolution persistence optional/deferred; adversarial Live AI, exhaustive accessibility/load testing and production readiness NOT VERIFIED. No mandatory blocker or FAIL remains in selected scope.

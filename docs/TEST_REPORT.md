@@ -1,0 +1,88 @@
+# Test report
+
+Date: 2026-12-06. Environment: Windows, Python 3.13.9 (.venv), Node 26.14.0, npm 11.21.3. All automated tests use mock/fake AI; **no live Gemini request in automated tests**. Later Owner-authorized manual live checks are recorded separately below.
+
+Latest run: Module Enhancement completed implementation/testing; see MODULE_ENHANCEMENT_REPORT.md. Earlier Phase5/6/hardening results below are historical evidence. No Live API in the enhancement task.
+
+Final status: selected enhancement scope PASS after2 independent rounds;69 tests and21 browser workflow groups PASS. Current evidence below supersedes historical sections.
+
+Current enhancement evidence:32 unit/37 integration; implementer69 PASS in7.36s, independent final69 PASS in6.73s. Browser original10 + enhanced11 groups PASS (mock/isolated DB), TypeScript/build PASS. All44 original regression cases retained. Review findings and fixes are in MODULE_ENHANCEMENT_REPORT.md, final56-file source/design digest in MODULE_REVIEW_FIX_SNAPSHOT.json. No Live API or schema/dependency changes in this task. Primary8000/5173 restarted on the same existing demo DB;24-record full-response fingerprint unchanged, resolution25% and10-row page verified read-only.
+
+## Executed checks
+
+| Type | Command / evidence | Result |
+|---|---|---|
+| Unit | backend cwd: `..\.venv\Scripts\python.exe -m pytest -q` includes tests/unit | 32 PASS |
+| Integration/API | same full suite, tests/integration | 37 PASS |
+| Full suite | backend cwd: `..\.venv\Scripts\python.exe -m pytest -q` | **69 passed in7.36s**, independent69 PASS in6.73s;0 failed/skipped (all44 baseline retained) |
+| OpenAPI | three contract tests in full suite: openapi-spec-validator 0.9.0 + OAS30Validator | 3.0.3 valid, routes/operationIds/parameters/DTO fields/enums/lengths/statuses/actual response shapes match |
+| Frontend | frontend cwd: `npm run build` | TypeScript + Vite production build PASS,25 modules |
+| Lint | no lint configuration introduced | NOT CONFIGURED; TypeScript strict check used |
+| Real UI smoke | root cwd: scripts/ui_smoke.py + enhancement_ui_smoke.py | **10 original +11 enhancement groups PASS**, zero JS exceptions |
+| Swagger browser | same UI smoke, `/docs` | all 7 operations rendered from canonical `/openapi.json`; screenshot inspected |
+| Gemini adapter | unit fake client/actual SDK MockTransport tests | PASS; no tools, default1/optional2 transient-only attempts, finite timeout |
+| Gemini live | later Owner-requested key check, one successful synthetic direct adapter call | Limited adapter PASS; API persistence/UI NOT VERIFIED |
+| Python advisories | root: `.\.venv\Scripts\python.exe scripts/audit_dependencies.py` | 57 pinned packages checked, 0 findings after pytest9.0.3 fix |
+| npm advisories | frontend: `npm audit --json --package-lock-only` | 0 vulnerabilities |
+
+## Coverage of behavior (not a measured coverage percentage)
+
+- CRUD defaults, trim, required/unknown/null fields, lengths, enums, missing/invalid IDs, stable list ordering and individual/combined filters.
+- PATCH omission/null, data preservation, metadata invalidation, delete 204 no body, empty/nonempty stats.
+- Strict AI result validation, deterministic mock, safe timeout/upstream/config errors, unchanged record on errors, classification source/time persistence.
+- Atomic stale-update 409 and deletion 404; no transaction held across AI; SQLite FK, seed idempotence and rollback.
+- CORS restriction, sanitized internal errors, canonical contract validation/drift and actual JSON payload validation.
+
+## Browser evidence
+
+The browser tools and node_repl helper failed initialization (`sandbox setup refresh had errors`) even after reset. Used installed Chrome headless with an isolated profile, local CDP WebSocket and the existing websockets dependency instead; no extra browser package installed.
+
+Backend was explicitly `AI_MODE=mock`, `DATABASE_URL=sqlite:///./demo-smoke.db`, no access log, bound to 127.0.0.1:8000. Frontend at 127.0.0.1:5173. This is separate from normal tickets.db and every pytest temporary DB.
+
+Verified: empty dashboard/list → create → deep-linked detail → combined filters → classify Mock/Demo → offline network error retains displayed record → retry → edit clears old AI metadata → actual dashboard counts → mobile 390px viewport → delete cancel/confirm → missing Ticket → rendered Swagger. Desktop 1280x900 and mobile screenshots inspected visually. `artifacts/ui-smoke.json` contains machine-readable results (ignored artifact); public synthetic screenshots retained in `docs/screenshots/`.
+
+Screenshots: [dashboard](screenshots/dashboard.png), [mobile](screenshots/dashboard-mobile.png), [classification](screenshots/ticket-classified.png), [AI error](screenshots/classification-error.png), [empty](screenshots/dashboard-empty.png), [Swagger](screenshots/swagger.png).
+
+The smoke driver initially timed out waiting for native confirmation, after completing create/classify/edit/dashboard. Fixed CDP dialog event handling and reran the entire flow successfully. Only its own known synthetic record was cleaned up; no Owner database touched.
+
+## Findings corrected during Phase 5
+
+1. Dependency resolver rejected Pydantic 2.12.4 with google-genai 3.7.0: pin 2.12.5; isolated install succeeded.
+2. Canonical spec path pointed one parent too high: fixed before UI verification; regression contract tests PASS.
+3. TypeScript 7 required side-effect CSS types: added Vite client declaration; build PASS.
+4. SQLAlchemy SQL parameter logging is hidden to avoid accidental Ticket payload disclosure in DB diagnostics.
+
+## Phase 6 review/fix verification
+
+- Pre-fix rerun after hide_parameters: 39 passed in 2.94s; `python -m pip check`: No broken requirements found.
+- Independent reviewer: snapshot matched, 39 passed in 2.37s. Found one Medium identifier overflow; no Critical/High. See REVIEW.md.
+- Fixed signed64 ID upper bound in Path/response DTO/OpenAPI. New regression checks GET/PATCH/DELETE/classify above max =>422, valid max missing =>404.
+- Added actual google-genai client + httpx2.MockTransport test: request serialization and structured response parsing, exactly one intercepted request, no network.
+- Final full suite: **41 passed in 2.25s**. Frontend source unchanged since successful TypeScript/build; no unnecessary rebuild.
+- Restarted backend on final source (PID 26876) with the same isolated mock DB. Entire Chrome smoke rerun: **10 checks PASS**, zero JS exceptions, Swagger seven operations rendered. Screenshot artifacts refreshed from that run.
+- .gitignore verified: real env files, venv, node_modules, dist, demo DB and artifacts ignored; safe .env.example templates retained. No secret literal or raw provider logging found in targeted source review.
+
+Limits: no live provider, load/performance tests, independent penetration test, exhaustive accessibility/assistive-technology testing, or production readiness claim. Final hardening adds a limited source/known-advisory security audit below. Swagger CDN assets need network; mock app itself does not after installation.
+
+## Final Delivery Hardening rerun
+
+- pytest upgraded8.4.2 →9.0.3 in project venv to fix known tmpdir advisory; direct/lock/installed versions aligned. No system packages changed.
+- New regression: tiny positive AI timeout remains >=1ms. Actual SDK MockTransport regression now also sets ambient backend/base-URL overrides and asserts the intended Gemini Developer API host.
+- NUL user text previously caused500, now422 before persistence; NUL AI summary now502, prior record preserved. Canonical OpenAPI regex rejects NUL too; validators checked with real instances.
+- Entire suite: **44 PASS in2.22s**; pip check PASS. TypeScript/Vite build rerun PASS,23 modules. No lint configured.
+- Full real Chrome smoke rerun: **10 checks PASS**,0 JS exceptions, Swagger seven operations visible; mobile/Swagger screenshots visually rechecked. Backend8001 uses only artifacts/final-hardening-smoke.db and mock; frontend5174 configured for8001. Original8000/5173 app and DB untouched.
+- Commands: root `SMOKE_FRONTEND_URL=http://127.0.0.1:5174`, `SMOKE_API_URL=http://127.0.0.1:8001` process variables, then `.\.venv\Scripts\python.exe scripts/ui_smoke.py`. Default smoke URLs remain5173/8000.
+- OSV audit of57 resolved Python dependencies initially returned two aliases for one pytest advisory; after fix0 findings. npm audit0. Redacted pattern-based source/docs/template scan0 secret matches; actual credential files deliberately not opened.
+- Current hardening changes are self-reviewed; independent review applies to the earlier41-test snapshot only. No new independent review, live Gemini or production verification claimed.
+
+## Owner follow-up — convenient .env
+
+Owner requested local .env convenience. Created safe backend/.env only if absent (blank key/model, mock default), without reading it back; existing credentials would be preserved. Updated startup docs to Uvicorn --env-file .env and declared already-installed/locked python-dotenv1.2.4 directly. Temporary non-secret env-file loading, process-variable precedence and app import PASS; pip check PASS; actual backend/.env ignore verified. No real credential file read, no Live API, no full-suite rerun for this CLI/docs-only change. Earlier44-test/build/browser evidence remains historical.
+
+## Owner-requested live Gemini key check (latest)
+
+Owner explicitly asked to verify their configured key. Config was loaded privately, with only presence booleans and safe diagnostics returned; no key/model values/file contents retained. Persistent mode is not Gemini; no credential file modified.
+
+Three synthetic live attempts exposed HTTP400 schema incompatibility: response_schema contained unsupported additional_properties from the strict Pydantic DTO. Changed only the provider schema to an explicit supported subset; local strict output validation is unchanged. Actual SDK wire regression checks fields/enums and absence of unsupported additional-properties keys. All44 offline tests PASS in2.19s.
+
+One post-fix isolated API/TestClient check returned503 (no conclusion about its provider cause). Final direct adapter live request PASS: category BILLING, priority LOW, valid synthetic invoice summary. This verifies this key/model can authenticate and produce validated structured output for one case. No Owner Ticket or PII sent, no Owner database touched. Live persistence/UI/failure recovery/quota reliability/quality evaluation remain NOT VERIFIED. No more automatic live calls; Owner should set AI_MODE=gemini locally and restart before manual UI review.
