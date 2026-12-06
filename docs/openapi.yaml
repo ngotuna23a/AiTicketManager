@@ -1,0 +1,506 @@
+openapi: 3.0.3
+info:
+  title: AI Ticket Management API
+  version: 0.1.0
+  description: Local single-user demo. Validation occurs after trimming text; errors
+    are sanitized. Mock by default. No authentication.
+servers:
+- url: http://127.0.0.1:8000
+x-ai-mode: MOCK
+paths:
+  /tickets:
+    post:
+      operationId: create_ticket
+      summary: create ticket
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketCreate'
+    get:
+      operationId: list_tickets
+      summary: list tickets
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ticket'
+          headers:
+            X-Total-Count:
+              description: Filtered total Present only when pagination requested.
+              schema:
+                type: integer
+                minimum: 0
+            X-Page:
+              description: Effective page Present only when pagination requested.
+              schema:
+                type: integer
+                minimum: 1
+            X-Page-Size:
+              description: Effective page size Present only when pagination requested.
+              schema:
+                type: integer
+                minimum: 1
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Status'
+      - name: priority
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Priority'
+      - name: q
+        in: query
+        required: false
+        description: Trimmed literal substring of title/description; ASCII case-insensitive
+          with SQLite; wildcards escaped.
+        schema:
+          type: string
+          maxLength: 200
+          pattern: ^[^\u0000]*$
+      - name: category
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/CategoryCode'
+      - name: sort
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/SortOrder'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+        description: Page number; defaults to1 when only page_size is supplied.
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Page size; defaults to10 when only page is supplied.
+      description: Default remains an unpaginated newest-first Ticket array. Optional
+        literal search, category filter and stable sort combine with status/priority.
+        Providing page or page_size enables pagination (defaults 1/10); the body remains
+        an array and metadata is returned in headers.
+  /tickets/{id}:
+    get:
+      operationId: get_ticket
+      summary: get ticket
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '404':
+          description: Ticket not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - &id001
+        name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 9223372036854775807
+        description: Positive Ticket identifier
+    patch:
+      operationId: update_ticket
+      summary: update ticket
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '404':
+          description: Ticket not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketPatch'
+      parameters:
+      - *id001
+    delete:
+      operationId: delete_ticket
+      summary: delete ticket
+      responses:
+        '204':
+          description: Success
+        '404':
+          description: Ticket not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - *id001
+  /tickets/{id}/classify:
+    post:
+      operationId: classify_ticket
+      summary: classify ticket
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '404':
+          description: Ticket not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Ticket changed while classifying
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Invalid AI output or upstream error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: AI provider unavailable or misconfigured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: AI timeout
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - *id001
+  /dashboard/stats:
+    get:
+      operationId: dashboard_stats
+      summary: dashboard stats
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stats'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Status:
+      type: string
+      enum: &id007
+      - OPEN
+      - IN_PROGRESS
+      - RESOLVED
+    Priority:
+      type: string
+      enum: &id008
+      - LOW
+      - MEDIUM
+      - HIGH
+    CategoryCode:
+      type: string
+      enum:
+      - TECHNICAL
+      - BILLING
+      - ACCOUNT
+      - OTHER
+    TicketCreate:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      - description
+      properties:
+        title: &id002
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^(?![\s\S]*\u0000)[\s\S]*\S[\s\S]*$
+        description: &id003
+          type: string
+          minLength: 1
+          maxLength: 2000
+          pattern: ^(?![\s\S]*\u0000)[\s\S]*\S[\s\S]*$
+      example:
+        title: Demo invoice question
+        description: Synthetic invoice total needs clarification.
+    TicketPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        title: *id002
+        description: *id003
+        status: &id004
+          $ref: '#/components/schemas/Status'
+        priority: &id005
+          $ref: '#/components/schemas/Priority'
+        category: &id006
+          type: string
+          nullable: true
+          enum:
+          - TECHNICAL
+          - BILLING
+          - ACCOUNT
+          - OTHER
+          - null
+      description: Only supplied fields change. Null clears category only. Text changes
+        invalidate summary and AI metadata.
+      example:
+        status: IN_PROGRESS
+        category: null
+    Ticket:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - title
+      - description
+      - status
+      - priority
+      - category
+      - summary
+      - classification_source
+      - classified_at
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          maximum: 9223372036854775807
+        title: *id002
+        description: *id003
+        status: *id004
+        priority: *id005
+        category: *id006
+        summary:
+          type: string
+          minLength: 1
+          maxLength: 300
+          pattern: ^(?![\s\S]*\u0000)[\s\S]*\S[\s\S]*$
+          nullable: true
+        classification_source:
+          type: string
+          nullable: true
+          enum:
+          - MOCK
+          - GEMINI
+          - null
+        classified_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      example:
+        id: 1
+        title: Demo invoice question
+        description: Synthetic invoice total needs clarification.
+        status: OPEN
+        priority: MEDIUM
+        category: null
+        summary: null
+        classification_source: null
+        classified_at: null
+        created_at: '2026-12-06T00:00:00Z'
+        updated_at: '2026-12-06T00:00:00Z'
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required:
+          - code
+          - message
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+      example:
+        error:
+          code: NOT_FOUND
+          message: Ticket not found.
+    Stats:
+      type: object
+      additionalProperties: false
+      required:
+      - total
+      - by_status
+      - by_priority
+      properties:
+        total:
+          type: integer
+          minimum: 0
+        by_status:
+          type: object
+          additionalProperties: false
+          required: *id007
+          properties:
+            OPEN:
+              type: integer
+              minimum: 0
+            IN_PROGRESS:
+              type: integer
+              minimum: 0
+            RESOLVED:
+              type: integer
+              minimum: 0
+        by_priority:
+          type: object
+          additionalProperties: false
+          required: *id008
+          properties:
+            LOW:
+              type: integer
+              minimum: 0
+            MEDIUM:
+              type: integer
+              minimum: 0
+            HIGH:
+              type: integer
+              minimum: 0
+      example:
+        total: 0
+        by_status:
+          OPEN: 0
+          IN_PROGRESS: 0
+          RESOLVED: 0
+        by_priority:
+          LOW: 0
+          MEDIUM: 0
+          HIGH: 0
+    SortOrder:
+      type: string
+      enum:
+      - newest
+      - oldest
+      - priority
+      - updated
+      default: newest
