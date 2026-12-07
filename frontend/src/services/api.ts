@@ -1,4 +1,5 @@
 import type { Mode, Stats, Ticket, TicketCreate, TicketPage, TicketPatch } from '../types/ticket';
+import { parseTicketJSON, ticketId } from './ticketId';
 
 const base = (import.meta as ImportMeta & { env: Record<string, string> }).env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 
@@ -20,7 +21,13 @@ async function requestResponse<T>(path: string, options?: RequestInit): Promise<
     const payload = await response.json().catch(() => null);
     throw new ApiError(payload?.error?.message || `Request failed (${response.status}).`, response.status);
   }
-  return { data: response.status === 204 ? undefined as T : await response.json() as T, response };
+  if (response.status === 204) return { data: undefined as T, response };
+  const text = await response.text();
+  try {
+    return { data: (path.startsWith('/tickets') ? parseTicketJSON(text) : JSON.parse(text)) as T, response };
+  } catch {
+    throw new ApiError('Cannot read ticket data safely. Retry with a current browser.');
+  }
 }
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
@@ -38,11 +45,11 @@ export const api = {
     if (![total, page, pageSize].every(Number.isSafeInteger) || total < 0 || page < 1 || pageSize < 1) throw new ApiError('Invalid pagination metadata. Please retry.');
     return { tickets: data, total, page, pageSize };
   },
-  get: (id: number, signal?: AbortSignal) => request<Ticket>(`/tickets/${id}`, { signal }),
+  get: (id: string, signal?: AbortSignal) => request<Ticket>(`/tickets/${ticketId(id)}`, { signal }),
   create: (data: TicketCreate) => request<Ticket>('/tickets', { method: 'POST', body: JSON.stringify(data) }),
-  update: (id: number, data: TicketPatch) => request<Ticket>(`/tickets/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
-  remove: (id: number) => request<void>(`/tickets/${id}`, { method: 'DELETE' }),
-  classify: (id: number) => request<Ticket>(`/tickets/${id}/classify`, { method: 'POST' }),
+  update: (id: string, data: TicketPatch) => request<Ticket>(`/tickets/${ticketId(id)}`, { method: 'PATCH', body: JSON.stringify(data) }),
+  remove: (id: string) => request<void>(`/tickets/${ticketId(id)}`, { method: 'DELETE' }),
+  classify: (id: string) => request<Ticket>(`/tickets/${ticketId(id)}/classify`, { method: 'POST' }),
   mode: async (signal?: AbortSignal): Promise<Mode> => {
     const spec = await request<{ 'x-ai-mode': string }>('/openapi.json', { signal });
     return spec['x-ai-mode'] === 'MOCK' || spec['x-ai-mode'] === 'GEMINI' ? spec['x-ai-mode'] : 'UNAVAILABLE';

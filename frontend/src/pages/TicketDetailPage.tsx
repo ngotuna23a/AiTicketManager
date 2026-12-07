@@ -5,7 +5,7 @@ import { useResource } from '../hooks/useResource';
 import { api, message } from '../services/api';
 import { label, modeLabel } from '../types/ticket';
 
-export function TicketDetailPage({ id }: { id: number }) {
+export function TicketDetailPage({ id }: { id: string }) {
   const record = useResource(signal => api.get(id, signal), [id], false);
   const provider = useResource(signal => api.mode(signal), [], false);
   const ticket = record.data;
