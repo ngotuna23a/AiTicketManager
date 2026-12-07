@@ -1,3 +1,86 @@
+# External Final Review Handoff — owner-approved delivery
+
+Owner accepted the documented residuals and approved the14-file RV-05/08/09 commit,
+feature-branch push and offline CI. Feature Freeze: no new algorithm/features,
+dataset edits, dependencies or API/schema changes in this publication step.
+
+- Required baseline:13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4; branch:
+  fix/v1.0.0-portfolio-hardening. Main must remain3785a23d89017122ba52dcf525c1989dff0f6f07.
+- Whitelist and final checks are in FINAL_AI_QUALITY_REPORT.md; all14 paths relate
+  directly to remediation/tests/evaluation/docs. Source/data hashes and secret scan
+  PASS before staging. Confirmed GitHub noreply used for author and committer.
+- Baseline24/24 all metrics is known-sample performance. Holdout16/24 Category,
+  14/24 Priority,10/24 Joint,14 wrong-label cases and3 HIGH→MEDIUM misses remain
+  visible and accepted. No general100%, LLM or Gemini quality claim.
+- Recorded local tests119 backend+5 frontend,lint/TS/build,32 UI groups PASS;
+  coverage95.83%. Hosted CI for the new exact tip must be verified after push.
+- Report: https://github.com/ngotuna23a/AiTicketManager/blob/fix/v1.0.0-portfolio-hardening/docs/FINAL_AI_QUALITY_REPORT.md
+- Evidence: https://github.com/ngotuna23a/AiTicketManager/blob/fix/v1.0.0-portfolio-hardening/docs/FINAL_AI_QUALITY_EVIDENCE.json
+
+This handoff is frozen before its single delivery commit/push. Exact tip SHA,
+local=remote, clean-tree/ahead-behind and hosted CI result are reported after push
+in the final delivery response/Actions. No extra commit is planned to embed its
+own SHA. Demo runtime/process details below are historical readiness notes and
+are not restarted or probed against Owner data during Git delivery.
+
+**STOP at External Final Review Gate.** No main merge, migration, force push,
+history rewrite, tag/release or Live call. Previous local approval gates below are
+archived; Owner's latest explicit delivery approval governs this step.
+
+---
+## Archived local remediation / demo handoff
+
+# AI Quality Remediation Handoff — 2026-12-07
+
+Owner-requested review demo now running: UI http://127.0.0.1:5179,
+Swagger http://127.0.0.1:8006/docs. MOCK mode, new separate
+backend/portfolio-review-20261207.db with24 synthetic Tickets; no Live calls or
+existing DB changes. Keep that file/DATABASE_URL/backend cwd to retain review
+edits across restarts. Runtime sessions: backend92455, frontend93972. UI/API/docs
+and CORS readiness verified; existing test servers8005/5178 left untouched.
+
+**Local remediation complete, GO WITH CONDITIONS. STOP at Git Approval Gate.**
+Read [FINAL_AI_QUALITY_REPORT.md](FINAL_AI_QUALITY_REPORT.md) and
+[portable evidence](FINAL_AI_QUALITY_EVIDENCE.json) first.
+
+- Existing branch fix/v1.0.0-portfolio-hardening, HEAD13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4;
+  new work remains uncommitted/unstaged. Prior Git approval ended at that published
+  baseline and is not reused. No Live request, Owner DB access or migration.
+- RV-05: deterministic EN/VI word/phrase rules and all3 priorities, common negation/
+  impact/conflict context, extractive first-sentence preview. No LLM/NLP dependency.
+  API/schema/frontend/Gemini adapter, structured DTO and gates unchanged.
+- RV-08: remove the test requirement to make mistakes; metrics consistency plus
+  known mixed/perfect/invalid fixture assertions. Other54 old test functions kept.
+- RV-09: defaults separate by provider; explicit output works; --dataset selects
+  synthetic evaluation JSON. Fake-Gemini tests preserve live/limit gates without
+  SDK/network calls. For same-provider baseline/holdout, specify distinct outputs.
+- 119 backend PASS15.98s, independent119 PASS7.50s;5 frontend tests,TS/build/Ruff/
+  pip check PASS.32 Chrome groups PASS;0 JS exceptions;coverage95.83% combined
+  (statements96.53%,branches90.79%), backend/app only. Seven arcs/19 statements missed.
+- Baseline24 unchanged and final24/24 on all metrics. Blind holdout24 created
+  before implementation, unchanged SHA9233b8d0c899b3890fbd5af7def6a8042fcc2bc23bc330e2555cffc522310ae1.
+  Before9/8/4 → first-after15/14/10 → final diagnostic16/14/10. Baseline known to
+  implementer; final holdout rescoring is not a new unseen evaluation.
+- 14 holdout cases still have wrong labels, including3 HIGH→MEDIUM misses. These
+  residual lexical/context limitations require human review; no general accuracy,
+  semantic-summary, prompt-injection or production/LLM claim. All case-level data
+  and first-after provenance remain visible in report/evidence.
+- 2/2 independent review/fix rounds complete,4 verified issues fixed. RV-05/08/09
+  locally resolved in the authorized bounded-rule scope, not a claim of perfection.
+- UI test pair8005/5178; only artifacts/final-ai-smoke-20261207-a.db used. Test
+  fixture cleanup leaves it empty; only this task's private backend was restarted.
+  Existing Owner servers/data untouched. Runtime/raw reports/screenshots ignored.
+- Hosted CI PASS at13b91d1 remains historical; latest local remediation hosted CI
+  and full Gemini evaluation/E2E are NOT VERIFIED. Old DB migration remains barred.
+
+Next action requires fresh Owner Git approval after reviewing the changed-file
+list and residuals. Do not commit/push/main-merge/tag/release or run Live/migration.
+Old43-file whitelist and raw snapshot are historical; current source/dataset hashes
+are in FINAL_AI_QUALITY_EVIDENCE.json. Earlier handoff below belongs to prior tasks.
+
+---
+## Archived external-review delivery handoff
+
 # External Independent Review Handoff — 2026-12-07
 
 Owner approved the43-file whitelist,3 commits and feature-branch-only push with

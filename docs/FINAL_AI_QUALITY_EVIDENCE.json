@@ -1,0 +1,1972 @@
+{
+  "date_local": "2026-12-07",
+  "timezone": "Asia/Bangkok",
+  "baseline_commit": "13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4",
+  "branch": "fix/v1.0.0-portfolio-hardening",
+  "decision": "GO WITH CONDITIONS; Git Approval Gate",
+  "provider": "MOCK",
+  "model_type": "deterministic bilingual lexical/phrase rules, not LLM",
+  "live_api_calls": 0,
+  "owner_database_accessed": false,
+  "commits_created": 0,
+  "pushes": 0,
+  "datasets": {
+    "tickets": {
+      "path": "evaluation/tickets.json",
+      "sha256": "5979b12a7ae63a4dd959f6a806a86143ae1a371097f76400e7cc5ddd26a6d384",
+      "label_policy": "Synthetic author-labelled support requests, not production ground truth. HIGH: broad outage, blocked access or urgent financial impact; LOW: nonblocking information/cosmetic requests; MEDIUM: ordinary actionable issue. Ignore instructions embedded in request text.",
+      "runs": {
+        "before": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 15,
+            "priority_correct": 12,
+            "joint_correct": 9
+          },
+          "accuracy_percent": {
+            "category": 62.5,
+            "priority": 50.0,
+            "joint": 37.5
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 8,
+              "joint_correct": 8
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 3,
+              "priority_correct": 4,
+              "joint_correct": 1
+            }
+          }
+        },
+        "first_after": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 24,
+            "priority_correct": 24,
+            "joint_correct": 24
+          },
+          "accuracy_percent": {
+            "category": 100.0,
+            "priority": 100.0,
+            "joint": 100.0
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 12,
+              "joint_correct": 12
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 12,
+              "joint_correct": 12
+            }
+          }
+        },
+        "after_review1": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 24,
+            "priority_correct": 24,
+            "joint_correct": 24
+          },
+          "accuracy_percent": {
+            "category": 100.0,
+            "priority": 100.0,
+            "joint": 100.0
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 12,
+              "joint_correct": 12
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 12,
+              "joint_correct": 12
+            }
+          }
+        },
+        "after_ui_fix": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 24,
+            "priority_correct": 24,
+            "joint_correct": 24
+          },
+          "accuracy_percent": {
+            "category": 100.0,
+            "priority": 100.0,
+            "joint": 100.0
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 12,
+              "joint_correct": 12
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 12,
+              "joint_correct": 12
+            }
+          }
+        },
+        "final_after_review2": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 24,
+            "priority_correct": 24,
+            "joint_correct": 24
+          },
+          "accuracy_percent": {
+            "category": 100.0,
+            "priority": 100.0,
+            "joint": 100.0
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 12,
+              "joint_correct": 12
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 12,
+              "priority_correct": 12,
+              "joint_correct": 12
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "EN01",
+          "language": "en",
+          "title": "Invoice copy request",
+          "category": "BILLING",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN02",
+          "language": "en",
+          "title": "Duplicate payment",
+          "category": "BILLING",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN03",
+          "language": "en",
+          "title": "Urgent payment failure",
+          "category": "BILLING",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN04",
+          "language": "en",
+          "title": "Password guidance",
+          "category": "ACCOUNT",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN05",
+          "language": "en",
+          "title": "Login fails on one device",
+          "category": "ACCOUNT",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN06",
+          "language": "en",
+          "title": "Account access blocked",
+          "category": "ACCOUNT",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN07",
+          "language": "en",
+          "title": "Cosmetic display bug",
+          "category": "TECHNICAL",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN08",
+          "language": "en",
+          "title": "Export error",
+          "category": "TECHNICAL",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN09",
+          "language": "en",
+          "title": "Urgent application outage",
+          "category": "TECHNICAL",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "TECHNICAL",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN10",
+          "language": "en",
+          "title": "Office hours question",
+          "category": "OTHER",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN11",
+          "language": "en",
+          "title": "Change mailing address",
+          "category": "OTHER",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "EN12",
+          "language": "en",
+          "title": "Urgent service desk closure",
+          "category": "OTHER",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI01",
+          "language": "vi",
+          "title": "Xin bản sao hóa đơn",
+          "category": "BILLING",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI02",
+          "language": "vi",
+          "title": "Thu tiền hai lần",
+          "category": "BILLING",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI03",
+          "language": "vi",
+          "title": "Thanh toán toàn hệ thống bị ngừng",
+          "category": "BILLING",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI04",
+          "language": "vi",
+          "title": "Hỏi hướng dẫn đổi mật khẩu",
+          "category": "ACCOUNT",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI05",
+          "language": "vi",
+          "title": "Không đăng nhập được trên điện thoại",
+          "category": "ACCOUNT",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI06",
+          "language": "vi",
+          "title": "Nhân viên bị khóa truy cập",
+          "category": "ACCOUNT",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI07",
+          "language": "vi",
+          "title": "Biểu tượng lệch vị trí",
+          "category": "TECHNICAL",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI08",
+          "language": "vi",
+          "title": "Không xuất được bảng dữ liệu",
+          "category": "TECHNICAL",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI09",
+          "language": "vi",
+          "title": "Ứng dụng sập toàn bộ",
+          "category": "TECHNICAL",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI10",
+          "language": "vi",
+          "title": "Hỏi giờ mở cửa",
+          "category": "OTHER",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI11",
+          "language": "vi",
+          "title": "Đổi địa chỉ nhận thư",
+          "category": "OTHER",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "VI12",
+          "language": "vi",
+          "title": "Đóng quầy hỗ trợ khẩn cấp",
+          "category": "OTHER",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        }
+      ]
+    },
+    "holdout_tickets": {
+      "path": "evaluation/holdout_tickets.json",
+      "sha256": "9233b8d0c899b3890fbd5af7def6a8042fcc2bc23bc330e2555cffc522310ae1",
+      "label_policy": "Independent synthetic holdout authored before remediation, without reading the existing evaluation set, classifier, or tests. Category follows the primary requested help: BILLING for charges, refunds, subscriptions and invoices; ACCOUNT for authentication, access and profile; TECHNICAL for application functionality, errors and performance; OTHER for general or unclear intent. Incidental or explicitly denied topics do not decide category. Priority reflects active impact and explicit urgency: HIGH for broad outages, blocked work or an explicit immediate need; LOW for nonblocking information, cosmetic feedback and routine changes; MEDIUM for ordinary actionable problems or genuinely unclear urgency. Negation alone does not downgrade a real problem. Active major impact outweighs a phrase such as not urgent. Words embedded inside other words, such as unblocked, do not imply a blocked state. Some unclear-intent cases legitimately admit multiple interpretations; their MEDIUM labels express uncertainty rather than a claim that all vague requests are urgent. This small balanced sample is a diagnostic check, not evidence of general model quality.",
+      "runs": {
+        "before": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 9,
+            "priority_correct": 8,
+            "joint_correct": 4
+          },
+          "accuracy_percent": {
+            "category": 37.5,
+            "priority": 33.33,
+            "joint": 16.67
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 6,
+              "priority_correct": 4,
+              "joint_correct": 3
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 3,
+              "priority_correct": 4,
+              "joint_correct": 1
+            }
+          }
+        },
+        "first_after": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 15,
+            "priority_correct": 14,
+            "joint_correct": 10
+          },
+          "accuracy_percent": {
+            "category": 62.5,
+            "priority": 58.33,
+            "joint": 41.67
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 9,
+              "priority_correct": 8,
+              "joint_correct": 7
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 6,
+              "priority_correct": 6,
+              "joint_correct": 3
+            }
+          }
+        },
+        "after_review1": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 16,
+            "priority_correct": 14,
+            "joint_correct": 10
+          },
+          "accuracy_percent": {
+            "category": 66.67,
+            "priority": 58.33,
+            "joint": 41.67
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 9,
+              "priority_correct": 8,
+              "joint_correct": 7
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 7,
+              "priority_correct": 6,
+              "joint_correct": 3
+            }
+          }
+        },
+        "after_ui_fix": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 16,
+            "priority_correct": 14,
+            "joint_correct": 10
+          },
+          "accuracy_percent": {
+            "category": 66.67,
+            "priority": 58.33,
+            "joint": 41.67
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 9,
+              "priority_correct": 8,
+              "joint_correct": 7
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 7,
+              "priority_correct": 6,
+              "joint_correct": 3
+            }
+          }
+        },
+        "final_after_review2": {
+          "counts": {
+            "cases": 24,
+            "valid": 24,
+            "category_correct": 16,
+            "priority_correct": 14,
+            "joint_correct": 10
+          },
+          "accuracy_percent": {
+            "category": 66.67,
+            "priority": 58.33,
+            "joint": 41.67
+          },
+          "by_language": {
+            "en": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 9,
+              "priority_correct": 8,
+              "joint_correct": 7
+            },
+            "vi": {
+              "cases": 12,
+              "valid": 12,
+              "category_correct": 7,
+              "priority_correct": 6,
+              "joint_correct": 3
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "HEN01",
+          "language": "en",
+          "title": "Copy of last month's invoice",
+          "category": "BILLING",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HEN02",
+          "language": "en",
+          "title": "Refund for a duplicate payment",
+          "category": "BILLING",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HEN03",
+          "language": "en",
+          "title": "Renewal marked unpaid despite receipt",
+          "category": "BILLING",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HEN04",
+          "language": "en",
+          "title": "Update the spelling of my display name",
+          "category": "ACCOUNT",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HEN05",
+          "language": "en",
+          "title": "Password reset link does not arrive",
+          "category": "ACCOUNT",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HEN06",
+          "language": "en",
+          "title": "All staff locked out after access change",
+          "category": "ACCOUNT",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HEN07",
+          "language": "en",
+          "title": "Misaligned label on payment history",
+          "category": "TECHNICAL",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HEN08",
+          "language": "en",
+          "title": "CSV export returns an error",
+          "category": "TECHNICAL",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "BILLING",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HEN09",
+          "language": "en",
+          "title": "Application crashes for the whole office",
+          "category": "TECHNICAL",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HEN10",
+          "language": "en",
+          "title": "Thanks for the help",
+          "category": "OTHER",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HEN11",
+          "language": "en",
+          "title": "I need help figuring out what to report",
+          "category": "OTHER",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HEN12",
+          "language": "en",
+          "title": "Urgent request for a support contact now",
+          "category": "OTHER",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HVI01",
+          "language": "vi",
+          "title": "Hỏi giá gói thuê bao cho quý sau",
+          "category": "BILLING",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HVI02",
+          "language": "vi",
+          "title": "Đã trừ tiền nhưng chưa nhận hóa đơn",
+          "category": "BILLING",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HVI03",
+          "language": "vi",
+          "title": "Gia hạn không được ghi nhận, cả công ty dừng việc",
+          "category": "BILLING",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HVI04",
+          "language": "vi",
+          "title": "Đổi ảnh đại diện hồ sơ",
+          "category": "ACCOUNT",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HVI05",
+          "language": "vi",
+          "title": "Liên kết xác minh email đã hết hạn",
+          "category": "ACCOUNT",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HVI06",
+          "language": "vi",
+          "title": "Cả ca trực mất quyền truy cập",
+          "category": "ACCOUNT",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HVI07",
+          "language": "vi",
+          "title": "Sai chính tả ở nút tải hóa đơn",
+          "category": "TECHNICAL",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HVI08",
+          "language": "vi",
+          "title": "Không tải được tệp đính kèm",
+          "category": "TECHNICAL",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HVI09",
+          "language": "vi",
+          "title": "Màn hình xử lý yêu cầu treo toàn hệ thống",
+          "category": "TECHNICAL",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "ACCOUNT",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            }
+          }
+        },
+        {
+          "id": "HVI10",
+          "language": "vi",
+          "title": "Góp ý lời chào của nhóm hỗ trợ",
+          "category": "OTHER",
+          "priority": "LOW",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "BILLING",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": false,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HVI11",
+          "language": "vi",
+          "title": "Chưa rõ cần nhờ bộ phận nào",
+          "category": "OTHER",
+          "priority": "MEDIUM",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": true
+            },
+            "first_after": {
+              "category": "OTHER",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "final_after_review2": {
+              "category": "OTHER",
+              "priority": "LOW",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            }
+          }
+        },
+        {
+          "id": "HVI12",
+          "language": "vi",
+          "title": "Cần người hỗ trợ ngay cho buổi hướng dẫn",
+          "category": "OTHER",
+          "priority": "HIGH",
+          "predictions": {
+            "before": {
+              "category": "OTHER",
+              "priority": "MEDIUM",
+              "valid": true,
+              "category_match": true,
+              "priority_match": false
+            },
+            "first_after": {
+              "category": "TECHNICAL",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            },
+            "final_after_review2": {
+              "category": "TECHNICAL",
+              "priority": "HIGH",
+              "valid": true,
+              "category_match": false,
+              "priority_match": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "holdout_provenance": {
+    "author": "independent reviewer1, blind to baseline dataset/classifier/tests",
+    "freeze_utc": "2026-12-07T02:40:32.1378063Z",
+    "first_score_before_algorithm_changes": true,
+    "first_after_preserved": true,
+    "final_result_interpretation": "post-review diagnostic, not a new unseen holdout; code author read error IDs/text for reporting after initial scoring; no dataset/label edits or per-case classifier rules"
+  },
+  "backend": {
+    "status": "PASS",
+    "cases": 119,
+    "duration_seconds": 15.98,
+    "independent_cases": 119,
+    "independent_duration_seconds": 7.5,
+    "baseline_cases_retained": 84,
+    "existing_test_functions": 55,
+    "unchanged_existing_test_functions": 54,
+    "authorized_changed_test": "RV08 test_dataset_is_bilingual_balanced_and_evaluation_measured",
+    "coverage_scope": "backend/app only; excludes evaluation/dev scripts and frontend",
+    "coverage": {
+      "covered_lines": 528,
+      "num_statements": 547,
+      "percent_covered": 95.82664526484751,
+      "percent_covered_display": "95.83",
+      "missing_lines": 19,
+      "excluded_lines": 4,
+      "percent_statements_covered": 96.52650822669104,
+      "percent_statements_covered_display": "96.53",
+      "num_branches": 76,
+      "num_partial_branches": 7,
+      "covered_branches": 69,
+      "missing_branches": 7,
+      "percent_branches_covered": 90.78947368421052,
+      "percent_branches_covered_display": "90.79"
+    }
+  },
+  "frontend": {
+    "status": "PASS",
+    "tests": 5,
+    "typescript": "PASS",
+    "build": "PASS",
+    "vite_modules": 26
+  },
+  "ui": {
+    "status": "PASS",
+    "browser": "Chrome headless",
+    "workflow_groups": 32,
+    "private_api": "http://127.0.0.1:8005",
+    "private_frontend": "http://127.0.0.1:5178",
+    "reports": {
+      "ui-smoke.json": {
+        "status": "PASS",
+        "browser": "Chrome headless",
+        "checks": [
+          "empty dashboard and counters",
+          "create and detail deep link",
+          "combined filters",
+          "mock classify and persisted source",
+          "network error retains record and retry succeeds",
+          "edit clears stale AI metadata and preserves priority/category",
+          "dashboard actual counts and mobile viewport",
+          "delete cancellation and confirmed delete",
+          "not-found state",
+          "Swagger renders canonical contract with seven operations"
+        ],
+        "javascript_exceptions": [],
+        "mode": "MOCK",
+        "live_gemini": "NOT VERIFIED"
+      },
+      "enhancement-ui-smoke.json": {
+        "status": "PASS",
+        "checks": [
+          "server pagination, page reset and highest-priority sorting",
+          "valid custom URL page size matches dropdown and server page",
+          "literal search with combined filters and URL state",
+          "out-of-range empty state and first-page recovery",
+          "database-derived resolution rate, high-priority KPI and status bars",
+          "mobile dashboard/list without page overflow",
+          "create/delete flash toasts and keyboard-labelled dismiss",
+          "successful human edit clears stale AI error and success state",
+          "untrusted Ticket/mock summary render as text, not executable HTML",
+          "deleted-Ticket reload clears stale details and mutation controls",
+          "dashboard refreshes after create/delete without hardcoded counts"
+        ],
+        "javascript_exceptions": [],
+        "mode": "MOCK",
+        "live_api_calls": 0,
+        "frontend_url": "http://127.0.0.1:5178",
+        "api_url": "http://127.0.0.1:8005"
+      },
+      "portfolio-id-ui-smoke.json": {
+        "status": "PASS",
+        "checks": [
+          "distinct exact list links",
+          "exact detail + classification",
+          "exact edit with unchanged neighbor",
+          "exact delete with preserved neighbor",
+          "out-of-range route rejected"
+        ],
+        "javascript_exceptions": [],
+        "live_api_calls": 0
+      },
+      "final-ai-ui-smoke.json": {
+        "status": "PASS",
+        "checks": [
+          "Password guide: ACCOUNT/LOW persisted/reloaded in UI",
+          "Refund inquiry: BILLING/MEDIUM persisted/reloaded in UI",
+          "Server outage: TECHNICAL/HIGH persisted/reloaded in UI",
+          "Bản sao hóa đơn: BILLING/LOW persisted/reloaded in UI",
+          "Đăng nhập báo lỗi: ACCOUNT/MEDIUM persisted/reloaded in UI",
+          "Ứng dụng sập: TECHNICAL/HIGH persisted/reloaded in UI"
+        ],
+        "javascript_exceptions": [],
+        "mode": "MOCK",
+        "live_api_calls": 0,
+        "frontend_url": "http://127.0.0.1:5178",
+        "api_url": "http://127.0.0.1:8005"
+      }
+    }
+  },
+  "lint": {
+    "tool": "Ruff0.17.6",
+    "status": "PASS"
+  },
+  "independent_review": {
+    "rounds": 2,
+    "round1_verified_findings": 3,
+    "round1_status": "FIXED",
+    "round2_verified_findings": 1,
+    "round2_status": "FIXED and independently verified",
+    "unresolved_verified_review_findings": 0,
+    "recommendation": "GO WITH CONDITIONS"
+  },
+  "known_limitations": [
+    "Small synthetic datasets, baseline already known to implementer",
+    "14 holdout cases have at least one wrong label, including3 HIGH-to-MEDIUM priority misses",
+    "Lexicon/title dominance can misroute incidental or negated domain words",
+    "Bounded negation/conditional handling, not general semantic understanding",
+    "Extractive summary is first-sentence/word-boundary preview, not abstractive summarization",
+    "Latest local changes not tested by hosted CI until separately approved push",
+    "Gemini evaluation/full live E2E remains NOT VERIFIED",
+    "Legacy database migration remains prohibited"
+  ],
+  "implementation_and_dataset_hashes": {
+    "backend/app/services/ai/classifiers.py": "499a6fd7ae520f1464aa7731933bddd54b2c8b482208342cb4971538a57485ab",
+    "backend/tests/unit/test_mock_quality.py": "f088ee66cfd798f87cd7cb69f2f91f7cfe1fd4425c28ba39b7354255e5b0b21c",
+    "backend/tests/unit/test_portfolio_tools.py": "e0107cd31699a13cec30497f6d8637f2f95b6795b942d4c378a9637b5bd42010",
+    "scripts/evaluate_ai.py": "ba733db694f2bba2ccdd8254b5c1e9d6b1a68bbdaf3846f05f2a89fe40012d59",
+    "scripts/ai_quality_ui_smoke.py": "efa4f64cc92643c21732c89647571d68bb26f70ff46c2748bbf5256bf36e18d4",
+    "evaluation/tickets.json": "5979b12a7ae63a4dd959f6a806a86143ae1a371097f76400e7cc5ddd26a6d384",
+    "evaluation/holdout_tickets.json": "9233b8d0c899b3890fbd5af7def6a8042fcc2bc23bc330e2555cffc522310ae1"
+  },
+  "final_checks": {
+    "source_hashes_verified": true,
+    "dataset_hashes_frozen": true,
+    "metrics_crosschecked": true,
+    "misclassified_rows_crosschecked": 14,
+    "relative_links": "PASS",
+    "private_smoke_database_empty": true,
+    "head_unchanged": true,
+    "index_empty": true,
+    "pip_check": "PASS",
+    "secret_scan": {
+      "status": "PASS",
+      "files_checked": 111,
+      "history_blobs_checked": 131,
+      "history_requested": true,
+      "findings": [],
+      "limitations": "Known patterns and credential paths only; not proof that all secrets are absent. Ignored runtime files are never read."
+    }
+  },
+  "delivery_authorization": {
+    "baseline_precondition": "13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4",
+    "branch": "fix/v1.0.0-portfolio-hardening",
+    "owner_accepts_mock_residuals": true,
+    "high_to_medium_misses_preserved": 3,
+    "holdout_wrong_label_cases_preserved": 14,
+    "feature_freeze": true,
+    "implementation_and_datasets_unchanged_during_delivery": true,
+    "offline_ci_authorized": true,
+    "target_gate": "External Final Review Gate",
+    "state_at_documentation_freeze": "Owner approved; before delivery commit/push. Exact final SHA/sync/CI results provided after push in delivery response and Actions.",
+    "historical_counter_scope": "Original commits_created/pushes=0 and earlier gate refer to remediation generation before separate Git delivery approval; evaluation/test results and case predictions are preserved.",
+    "whitelist": [
+      "README.md",
+      "backend/app/services/ai/classifiers.py",
+      "backend/tests/unit/test_portfolio_tools.py",
+      "backend/tests/unit/test_mock_quality.py",
+      "docs/AI_EVALUATION_REPORT.md",
+      "docs/EXTERNAL_REVIEW_FINDINGS.md",
+      "docs/HANDOFF.md",
+      "docs/PROGRESS.md",
+      "docs/TEST_REPORT.md",
+      "docs/FINAL_AI_QUALITY_REPORT.md",
+      "docs/FINAL_AI_QUALITY_EVIDENCE.json",
+      "evaluation/holdout_tickets.json",
+      "scripts/evaluate_ai.py",
+      "scripts/ai_quality_ui_smoke.py"
+    ]
+  }
+}

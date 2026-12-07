@@ -1,3 +1,61 @@
+# Owner-approved final remediation delivery — current
+
+Owner accepted reported Mock/holdout/HIGH→MEDIUM residuals and approved commit/push
+of the14 remediation/test/evaluation/documentation files listed in
+FINAL_AI_QUALITY_REPORT.md. Feature Freeze: no implementation or dataset changes.
+
+- Baseline local/remote feature tip verified13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4;
+  main remains3785a23d89017122ba52dcf525c1989dff0f6f07.
+- Whitelist14, empty index, frozen data/source hashes and secret scan PASS
+  (111 current files/131 history blobs) checked before staging.
+- One coherent remediation delivery commit planned, using previously confirmed
+  noreply author/committer identity per command, then feature-only non-force push.
+- This checkpoint is frozen before commit/push; actual final SHA, clean tree,
+  ahead/behind0/0 and hosted CI results are verified/reported after publication.
+- Boundary: **External Final Review Gate**. No merge/main update, migration,
+  force push/history rewrite, tag/release or Live request. Earlier gates below are
+  archived records, not revoked Owner approval.
+
+---
+## Archived local remediation checkpoint
+
+# Final AI quality remediation — current (2026-12-07)
+
+Review-demo follow-up: Owner requested a running demo. Started separate Mock
+API8006/UI5179 with24 synthetic Tickets in NEW backend/portfolio-review-20261207.db.
+UI/API/Swagger/CORS PASS; no source, existing Owner DB or Live API changes. Demo
+links and persistence path recorded in HANDOFF.md. Git Approval Gate unchanged.
+
+**GO WITH CONDITIONS; local work complete; STOP at Git Approval Gate.** Baseline
+HEAD remains13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4 on the existing feature branch.
+No commit/push/staging, merge/tag/release, Live request or Owner DB read/mutation.
+
+| Phase | Status | Evidence |
+|---|---|---|
+| Assessment/design | DONE | RV-05/08/09 scoped; no API/schema/stack/dependency change |
+| Holdout freeze / Before | DONE before algorithm edits | Independent author24 cases,12 EN/12 VI; SHA9233b8d0c899b3890fbd5af7def6a8042fcc2bc23bc330e2555cffc522310ae1; baseline24 unchanged |
+| Implementation | DONE | Bilingual deterministic rules/three priorities/negation/context/extractive preview; metrics assertions corrected; provider-specific default reports |
+| Testing | PASS |119 backend,5 frontend,lint/TypeScript/build,32 UI groups;combined app coverage95.83% |
+| Independent Review and Fix | DONE,2/2 rounds | Four verified findings fixed; independent119 PASS7.50s; local QA normalization/navigation fixes included |
+| Evidence/docs | DONE | FINAL_AI_QUALITY_REPORT.md / EVIDENCE.json; external findings/README/test report/handoff updated |
+| Git delivery | NOT AUTHORIZED | New approval needed; prior43-file delivery applies only to13b91d1 |
+
+Measured final baseline24: Category/Priority/Joint24/24. Holdout Before9/8/4,
+first-after15/14/10, final diagnostic16/14/10;14 cases retain a wrong label and3
+expected-HIGH remain MEDIUM. Keep these residuals visible; not a general LLM or
+production accuracy claim. Both frozen hashes and first-after evidence preserved.
+RV-05/08/09 locally resolved for bounded functional scope, with quality conditions.
+Gemini evaluation/E2E and hosted CI on these local changes remain NOT VERIFIED.
+Only the RV-08 existing test body changed as requested; other54 baseline test
+functions unchanged.119 cases include all84 prior cases and69 original regressions.
+
+Default sandbox setup failed; approved commands used normal escalated review. A
+usage-limit approval-service failure interrupted one evidence read; after Owner
+said continue the normal approval path recovered. No bypass or permissions change.
+
+---
+## Archived published delivery checkpoint
+
 # Owner-approved Git delivery — current (2026-12-07)
 
 Owner approved exactly43 whitelist files,3 commits and feature-branch-only push,

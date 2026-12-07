@@ -1,3 +1,14 @@
+# Current evaluation pointer — 2026-12-07
+
+Latest local RV-05/08/09 results, unchanged baseline Before/After and blind holdout
+provenance are in [FINAL_AI_QUALITY_REPORT.md](FINAL_AI_QUALITY_REPORT.md) and
+[FINAL_AI_QUALITY_EVIDENCE.json](FINAL_AI_QUALITY_EVIDENCE.json). This document's
+dated Mock results below describe the old13b91d1 algorithm, not current rules.
+Gemini approval/budget procedure below remains applicable; no Live evaluation ran.
+
+---
+## Historical evaluation before AI remediation
+
 # AI quality evaluation
 
 Date: 2026-12-06. **Mock evaluated; Gemini NOT VERIFIED.** No Live calls or quota

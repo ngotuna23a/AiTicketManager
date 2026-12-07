@@ -4,7 +4,7 @@ A local, single-user portfolio MVP with three modules: Ticket Management, AI Cla
 
 ![Dashboard with synthetic support requests](docs/screenshots/portfolio-dashboard.png)
 
-**v1.0.0 candidate — External Independent Review Gate.** Owner approved publication of this frozen candidate on `fix/v1.0.0-portfolio-hardening`; no release/tag or main merge is authorized. Check the Actions link for the actual run at the commit being reviewed; configuration alone is not a passing CI result.
+**v1.0.0 candidate — External Final Review Gate.** Owner accepted the reported Mock residual limitations and approved RV-05/08/09 publication on `fix/v1.0.0-portfolio-hardening`. Check Actions at the exact reviewed commit; historical CI at baseline `13b91d1` does not verify a newer tip. No release/tag or main merge is authorized.
 
 [![CI](https://github.com/ngotuna23a/AiTicketManager/actions/workflows/ci.yml/badge.svg?branch=fix%2Fv1.0.0-portfolio-hardening)](https://github.com/ngotuna23a/AiTicketManager/actions/workflows/ci.yml)
 
@@ -12,7 +12,7 @@ A local, single-user portfolio MVP with three modules: Ticket Management, AI Cla
 
 - Ticket CRUD, literal search, category/status/priority filters, stable sorting and server-side pagination.
 - Dashboard counts, resolution rate, high-priority insight and accessible status-distribution bars, derived from SQLite data.
-- Explicit classification with Category, Priority and Summary; human review/editing; independent Mock and Gemini adapters.
+- Explicit classification with Category, Priority and Summary; human review/editing; independent Mock and Gemini adapters. Mock uses deterministic English/Vietnamese rules with LOW/MEDIUM/HIGH, bounded negation/context handling and an extractive preview; it is not an LLM.
 - Strict input/output validation, safe errors, bounded timeout/retry and stale-classification protection.
 - Loading/empty/error states, success toasts, responsive layout, labelled controls and delete confirmation.
 - Exact signed-64 ID handling across frontend routes and mutations. New databases prevent deleted Ticket ID reuse; existing databases require a separately approved migration.
@@ -33,7 +33,7 @@ npm ci
 Set-Location ..
 ```
 
-Use the review feature branch above after its approved push; `main` remains at the earlier baseline until a separate merge approval. For the running app alone, `backend/requirements.lock.txt` installs runtime and existing tests; `requirements-dev.txt` also pins coverage and Ruff. No global upgrade or API Key is required.
+Use the feature branch above for the remediation review candidate. `main` remains at the earlier baseline until separate merge approval. For the running app alone, `backend/requirements.lock.txt` installs runtime and existing tests; `requirements-dev.txt` also pins coverage and Ruff. No global upgrade or API Key is required.
 
 Optional demo seed, from repo root:
 
@@ -100,11 +100,11 @@ HTTP Ticket IDs remain positive signed-64 JSON **numbers**. React preserves deci
 | Mode/check | Evidence |
 |---|---|
 | Mock workflows | Local API/UI tests PASS, no key/network required by app |
-| Mock quality | 24-case measured Category 15/24, Priority 12/24, joint 9/24; English keyword demo with poor Vietnamese/LOW handling |
+| Mock quality (remediation evidence) | Frozen baseline24: Category/Priority/Joint24/24; independent holdout final16/24,14/24,10/24. Before and first-after preserved; bounded rules still miss14 holdout cases |
 | Historical limited Gemini | One Owner-authorized synthetic adapter result PASS after a provider-schema fix |
 | Gemini evaluation / full API→DB→UI persistence | NOT VERIFIED; no Live requests in this hardening task |
 
-Read [AI evaluation and gated E2E procedure](docs/AI_EVALUATION_REPORT.md) and [private Gemini setup](docs/GEMINI_LIVE_SETUP.md). Configure the key only in your backend process or a private Git-ignored `backend/.env` that **you** edit. If creating that file, copy `.env.example` only when absent; never overwrite an existing file. Uvicorn can load it with `--env-file .env`, but Mock Quickstart deliberately does not. Never send keys in chat, commit them, put them in VITE_* variables or show them in logs/screenshots.
+Read the [final AI quality report](docs/FINAL_AI_QUALITY_REPORT.md), [evaluation and gated E2E procedure](docs/AI_EVALUATION_REPORT.md), and [private Gemini setup](docs/GEMINI_LIVE_SETUP.md). Configure the key only in your backend process or a private Git-ignored `backend/.env` that **you** edit. If creating that file, copy `.env.example` only when absent; never overwrite an existing file. Uvicorn can load it with `--env-file .env`, but Mock Quickstart deliberately does not. Never send keys in chat, commit them, put them in VITE_* variables or show them in logs/screenshots.
 
 Gemini sends Ticket title/description to Google's external API only on explicit classification. Use synthetic data, review provider privacy/quota terms and obtain separate Owner approval before any call. Structured validation limits shape, not semantic correctness or prompt-injection resistance. No silent fallback.
 
@@ -123,11 +123,14 @@ npm run typecheck
 npm run build
 Set-Location ..
 .\.venv\Scripts\python.exe scripts/evaluate_ai.py --provider mock
+.\.venv\Scripts\python.exe scripts/evaluate_ai.py --provider mock --dataset evaluation/holdout_tickets.json --output artifacts/ai-evaluation-mock-holdout.json
 .\.venv\Scripts\python.exe scripts/scan_secrets.py --history
 .\.venv\Scripts\python.exe scripts/audit_dependencies.py --output artifacts/portfolio-dependency-audit.json
 ```
 
-All 69 baseline regression tests are retained. Additional ID/tooling tests, measured coverage and browser results are detailed in [Portfolio Hardening Report](docs/PORTFOLIO_HARDENING_REPORT.md) and [Test Report](docs/TEST_REPORT.md). Backend coverage measures app statements/branches, not all dev scripts or frontend. Node unit tests exercise exact ID parsing; full frontend coverage is not claimed. [CI workflow](.github/workflows/ci.yml) uses pinned Actions, contents:read and no credentials/Live calls. A prepared workflow is not a GitHub PASS.
+Recorded local verification:119 backend and5 frontend tests PASS; lint/TypeScript/build and32 browser groups PASS; combined app coverage95.83% (statements96.53%, branches90.79%). All84 prior cases, including69 original regressions, remain. RV-08 intentionally replaces the test that required incorrect predictions. See [final evidence](docs/FINAL_AI_QUALITY_EVIDENCE.json) and [Test Report](docs/TEST_REPORT.md). Coverage excludes scripts/frontend; full frontend coverage is not claimed. [CI workflow](.github/workflows/ci.yml) uses pinned Actions, contents:read and no credentials/Live calls; verify the actual hosted run for the exact published tip separately.
+
+Evaluation defaults to a provider-specific report (`ai-evaluation-mock.json` or `ai-evaluation-gemini.json`) inside artifacts/. Use explicit distinct outputs to compare same-provider datasets. Gemini still requires separate Owner approval, `--allow-live`, an explicit `--limit` and private process configuration; no Live evaluation was run here. Perfect baseline labels do not establish general accuracy: first-after holdout was15/24 category,14/24 priority,10/24 joint; final16/24 category is post-review diagnostic rescoring.
 
 Browser scripts require a NEW, EMPTY, isolated Mock DB, Chrome on Windows and explicit `SMOKE_API_URL`/`SMOKE_FRONTEND_URL`; instructions/evidence are in the report. They must never target the Owner demo DB. Reports/runtime artifacts/DBs remain ignored. Pattern-based secret scanning is not proof that all secrets are absent. No auth, production/security certification, exhaustive accessibility audit or load-testing claim.
 
@@ -140,4 +143,4 @@ Browser scripts require a NEW, EMPTY, isolated Mock DB, Chrome on Windows and ex
 
 ## License and delivery
 
-[MIT License](LICENSE), selected by the Owner. Owner approved exactly43 whitelist files in3 commits and a feature-branch push with offline CI, using the confirmed GitHub noreply identity. Stop at **External Independent Review Gate**. RV-05 remains **PARTIALLY RESOLVED**: the measured Mock still lacks improved bilingual handling and LOW generation. See [review packet](docs/FINAL_RELEASE_REVIEW_PACKET.md) and [external findings](docs/EXTERNAL_REVIEW_FINDINGS.md). No main merge, history rewrite, DB migration, tag/release or Live call is authorized.
+[MIT License](LICENSE), selected by the Owner. The previous43-file/3-commit delivery ended at `13b91d1`. Owner separately approved the14-file RV-05/08/09 remediation delivery, accepted the reported holdout limitations (including HIGH→MEDIUM misses), and authorized feature-branch push/offline CI. Stop at **External Final Review Gate**. See [final AI report](docs/FINAL_AI_QUALITY_REPORT.md) and [external findings](docs/EXTERNAL_REVIEW_FINDINGS.md). No further algorithm optimization, main merge, history rewrite, DB migration, tag/release or Live call is authorized.

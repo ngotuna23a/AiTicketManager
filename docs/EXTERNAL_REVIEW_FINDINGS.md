@@ -1,3 +1,53 @@
+# Owner acceptance and final delivery
+
+Owner accepted the measured Mock residual limitations, including all holdout
+misclassifications and HIGH→MEDIUM misses, and approved RV-05/08/09 feature-branch
+publication/offline CI. The bounded local dispositions below stand; this does not
+turn synthetic baseline100% into a general accuracy claim. Feature Freeze remains:
+no further algorithm optimization or feature addition during delivery.
+
+Review the exact delivered SHA and Actions result supplied in the final delivery
+response. The dated local/unpublished/Git Approval Gate statements below describe
+the earlier checkpoint. **STOP at External Final Review Gate.** No main merge,
+migration, force push/history rewrite, tag/release or Live API is authorized.
+
+---
+## Remediation disposition before publication approval
+
+# Current AI remediation disposition — 2026-12-07
+
+Owner's external review of `13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4`
+was CONDITIONAL PASS: RV-01/02/03/04/06/07 resolved, RV-05 partial. Owner then
+authorized bounded RV-05/08/09 remediation, lifting the earlier Feature Freeze
+only for this scope. Current changes are local/uncommitted; no new Git approval.
+
+| ID | Current local disposition | Acceptance / evidence | Residual |
+|---|---|---|---|
+| RV-05 | RESOLVED within authorized bounded-rule scope | Deterministic EN/VI word/phrase rules; LOW/MEDIUM/HIGH; common negation, conflict/context handling; extractive preview; unchanged24-case baseline and independent24-case holdout; actual Before/After metrics; two review/fix rounds | Holdout final Category16/24,Priority14/24,Joint10/24;14 cases still have wrong labels. Not universal language understanding, LLM or production triage |
+| RV-08 | RESOLVED locally | Removed joint_correct<24; verify row/count/language consistency and known perfect/mixed/invalid fixture outputs. Perfect prediction no longer fails the test | This is the one existing test function intentionally changed; other54 baseline test functions unchanged |
+| RV-09 | RESOLVED locally | Default output selected by provider: ai-evaluation-mock.json / ai-evaluation-gemini.json; explicit output supported and tested; live approval/limit gates preserved | Same-provider repeated runs still use their own default; use explicit distinct outputs for baseline vs holdout |
+
+RV-08 source: backend/tests/unit/test_portfolio_tools.py. Acceptance: evaluation
+tests check correct metrics, not require a classifier to make mistakes.
+RV-09 source: scripts/evaluate_ai.py. Acceptance: provider-specific default reports
+cannot accidentally overwrite the other provider's default; keep approval and
+request-budget gates. These two findings were supplied by Owner with the final
+remediation brief; no additional severity is inferred.
+
+Local checks:119 backend tests,5 frontend tests,lint/TypeScript/build and32 Chrome
+workflow groups PASS; combined app coverage95.83%. Four verified independent review
+findings fixed within2/2 rounds. Baseline100% and holdout66.67%/58.33%/41.67% are
+small synthetic dataset matches, not Gemini or production accuracy. First-after
+holdout results are retained separately; final rescoring is diagnostic.
+
+See [FINAL_AI_QUALITY_REPORT.md](FINAL_AI_QUALITY_REPORT.md) and
+[portable evidence](FINAL_AI_QUALITY_EVIDENCE.json). Earlier mapping/dispositions
+below are archived checkpoints. Remote13b91d1 still contains the earlier partial
+implementation until separately approved publication. **STOP at Git Approval Gate.**
+
+---
+## Archived original external review mapping
+
 # External Independent Review Findings
 
 Recorded: 2026-12-07 (Asia/Bangkok). Supplied by Owner during Final Review
