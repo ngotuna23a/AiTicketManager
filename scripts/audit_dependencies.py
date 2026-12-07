@@ -15,6 +15,9 @@ def main():
     for line in (ROOT / 'backend/requirements.lock.txt').read_text(encoding='utf-8-sig').splitlines():
         if '==' in line:
             packages.append(line.split('==', 1))
+    for line in (ROOT / 'backend/requirements-dev.txt').read_text(encoding='utf-8').splitlines():
+        if '==' in line:
+            packages.append(line.split('==', 1))
     query = {'queries': [{'package': {'name': name, 'ecosystem': 'PyPI'}, 'version': version} for name, version in packages]}
     request = urllib.request.Request('https://api.osv.dev/v1/querybatch', data=json.dumps(query).encode(), headers={'Content-Type': 'application/json'})
     with urllib.request.urlopen(request, timeout=30) as response:

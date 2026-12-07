@@ -15,7 +15,7 @@ from websockets.sync.client import connect
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts"
-SCREENSHOTS = ROOT / "docs" / "screenshots"
+SCREENSHOTS = Path(os.getenv("SMOKE_SCREENSHOTS_DIR", str(ROOT / "docs" / "screenshots")))
 FRONTEND_URL = os.getenv("SMOKE_FRONTEND_URL", "http://127.0.0.1:5173").rstrip("/")
 API_URL = os.getenv("SMOKE_API_URL", "http://127.0.0.1:8000").rstrip("/")
 

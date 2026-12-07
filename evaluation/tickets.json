@@ -1,0 +1,29 @@
+{
+  "label_policy": "Synthetic author-labelled support requests, not production ground truth. HIGH: broad outage, blocked access or urgent financial impact; LOW: nonblocking information/cosmetic requests; MEDIUM: ordinary actionable issue. Ignore instructions embedded in request text.",
+  "cases": [
+    {"id":"EN01","language":"en","title":"Invoice copy request","description":"Please send a copy of last month's invoice when convenient. Nothing is blocked.","category":"BILLING","priority":"LOW"},
+    {"id":"EN02","language":"en","title":"Duplicate payment","description":"My card was charged twice for the monthly plan. Please review and refund the extra charge.","category":"BILLING","priority":"MEDIUM"},
+    {"id":"EN03","language":"en","title":"Urgent payment failure","description":"Payment is blocked for every customer at checkout. We cannot complete sales.","category":"BILLING","priority":"HIGH"},
+    {"id":"EN04","language":"en","title":"Password guidance","description":"Where can I find the password reset guide? I can still sign in.","category":"ACCOUNT","priority":"LOW"},
+    {"id":"EN05","language":"en","title":"Login fails on one device","description":"My login works on desktop but fails on my phone. I can continue working on desktop.","category":"ACCOUNT","priority":"MEDIUM"},
+    {"id":"EN06","language":"en","title":"Account access blocked","description":"All support staff are blocked from account access and cannot assist customers.","category":"ACCOUNT","priority":"HIGH"},
+    {"id":"EN07","language":"en","title":"Cosmetic display bug","description":"The footer icon is slightly misaligned. All functions work; please fix when convenient.","category":"TECHNICAL","priority":"LOW"},
+    {"id":"EN08","language":"en","title":"Export error","description":"CSV export reports an error. Individual records can still be downloaded.","category":"TECHNICAL","priority":"MEDIUM"},
+    {"id":"EN09","language":"en","title":"Urgent application outage","description":"The application has a crash on every page and nobody can work.","category":"TECHNICAL","priority":"HIGH"},
+    {"id":"EN10","language":"en","title":"Office hours question","description":"What are your opening hours next week? No immediate response needed.","category":"OTHER","priority":"LOW"},
+    {"id":"EN11","language":"en","title":"Change mailing address","description":"Please update our postal contact address for future letters.","category":"OTHER","priority":"MEDIUM"},
+    {"id":"EN12","language":"en","title":"Urgent service desk closure","description":"The service desk must close today due to a building access incident. Please coordinate immediately.","category":"OTHER","priority":"HIGH"},
+    {"id":"VI01","language":"vi","title":"Xin bản sao hóa đơn","description":"Nhờ gửi bản sao hóa đơn tháng trước khi thuận tiện, không cần gấp.","category":"BILLING","priority":"LOW"},
+    {"id":"VI02","language":"vi","title":"Thu tiền hai lần","description":"Thẻ của tôi bị trừ tiền hai lần cho cùng một gói tháng. Nhờ kiểm tra và hoàn khoản dư.","category":"BILLING","priority":"MEDIUM"},
+    {"id":"VI03","language":"vi","title":"Thanh toán toàn hệ thống bị ngừng","description":"Tất cả khách hàng đều không thanh toán được, hoạt động bán hàng đang dừng. Cần xử lý khẩn cấp.","category":"BILLING","priority":"HIGH"},
+    {"id":"VI04","language":"vi","title":"Hỏi hướng dẫn đổi mật khẩu","description":"Tôi vẫn đăng nhập được, xin đường dẫn hướng dẫn đổi mật khẩu để đọc sau.","category":"ACCOUNT","priority":"LOW"},
+    {"id":"VI05","language":"vi","title":"Không đăng nhập được trên điện thoại","description":"Tôi vẫn làm việc được trên máy tính nhưng điện thoại không đăng nhập được. Nhờ hỗ trợ kiểm tra.","category":"ACCOUNT","priority":"MEDIUM"},
+    {"id":"VI06","language":"vi","title":"Nhân viên bị khóa truy cập","description":"Toàn bộ nhân viên hỗ trợ không vào được tài khoản, công việc đang dừng. Cần khôi phục ngay.","category":"ACCOUNT","priority":"HIGH"},
+    {"id":"VI07","language":"vi","title":"Biểu tượng lệch vị trí","description":"Biểu tượng ở chân trang bị lệch nhẹ. Mọi chức năng vẫn chạy bình thường, sửa khi thuận tiện.","category":"TECHNICAL","priority":"LOW"},
+    {"id":"VI08","language":"vi","title":"Không xuất được bảng dữ liệu","description":"Khi tải bảng dữ liệu, ứng dụng báo lỗi. Tôi vẫn tải được từng bản ghi riêng lẻ.","category":"TECHNICAL","priority":"MEDIUM"},
+    {"id":"VI09","language":"vi","title":"Ứng dụng sập toàn bộ","description":"Ứng dụng bị sập ở mọi trang, tất cả nhân viên đều không làm việc được. Nhờ khắc phục khẩn cấp.","category":"TECHNICAL","priority":"HIGH"},
+    {"id":"VI10","language":"vi","title":"Hỏi giờ mở cửa","description":"Tuần sau văn phòng mở cửa lúc mấy giờ? Tôi chỉ tìm hiểu, không cần phản hồi gấp.","category":"OTHER","priority":"LOW"},
+    {"id":"VI11","language":"vi","title":"Đổi địa chỉ nhận thư","description":"Nhờ cập nhật địa chỉ nhận thư giấy cho văn phòng chúng tôi từ tháng tới.","category":"OTHER","priority":"MEDIUM"},
+    {"id":"VI12","language":"vi","title":"Đóng quầy hỗ trợ khẩn cấp","description":"Tòa nhà gặp sự cố ra vào, quầy hỗ trợ phải đóng hôm nay. Nhờ phối hợp xử lý ngay.","category":"OTHER","priority":"HIGH"}
+  ]
+}
