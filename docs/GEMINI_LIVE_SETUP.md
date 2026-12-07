@@ -1,6 +1,6 @@
 # Gemini Live Mode — Owner-only setup
 
-Status: offline tests **PASS**. A later Owner-requested synthetic key check produced one validated live adapter result **PASS** after a schema compatibility fix. Live API persistence/UI, quality evaluation and quota reliability remain **NOT VERIFIED**. The configured file still does not select Gemini mode; set AI_MODE=gemini and restart when ready. This guide does not authorize further live calls.
+Status: offline tests **PASS**. A historical Owner-requested synthetic key check produced one validated live adapter result **PASS** after a schema compatibility fix. Live API persistence/UI, Gemini quality evaluation and quota reliability remain **NOT VERIFIED**. Current credential-file contents/mode were not inspected during Portfolio Hardening. This guide does not authorize further live calls. See AI_EVALUATION_REPORT.md for request budgets and the pending E2E gate.
 
 ## 1. Prepare a key privately
 
@@ -22,7 +22,7 @@ This command starts the server; classification only runs when explicitly request
 
 ## 2. Alternative: temporary process key after separate Owner approval
 
-Stop the existing mock backend first so port8000 is free. In your own PowerShell terminal (do not paste a real key into this document or chat):
+Leave existing servers/databases untouched. Choose free private ports, a NEW disposable DB and matching CORS/frontend base URL. In your own PowerShell terminal (do not paste a real key into this document or chat):
 
 ```powershell
 Set-Location D:\AI-Ticket-Management\backend
@@ -31,8 +31,13 @@ try {
     $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $ticketGeminiKey).Password
     $env:GEMINI_MODEL = Read-Host 'Model ID verified in your account'
     $env:AI_TIMEOUT_SECONDS = '20'
+    $env:AI_MAX_ATTEMPTS = '1'
     $env:AI_MODE = 'gemini'
-    ..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+    # Choose an unused filename and verify ports 8004/5177 are free first.
+    if (Test-Path -LiteralPath './gemini-owner-verification.db') { throw 'Choose a NEW test database filename.' }
+    $env:DATABASE_URL = 'sqlite:///./gemini-owner-verification.db'
+    $env:FRONTEND_ORIGIN = 'http://127.0.0.1:5177'
+    ..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8004 --no-access-log
 }
 finally {
     Remove-Item Env:GEMINI_API_KEY -ErrorAction SilentlyContinue
@@ -43,6 +48,11 @@ finally {
 ```
 
 The key is masked during entry and passed to the backend through this terminal's process environment; it remains a secret in process memory. Do not use `setx`, dump environment variables, enable SDK debug logging, or share terminal captures. Stopping this backend returns to the finally block and cleans up the key. Use a password manager/organization-approved secret mechanism if already available; no new service is required for the local demo.
+
+In a separate frontend terminal, set VITE_API_BASE_URL=http://127.0.0.1:8004 and run
+`npm run dev -- --port 5177 --strictPort --bypass-lock`. These example ports must
+be free. Create/classify only synthetic records after the agreed request budget
+is approved. The evaluation runner reads process env too, but does not load .env.
 
 ## 3. Inspect mode without sending Ticket data
 

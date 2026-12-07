@@ -44,6 +44,15 @@ BR-05: AI output is untrusted data. Validate before persistence, never alter sta
 BR-06: UTC ISO timestamps; no real customer data/PII in demos or logs.
 BR-07: identifiers are positive signed 64-bit integers (SQLite PK range). Out-of-range IDs return 422 before database access; valid in-range missing IDs return 404.
 
+Portfolio acceptance (US-03/04/05/06, same INVEST stories): exact signed-64 IDs must
+identify the same record across list links, detail, PATCH, classify and DELETE.
+Frontend decimal strings do not alter numeric JSON. A browser without lossless
+JSON source support refuses unsafe IDs rather than rounding them. New databases
+never reuse deleted Ticket IDs (Owner-approved SQLite AUTOINCREMENT). Existing
+databases retain that limitation until separately migrated. Evidence:
+integration/test_portfolio_ids.py, frontend/tests/ticketId.test.mjs and
+scripts/portfolio_id_ui_smoke.py. No new story or module.
+
 ## Non-functional requirements
 
 - NFR-01: offline mock after dependency install; no API key/network needed by app.

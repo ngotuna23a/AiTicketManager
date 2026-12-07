@@ -122,3 +122,26 @@ sequenceDiagram
     UI->>UI: Render matching total and URL-preserving pager
   end
 ```
+
+## Exact identifier boundary (Portfolio Hardening)
+
+```mermaid
+sequenceDiagram
+  participant UI as TicketListPage / TicketDetailPage
+  participant Client as api.ts + ticketId.ts
+  participant API as Existing TicketRouter
+  UI->>Client: Read numeric signed-64 JSON response
+  Client->>Client: Preserve original id token as decimal string
+  alt Source context unavailable and ID unsafe
+    Client-->>UI: Safe browser error; no rounded mutation
+  else Exact identifier available
+    Client-->>UI: Ticket view model with exact string id
+    UI->>Client: Detail / PATCH / classify / DELETE with string id
+    Client->>Client: Validate positive signed-64 decimal
+    Client->>API: Same existing endpoint with exact decimal path
+    API-->>Client: Numeric JSON Ticket or unchanged safe error / 204
+  end
+```
+
+New databases allocate nonreused Ticket IDs inside the existing SQLite insert.
+Legacy DBs retain old allocation until a separately approved migration.

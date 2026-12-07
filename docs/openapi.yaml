@@ -386,6 +386,9 @@ components:
           type: integer
           minimum: 1
           maximum: 9223372036854775807
+          description: Positive signed-64 numeric JSON identifier. JavaScript clients must
+            preserve its decimal token without Number rounding. The supplied frontend
+            stores IDs internally as strings; HTTP payloads remain numeric.
         title: *id002
         description: *id003
         status: *id004

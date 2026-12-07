@@ -1,3 +1,14 @@
+# Portfolio hardening verification - latest (2026-12-06)
+
+Current implementation:84 backend tests PASS in8.89s (root),8.15s (clean-source copy) (69 baseline retained),5 frontend Node tests PASS,strict TypeScript/build26 modules PASS,correctness Ruff PASS; app statement+branch coverage95.27% (484 statements,19 missed;66 branches,7 partial). Original10+enhancement11+exact-ID5=26 Chrome workflow groups PASS with0 JS exceptions on isolated Mock8003/5176. OSV59 packages0 findings,npm audit0,pip check PASS.24-case Mock label matches:Category15,Priority12,joint9. No Live calls.
+
+Independent review2/2 PASS; root84 PASS8.89s, independent84 PASS7.40s; PORTFOLIO_HARDENING_REPORT.md and AI_EVALUATION_REPORT.md supersede historical results below. Coverage excludes scripts/frontend; remote CI and Gemini evaluation/E2E remain NOT VERIFIED. Existing-DB migration explicitly gated.
+
+Final evidence: PORTFOLIO_TEST_EVIDENCE.json;74-file source/design snapshot independently verified, aggregate733e0821deef25b2b07c2a126a1e2f84f139457fbf6cab4d91b501d8b0265d9c. Coverage: statements96.07%,branches89.39%,combined95.27%. No selected-scope unresolved FAIL. Existing-DB migration BLOCKED by explicit Owner gate; CI/Gemini NOT VERIFIED.
+
+---
+## Historical verification reports
+
 # Test report
 
 Date: 2026-12-06. Environment: Windows, Python 3.13.9 (.venv), Node 26.14.0, npm 11.21.3. All automated tests use mock/fake AI; **no live Gemini request in automated tests**. Later Owner-authorized manual live checks are recorded separately below.

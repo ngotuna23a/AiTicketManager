@@ -1,5 +1,10 @@
 # Phase 2 — IA, screens, wireframes and UX
 
+Portfolio hardening preserves the same IA, hierarchy, screens and controls.
+Decimal route/list IDs remain exact across adjacent signed-64 records. Unsupported
+browser parsing shows a retry/current-browser error; invalid signed-64 routes use
+the existing Page not found screen. No new screen or navigation level added.
+
 ## 1. Information Architecture
 
 - Dashboard: total workload, status distribution, priority distribution, links to Tickets.

@@ -73,6 +73,7 @@ frontend/src/
   components/tickets/TicketForm.tsx
   pages/{DashboardPage,TicketListPage,TicketDetailPage}.tsx
   services/api.ts          one configurable API base, typed functions
+  services/ticketId.ts     exact decimal IDs at the JSON/route boundary
   hooks/useResource.ts    reusable cancellable read loading/retry/focus refresh
   types/ticket.ts
   styles/app.css
@@ -102,3 +103,18 @@ Design gate: requirements matrix reviewed against UI routes, seven operations, c
 GET /tickets accepts optional q/category/sort/page/page_size. TicketService computes LIMIT/OFFSET; repository owns escaped LIKE predicates, category mapping, stable order and filtered count. With page or page_size, routers return pagination headers exposed through CORS; Ticket[] body/default unpaginated behavior unchanged. Controller does not issue SQL. No new endpoint or DB field.
 
 Dashboard resolution/high-priority KPIs and status bars derive from unchanged Stats DTO in React. Toast/useResource are presentation helpers, not new product modules/services. AI retry policy stays in SDK adapter, never around DB writes; no retry on local result validation or auth/config errors. Original C1/C2/C3 dependencies remain valid.
+
+## Portfolio hardening boundaries
+
+C1/C2/C3 and backend 3-tier responsibilities remain unchanged. The SPA's existing
+API client preserves signed-64 numeric JSON tokens as decimal strings internally.
+JSON.parse source context enables lossless conversion; browsers without it support
+safe IDs and reject unsafe IDs. No BigInt enters JSON requests. No endpoint, field
+type, bound or pagination shape changes.
+
+Owner approved SQLite AUTOINCREMENT for newly created Ticket tables only; this
+storage detail stays inside the existing data layer. create_all never migrates
+existing tables. See ID_MIGRATION_DECISION.md for the remaining data gate.
+Evaluation, seed, scanning and CI scripts are development tools, not product
+modules/services. Evaluation constructs the existing adapter without repositories
+or real data; Gemini execution is explicitly gated.

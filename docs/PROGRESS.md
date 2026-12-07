@@ -1,3 +1,78 @@
+# Owner-approved Git delivery — current (2026-12-07)
+
+Owner approved exactly43 whitelist files,3 commits and feature-branch-only push,
+including offline CI. RV-05 stays PARTIALLY RESOLVED; no implementation changes.
+Confirmed noreply identity is scoped to commits; global Git configuration untouched.
+
+| Delivery checkpoint | State at documentation freeze |
+|---|---|
+| Group1:10 ID/source files | COMMITTED:2b61ce154a3fc047a4d46440845447e31bbe6b2b |
+| Group2:12 CI/tooling files | COMMITTED:1fbe6e6ec1bf2cba23404428c3cb56b9dd3ebb98 |
+| Group3:21 docs/license/evidence files | This checkpoint is included in that final commit |
+| Push / synchronization / hosted CI | Verify after final commit/push; exact final SHA and run result belong to delivery response/Actions, not a pre-push assertion |
+| Boundary | STOP at External Independent Review Gate after verification |
+
+Only delivery documentation wording changed after approval; README hash override
+is recorded in PORTFOLIO_SOURCE_SNAPSHOT.json, retaining the original review map.
+Other73 frozen entries unchanged. No merge/main update, force push/history rewrite,
+real DB migration, tag/release or Live API. Previous preparation states below are
+historical. No extra documentation commit is planned beyond the approved3 commits.
+
+---
+## Archived Git Approval Gate preparation
+
+# Final Review Preparation — current (2026-12-07)
+
+**Preparation complete; Feature Freeze; STOP at Git Approval Gate.** No staging,
+commit, push, merge, tag, release, migration or Live call authorized/performed.
+Only FINAL_RELEASE_REVIEW_PACKET.md, EXTERNAL_REVIEW_FINDINGS.md, PROGRESS.md and
+HANDOFF.md are added/updated during this task; implementation stays unchanged.
+
+| Preparation phase | Status | Evidence |
+|---|---|---|
+| Git / complete inventory | PASS | Branch fix/v1.0.0-portfolio-hardening; HEAD/remote main3785a23d89017122ba52dcf525c1989dff0f6f07; index empty;43 candidates (22 modified,21 new); remote feature branch absent |
+| Frozen source verification | PASS | All74 review snapshot hashes unchanged; no new tests/build/UI runs claimed |
+| External mapping / assessment | DONE | Owner supplied definitions preserved in EXTERNAL_REVIEW_FINDINGS.md; RV-01/02/03/04/06/07 RESOLVED locally; RV-05 PARTIALLY RESOLVED |
+| Test / coverage / evaluation packet | DONE | Dated84 backend+5 frontend PASS,26 browser groups;95.27% combined coverage, seven untested arcs; all15 wrong-label cases listed |
+| Candidate security | PASS within scan scope | No credential/DB/runtime paths or symlinks in43 candidates; known-pattern scan106 current files/88 history blobs,0 findings; actual .env/credentials never read |
+| Publication proposal | READY FOR OWNER REVIEW | Explicit43-file whitelist,3 proposed commits; noreply confirmation and approval required; feature push would trigger offline CI |
+
+**Open acceptance:** RV-05's English/Vietnamese improvements and LOW generation
+are NOT MET. Only its dataset/evaluation/reporting is complete; Mock remains
+English keyword HIGH/MEDIUM and truncated summary. Earlier selected-scope PASS
+reports predate this formal external mapping. No algorithm changes under freeze.
+Hosted CI, published clean clone, Linux/Node24 and Gemini evaluation/E2E remain
+NOT VERIFIED. Old-DB migration remains explicitly forbidden and accepted as RV-02
+residual. Owner chooses publication for review with RV-05 open or a separate fix.
+
+See [FINAL_RELEASE_REVIEW_PACKET.md](FINAL_RELEASE_REVIEW_PACKET.md) for complete
+status, evidence, candidate inventory and commit/push proposal. Current task does
+not authorize Git operations, a PR or a release. Runtime servers were not probed
+or restarted in this preparation task; earlier process/port entries are history.
+
+---
+## Archived hardening delivery checkpoint (2026-12-06)
+
+# Portfolio hardening - current status (2026-12-06)
+
+Authoritative latest task: **GO WITH CONDITIONS; local delivery PASS after2/2 Independent Review & Fix rounds; STOP at Final Owner Approval Gate.** Branch fix/v1.0.0-portfolio-hardening, HEAD baseline3785a23d89017122ba52dcf525c1989dff0f6f07; local/remote main matched before edits. No commits or remote writes in this task.
+
+| Phase | Status | Evidence |
+|---|---|---|
+| Assessment | DONE | Baseline, AGENTS/plan/design/source reviewed; two ID findings reproduced in isolated DB |
+| Design | DONE | Nonbreaking frontend IDs; Owner approved AUTOINCREMENT for new DBs only; existing migration gated |
+| Implementation | DONE | ID fixes, CI, lint/coverage,24-case eval, new-file-only seed, MIT, docs |
+| Testing | PASS | 84 backend tests (69 baseline retained),95.27% app branch-inclusive coverage;5 Node tests;TS/build;26 UI groups;OSV59/npm0 advisories |
+| Independent Review and Fix | DONE | 2/2 rounds complete; P1 seed URL alias/P2 smoke cleanup fixed; final independent84 PASS7.40s; clean-source install PASS |
+| Delivery | COMPLETE LOCAL | STOP at Final Owner Approval Gate |
+
+Owner approved coverage/Ruff installation, MIT and new-DB allocation change. Noreply configuration deferred. No Live/quota, actual .env reads/writes, Owner DB writes/migration, current server termination, commit/push/merge/tag/release. API remains numeric signed64; existing-DB ID reuse remains an explicit migration gate. Details: PORTFOLIO_HARDENING_PLAN.md / PORTFOLIO_HARDENING_REPORT.md / AI_EVALUATION_REPORT.md.
+
+Final evidence: PORTFOLIO_TEST_EVIDENCE.json;74-file source/design snapshot independently verified, aggregate733e0821deef25b2b07c2a126a1e2f84f139457fbf6cab4d91b501d8b0265d9c. Coverage: statements96.07%,branches89.39%,combined95.27%. No selected-scope unresolved FAIL. Existing-DB migration BLOCKED by explicit Owner gate; CI/Gemini NOT VERIFIED.
+
+---
+## Historical delivery log (earlier tasks; not current authorization/runtime)
+
 # Progress
 
 **Git delivery follow-up — DONE:** Owner authorized commit/push to ngotuna23a/AiTicketManager. Five deliverable commits (design/backend/frontend/tests/evidence) pushed to main; exact source/evidence HEAD ba76921532ff88c00f4222eb5d84ea959dff24c8 matched remote after push. Follow-up documentation commit records that verification. See GIT_DELIVERY.md. Earlier no-commit/no-push statements are historical task gates, superseded only for this authorized Git delivery. No credentials/DB/runtime artifacts uploaded, no application changes for publication.
