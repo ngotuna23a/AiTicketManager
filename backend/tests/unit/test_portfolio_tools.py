@@ -17,8 +17,15 @@ def test_dataset_is_bilingual_balanced_and_evaluation_measured():
     assert {lang: sum(c['language'] == lang for c in cases) for lang in ('en', 'vi')} == {'en': 12, 'vi': 12}
     result = evaluate(cases, MockClassifier())
     assert result['summary']['valid'] == 24
-    assert result['summary']['joint_correct'] < 24  # Do not treat deterministic mock as production AI.
-    assert result['summary']['category_correct'] == sum(r['category_match'] for r in result['results'])
+    assert result['summary']['cases'] == len(result['results']) == 24
+    for key, field in [('category_correct', 'category_match'), ('priority_correct', 'priority_match')]:
+        assert result['summary'][key] == sum(r[field] for r in result['results'])
+    assert result['summary']['joint_correct'] == sum(r['category_match'] and r['priority_match'] for r in result['results'])
+    for row in result['results']:
+        assert row['category_match'] == (row['predicted']['category'] == row['category'])
+        assert row['priority_match'] == (row['predicted']['priority'] == row['priority'])
+    for key, total in result['summary'].items():
+        assert total == sum(values[key] for values in result['by_language'].values())
 
 
 @pytest.mark.parametrize('args', [['--provider', 'gemini'], ['--provider', 'gemini', '--allow-live'],
@@ -42,6 +49,62 @@ def test_evaluation_sanitizes_provider_exception():
     result = evaluate(load_cases()[:1], Failing())
     assert result['summary']['valid'] == 0
     assert 'synthetic-sensitive-marker' not in json.dumps(result)
+
+
+@pytest.mark.parametrize('perfect', [False, True])
+def test_metrics_are_correct_for_known_mixed_and_perfect_predictions(perfect):
+    cases = [dict(id=str(i), language='en' if i < 2 else 'vi', title='Synthetic',
+                  description='Synthetic only', category='OTHER', priority='LOW') for i in range(4)]
+    correct = {'category': 'OTHER', 'priority': 'LOW', 'summary': 'Synthetic result'}
+    outputs = [correct] * 4 if perfect else [correct,
+        {**correct, 'priority': 'HIGH'}, {**correct, 'category': 'ACCOUNT'}, {**correct, 'category': 'INVALID'}]
+    class FixtureClassifier:
+        source = 'MOCK'
+
+        def __init__(self):
+            self.outputs = iter(outputs)
+
+        def classify(self, *_):
+            return next(self.outputs)
+    result = evaluate(cases, FixtureClassifier())
+    assert result['summary'] == ({'cases': 4, 'valid': 4, 'category_correct': 4,
+                                  'priority_correct': 4, 'joint_correct': 4} if perfect else
+                                 {'cases': 4, 'valid': 3, 'category_correct': 2,
+                                  'priority_correct': 2, 'joint_correct': 1})
+
+
+def test_provider_defaults_keep_reports_separate_and_explicit_output_works(tmp_path, monkeypatch):
+    import evaluate_ai as runner
+    dataset = tmp_path / 'evaluation'
+    dataset.mkdir()
+    (dataset / 'tickets.json').write_text(json.dumps({'cases': load_cases()}), encoding='utf-8')
+    monkeypatch.setattr(runner, 'ROOT', tmp_path)
+    class FakeGemini:
+        source = 'GEMINI'
+
+        def __init__(self, settings):
+            assert settings.ai_max_attempts == '1'
+
+        def classify(self, *_):
+            return {'category': 'OTHER', 'priority': 'LOW', 'summary': 'Synthetic fake response'}
+    monkeypatch.setattr(runner, 'GeminiClassifier', FakeGemini)
+    monkeypatch.setenv('GEMINI_API_KEY', 'synthetic-not-a-real-key')
+    monkeypatch.setenv('GEMINI_MODEL', 'synthetic-model')
+    assert main(['--provider', 'mock']) == 0
+    mock_path = tmp_path / 'artifacts/ai-evaluation-mock.json'
+    before = mock_path.read_bytes()
+    assert main(['--provider', 'gemini', '--allow-live', '--limit', '1']) == 0
+    assert mock_path.read_bytes() == before
+    gemini_path = tmp_path / 'artifacts/ai-evaluation-gemini.json'
+    assert json.loads(gemini_path.read_text(encoding='utf-8'))['provider'] == 'GEMINI'
+    assert main(['--output', 'artifacts/explicit-mock.json', '--limit', '1']) == 0
+    assert (tmp_path / 'artifacts/explicit-mock.json').exists()
+
+
+def test_runner_dataset_path_rejects_non_evaluation_input():
+    with pytest.raises(SystemExit) as exc:
+        main(['--dataset', 'backend/credentials.json'])
+    assert exc.value.code == 2
 
 
 def test_demo_seed_refuses_existing_file_and_preserves_bytes(tmp_path):

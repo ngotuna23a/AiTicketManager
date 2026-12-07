@@ -59,14 +59,18 @@ def main(argv=None):
     parser.add_argument('--provider', choices=('mock', 'gemini'), default='mock')
     parser.add_argument('--allow-live', action='store_true', help='Use only AFTER explicit Owner approval.')
     parser.add_argument('--limit', type=int)
-    parser.add_argument('--output', default='artifacts/ai-evaluation-mock.json')
+    parser.add_argument('--dataset', type=Path, help='Synthetic JSON dataset inside evaluation/. Defaults to the frozen baseline.')
+    parser.add_argument('--output', help='JSON report inside artifacts/. Defaults to a provider-specific filename.')
     args = parser.parse_args(argv)
-    cases = load_cases()
+    dataset = (ROOT / (args.dataset or 'evaluation/tickets.json')).resolve()
+    if not dataset.is_relative_to(ROOT / 'evaluation') or dataset.suffix != '.json':
+        parser.error('Dataset must be a synthetic JSON file inside evaluation/.')
+    cases = load_cases(dataset)
     if args.limit is not None and not 1 <= args.limit <= len(cases):
         parser.error('limit must be between 1 and the dataset size.')
     if args.provider == 'gemini' and (not args.allow_live or args.limit is None):
         parser.error('Gemini requires Owner approval, --allow-live AND an explicit --limit budget.')
-    output = (ROOT / args.output).resolve()
+    output = (ROOT / (args.output or f'artifacts/ai-evaluation-{args.provider}.json')).resolve()
     if not output.is_relative_to(ROOT / 'artifacts') or output.suffix != '.json':
         parser.error('Output must be a JSON report inside artifacts/.')
     classifier = MockClassifier()
@@ -78,7 +82,7 @@ def main(argv=None):
         classifier = GeminiClassifier(settings)
         model = settings.gemini_model
     report = evaluate(cases[:args.limit] if args.limit else cases, classifier)
-    report.update(dataset_sha256=hashlib.sha256((ROOT / 'evaluation/tickets.json').read_bytes()).hexdigest(),
+    report.update(dataset_sha256=hashlib.sha256(dataset.read_bytes()).hexdigest(),
                   model=model, max_attempts=1, synthetic_only=True)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

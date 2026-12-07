@@ -1,3 +1,30 @@
+# Final AI quality verification — latest (2026-12-07)
+
+Current local result:119 backend PASS15.98s; independent119 PASS7.50s.5 frontend
+tests,strict TypeScript,Vite build26 modules,Ruff correctness lint,pip check PASS.
+32 Chrome groups PASS on isolated Mock8005/5178 with0 JS exceptions. App coverage:
+528/547 statements96.53%,69/76 branches90.79%,combined597/623=95.83%;19 statements
+and7 arcs remain missed. Scripts/frontend excluded from this coverage metric.
+
+All84 prior cases retained. Only RV-08's existing test function changed: replace
+the requirement to make mistakes with metric correctness/consistency assertions.
+Other54 old test functions/decorators remain AST-identical. Known perfect/mixed/
+invalid fixture predictors verify counts; fake-Gemini tests verify distinct default
+reports and preserved approval/request-budget gates without any Live call.
+
+Baseline24 Before15/12/9 → final24/24/24 (Category/Priority/Joint counts). Holdout24
+Before9/8/4 → first-after15/14/10 → final diagnostic16/14/10. Datasets unchanged;
+first-after retained, no held-out label tuning.2 review/fix rounds done, all4
+verified findings fixed. Raw artifacts ignored; portable evidence and full failure
+list: FINAL_AI_QUALITY_EVIDENCE.json / FINAL_AI_QUALITY_REPORT.md.
+
+Latest hosted CI remains the previously published13b91d1 PASS. These new local
+changes are NOT VERIFIED on hosted CI until separately approved push. No Owner DB
+read/migration, API/schema/dependency change or Live API. Stop at Git Approval Gate.
+
+---
+## Archived portfolio hardening verification
+
 # Portfolio hardening verification - latest (2026-12-06)
 
 Current implementation:84 backend tests PASS in8.89s (root),8.15s (clean-source copy) (69 baseline retained),5 frontend Node tests PASS,strict TypeScript/build26 modules PASS,correctness Ruff PASS; app statement+branch coverage95.27% (484 statements,19 missed;66 branches,7 partial). Original10+enhancement11+exact-ID5=26 Chrome workflow groups PASS with0 JS exceptions on isolated Mock8003/5176. OSV59 packages0 findings,npm audit0,pip check PASS.24-case Mock label matches:Category15,Priority12,joint9. No Live calls.
