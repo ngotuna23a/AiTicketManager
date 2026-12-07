@@ -1,146 +1,143 @@
-# Desk — AI Ticket Management
+﻿# Desk — AI Ticket Management
 
-A local full-stack portfolio project for Support Staff to record requests, track work and explicitly classify Tickets. Built through requirements, UX, architecture, implementation, tests and review. This is a single-user demo, not a production support platform.
+A local, single-user portfolio MVP with three modules: Ticket Management, AI Classification and Dashboard. React + TypeScript + Vite, FastAPI, SQLAlchemy and SQLite. No authentication or production hosting is included.
 
-![Enhanced dashboard captured from the running application with synthetic data](docs/screenshots/portfolio-dashboard.png)
+![Dashboard with synthetic support requests](docs/screenshots/portfolio-dashboard.png)
+
+**v1.0.0 candidate — External Independent Review Gate.** Owner approved publication of this frozen candidate on `fix/v1.0.0-portfolio-hardening`; no release/tag or main merge is authorized. Check the Actions link for the actual run at the commit being reviewed; configuration alone is not a passing CI result.
+
+[![CI](https://github.com/ngotuna23a/AiTicketManager/actions/workflows/ci.yml/badge.svg?branch=fix%2Fv1.0.0-portfolio-hardening)](https://github.com/ngotuna23a/AiTicketManager/actions/workflows/ci.yml)
 
 ## Features
 
-- Create, read, update and delete Tickets; literal title/description search, status/priority/category filters, four stable sort orders and server-side pagination.
-- Three React screens: dashboard, list with embedded Create form, detail with embedded Edit form.
-- Dashboard counters read from SQLite through the API, with resolution rate, high-priority insight and accessible status-distribution bars.
-- On-demand category, priority and summary classification; deterministic **Mock/Demo** by default.
-- Optional Gemini adapter with structured output validation, finite timeout, sanitized errors and no silent fallback. One Owner-authorized synthetic live adapter check passed; live API persistence/UI and quota reliability remain unverified.
-- Content edits clear stale summaries/AI metadata; atomic classification updates reject concurrent edits (409) and deleted records (404).
-- Dismissible success toasts, retryable inline errors, cancelled stale reads, focus/Refresh data updates and a keyboard-focusable responsive table.
+- Ticket CRUD, literal search, category/status/priority filters, stable sorting and server-side pagination.
+- Dashboard counts, resolution rate, high-priority insight and accessible status-distribution bars, derived from SQLite data.
+- Explicit classification with Category, Priority and Summary; human review/editing; independent Mock and Gemini adapters.
+- Strict input/output validation, safe errors, bounded timeout/retry and stale-classification protection.
+- Loading/empty/error states, success toasts, responsive layout, labelled controls and delete confirmation.
+- Exact signed-64 ID handling across frontend routes and mutations. New databases prevent deleted Ticket ID reuse; existing databases require a separately approved migration.
 
-## Architecture and stack
+## Clean-clone Quickstart (offline Mock)
 
-```mermaid
-flowchart LR
-  UI[React + TypeScript + Vite] -->|HTTP JSON| HTTP[FastAPI routers]
-  HTTP --> Services[TicketService / DashboardService]
-  Services --> Repo[TicketRepository]
-  Repo --> DB[(SQLite / SQLAlchemy)]
-  Services --> AI[AIClassifier]
-  AI --> Mock[MockClassifier]
-  AI --> Gemini[Optional GeminiClassifier]
-```
+Prerequisites: Python 3.13, Node 24+ with npm, Git, network for dependency installation. Locally verified on Windows with Python 3.13.9, Node 26.14.0 and npm 11.21.3. CI targets Python 3.13 and Node 24 on Ubuntu; inspect the actual Actions run before claiming a hosted PASS.
 
-Python 3.13.9, Node 26.14.0 and npm 11.21.3 were used locally. Exact direct dependencies are in `backend/requirements.txt` and `frontend/package.json`; resolved versions are in `backend/requirements.lock.txt` and `frontend/package-lock.json`. No global runtime or package upgrade is required.
-
-Backend separates HTTP, business logic and persistence. Two tables: `categories` and `tickets`. Foreign keys are enabled, categories seeded idempotently; no real customer data seeded. No router/UI library, authentication, RAG, agents, jobs, cloud deployment or Docker.
-
-## Windows PowerShell setup
-
-Run from `D:\AI-Ticket-Management` (or your checkout path). Dependency installation requires network and your environment's normal approval.
+PowerShell, from your chosen parent directory:
 
 ```powershell
+git clone --branch fix/v1.0.0-portfolio-hardening --single-branch https://github.com/ngotuna23a/AiTicketManager.git
+Set-Location AiTicketManager
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.lock.txt
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
 Set-Location frontend
 npm ci
 Set-Location ..
 ```
 
-The application reads process environment variables. For convenient local configuration, use `backend/.env` and start Uvicorn with `--env-file .env` as below; Uvicorn loads it before importing the app. Existing process variables take precedence. If the file is absent, copy `backend/.env.example` to `backend/.env` privately. The local file is Git-ignored; never commit it or send its contents through chat. Defaults remain mock.
+Use the review feature branch above after its approved push; `main` remains at the earlier baseline until a separate merge approval. For the running app alone, `backend/requirements.lock.txt` installs runtime and existing tests; `requirements-dev.txt` also pins coverage and Ruff. No global upgrade or API Key is required.
 
-Terminal 1 — backend:
+Optional demo seed, from repo root:
 
 ```powershell
-Set-Location D:\AI-Ticket-Management\backend
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8000 --no-access-log
+.\.venv\Scripts\python.exe scripts/seed_demo.py --database backend/portfolio-demo.db
 ```
 
-Terminal 2 — frontend:
+This creates 24 synthetic English/Vietnamese Tickets with manually assigned labels/statuses. It refuses existing files and SQLite companion files; rerunning cannot overwrite or reset data. Choose another NEW filename if it already exists. No AI calls occur. The seeded DB is Git-ignored and is not part of a clean clone.
+
+Terminal 1, backend:
 
 ```powershell
-Set-Location D:\AI-Ticket-Management\frontend
+Set-Location backend
+$env:AI_MODE = 'mock'
+$env:DATABASE_URL = 'sqlite:///./portfolio-demo.db'
+$env:FRONTEND_ORIGIN = 'http://127.0.0.1:5173'
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Without the optional seed, startup creates an empty database and four fixed categories. The commands do not load `.env`. Persist Tickets by keeping the same DB path and backend working directory on restart; browser reload does not erase SQLite records. Never delete an Owner database to reset the demo.
+
+Terminal 2, from repo root:
+
+```powershell
+Set-Location frontend
 npm run dev
 ```
 
-Open [the app](http://127.0.0.1:5173), [Swagger](http://127.0.0.1:8000/docs), or [OpenAPI JSON](http://127.0.0.1:8000/openapi.json). Use `127.0.0.1` consistently: the default CORS origin is exactly `http://127.0.0.1:5173`. Ports must be free; Vite uses strictPort.
+Open [app](http://127.0.0.1:5173), [Swagger](http://127.0.0.1:8000/docs) and [OpenAPI JSON](http://127.0.0.1:8000/openapi.json). Use `127.0.0.1` consistently for CORS. If ports are occupied, leave existing servers alone: choose a separate DB and free ports, update FRONTEND_ORIGIN and VITE_API_BASE_URL. For example use backend 8003 and frontend 5176; for a second Vite instance in the same checkout, its CLI supports `npm run dev -- --port 5176 --strictPort --bypass-lock`.
 
-Database defaults to `sqlite:///./tickets.db` relative to backend cwd. Schema and four fixed categories initialize on startup. No automatic destructive reset or migration. To select a separate demo DB, set `$env:DATABASE_URL = 'sqlite:///./demo-smoke.db'` before starting the backend.
+## Architecture and design
 
-The delivered24 preloaded demo Tickets are in `backend/demo-smoke.db`, and the current main app uses that file. Keep the same DATABASE_URL and backend working directory to retain them on restart; a different `.env` database URL opens a different database. Current enhancement demo runs in MOCK mode; no live request was made during this task.
-
-## API contract
-
-Canonical [OpenAPI 3.0.3 YAML](docs/openapi.yaml) is served at `/openapi.json`; `/docs` renders it. It is not a relabeled generated 3.1 schema. Tests validate the spec, check runtime drift and validate real response payloads. The `x-ai-mode` extension reports runtime provider mode for the UI; persisted `classification_source` identifies each saved result.
-
-| Method | Endpoint | Behavior |
-|---|---|---|
-| POST | `/tickets` | title/description, 201 |
-| GET | `/tickets?status=OPEN&priority=HIGH` | Legacy unpaginated Ticket array, filters optional |
-| GET | `/tickets/{id}` | detail, 200/404 |
-| PATCH | `/tickets/{id}` | allowed fields only, 200 |
-| DELETE | `/tickets/{id}` | 204, no body |
-| POST | `/tickets/{id}/classify` | validated, persisted classification |
-| GET | `/dashboard/stats` | total/by_status/by_priority |
-
-Errors share `{ "error": { "code": "...", "message": "..." } }`. Invalid inputs return 422; upstream/invalid output 502; unavailable configuration/provider 503; timeout 504; stale classification 409. User PATCH cannot write summary, IDs, timestamps or AI metadata. Only category accepts explicit null; omitted fields remain unchanged.
-
-Optional list parameters: `q` (trimmed literal substring, max200/no NUL), `category`, `sort=newest|oldest|priority|updated`, `page` (1–1000000), `page_size` (1–100). Existing status/priority filters combine with AND. Supplying either pagination parameter enables paging with defaults1/10; body stays `Ticket[]` and `X-Total-Count`, `X-Page`, `X-Page-Size` headers carry metadata (CORS-exposed). Calls without paging stay unpaginated. Search escapes `%`/`_`; case behavior follows SQLite ASCII-oriented LIKE. UI defaults10 rows, preserves filters/sort in URL and resets page when applying controls. All valid status transitions remain allowed, including direct resolve/reopen.
-
-## Offline demo (about 3 minutes)
-
-1. View the empty dashboard, then open Tickets and Create ticket.
-2. Use synthetic text: **Urgent invoice question** / **Demo only: invoice payment appears blocked.**
-3. Search/filter/sort the list; use Previous/Next or change page size. Open detail and select Classify. Observe **Mock/Demo**, BILLING/HIGH and the saved summary, then review/edit category or priority.
-4. Edit description/status. Old summary/source/time clear; category/priority remain adjustable.
-5. Open dashboard to see actual counts, resolution rate and high-priority KPI. Return to detail and test Delete cancellation/confirmation and success toasts.
-
-Mock uses simple deterministic keywords and is not evidence of real AI classification quality. After installation the mock app needs no internet or key. Swagger's default JS/CSS CDN does need network for its browser UI; the YAML/JSON contract remains local.
-
-## Optional Gemini configuration
-
-Detailed safe local setup: [Gemini Live Mode Owner guide](docs/GEMINI_LIVE_SETUP.md). Enter the key privately in Git-ignored `backend/.env` or use the masked PowerShell alternative; **never send a key through chat**. The limited synthetic adapter check passed; follow the guide to configure Gemini mode for Owner UI review. Further live calls require authorization.
-
-Live API calls and transmitting Ticket text require separate Owner permission. Do not use real customer data in this demo. Original offline delivery made no live calls; a later Owner-requested key check passed through the live adapter with synthetic data after a provider-schema fix. See TEST_REPORT.md for its limits and an earlier transient503. Persistent Gemini mode still needs local configuration and backend restart.
-
-After permission, configure process variables `AI_MODE=gemini`, `GEMINI_API_KEY` (through your secure local mechanism), `GEMINI_MODEL` (an account-accessible model you verify), and optionally `AI_TIMEOUT_SECONDS` (default 20, allowed >0 and <=120). Restart backend. No live model is assumed or hardcoded. Never commit/paste a key into source, docs, logs or screenshots.
-
-`AI_MAX_ATTEMPTS` defaults1; opt into2 only if needed. The SDK retries transient transport failures (including timeout) and HTTP429/500/502/503/504 with short bounded backoff, never configuration/auth/input/local validation errors. Timeout applies per attempt, so2 attempts can use roughly twice the configured wait/quota. No automatic Gemini→Mock fallback: failure preserves saved data; retry explicitly or configure Mock/Demo. No Live API calls were made during the enhancement task.
-
-Gemini mode displays an external-provider notice before classification; missing key/model returns 503 and never falls back to mock. Structured JSON is revalidated locally; no tools, SQL, status changes or external actions are granted to the model. Adapter automated tests use fake clients only.
-
-## Validation
-
-```powershell
-# Backend (isolated temporary databases)
-Set-Location D:\AI-Ticket-Management\backend
-..\.venv\Scripts\python.exe -m pytest -q
-
-# TypeScript and production build
-Set-Location ..\frontend
-npm run build
-
-# Real UI smoke: Chrome must already be installed; run mock backend on an EMPTY
-# separate demo-smoke.db and Vite on :5173 first. Never use an Owner database.
-Set-Location ..
-.\.venv\Scripts\python.exe scripts/ui_smoke.py
-
-# Enhancement UI suite: EMPTY isolated mock DB and explicit URLs only
-$env:SMOKE_FRONTEND_URL = 'http://127.0.0.1:5175'
-$env:SMOKE_API_URL = 'http://127.0.0.1:8002'
-.\.venv\Scripts\python.exe scripts/enhancement_ui_smoke.py
+```mermaid
+flowchart LR
+  UI[React SPA] --> HTTP[FastAPI controllers]
+  HTTP --> S[TicketService / DashboardService]
+  S --> R[TicketRepository]
+  R --> DB[(SQLAlchemy / SQLite)]
+  S --> AI[AIClassifier]
+  AI --> Mock[MockClassifier]
+  AI --> Gemini[Optional Gemini Developer API]
 ```
 
-Module enhancement suite: **69 backend tests PASS** (32 unit,37 integration), retaining all44 earlier regression cases. TypeScript/Vite build PASS, valid OpenAPI3.0.3; **10 original +11 enhancement Chrome workflow groups PASS**, zero JS exceptions. Two independent review/fix rounds completed with no unresolved findings identified. Dependency audits report no known vulnerabilities for57 pinned Python packages (OSV) and the frontend lockfile (npm audit); this is not a guarantee against undiscovered issues. See [enhancement plan](docs/MODULE_ENHANCEMENT_PLAN.md), [enhancement report](docs/MODULE_ENHANCEMENT_REPORT.md), [test evidence](docs/TEST_REPORT.md) and historical [hardening review](docs/FINAL_REVIEW_REPORT.md). No coverage percentage/performance metric measured. Lint not configured. Screenshots use synthetic data from the real app.
+The backend keeps presentation, business logic and data access separate. Provider adapters never access the DB. Classification validates an immutable snapshot and commits with an updated_at guard; no DB transaction spans a provider call. Frontend pages/components/hooks/services/types remain within the existing structure. No new module, layer or stack.
 
-## Design and delivery documents
+[INVEST requirements](docs/requirements.md) · [IA and UX](docs/uiux.md) · [C4 and structure](docs/architecture.md) · [ERD](docs/erd.md) · [Class diagram](docs/class-diagram.md) · [Sequence diagrams](docs/sequence-diagrams.md) · [OpenAPI 3.0.3](docs/openapi.yaml).
 
-- [Feasibility](docs/FEASIBILITY.md), [INVEST requirements and traceability](docs/requirements.md), [IA/wireframes/UX](docs/uiux.md).
-- [C4 and source structure](docs/architecture.md), [ERD/data dictionary](docs/erd.md), [class UML](docs/class-diagram.md), [three sequence diagrams](docs/sequence-diagrams.md).
-- [Test evidence](docs/TEST_REPORT.md), [final security/design review](docs/FINAL_REVIEW_REPORT.md), [progress](docs/PROGRESS.md), [handoff](docs/HANDOFF.md).
-- [Module enhancement plan](docs/MODULE_ENHANCEMENT_PLAN.md) and [verification/review report](docs/MODULE_ENHANCEMENT_REPORT.md).
+Seven operations: POST/GET `/tickets`, GET/PATCH/DELETE `/tickets/{id}`, POST `/tickets/{id}/classify`, GET `/dashboard/stats`. Canonical OpenAPI is validated against runtime routes and responses. List pagination preserves `Ticket[]` plus X-Total-Count/X-Page/X-Page-Size headers. All valid status transitions, including resolve/reopen, remain supported.
 
-Limitations: local single-user scope; no auth, production deployment, migration system, persisted AI reasoning/suggested resolution, complete live Gemini workflow validation, performance/load testing or exhaustive accessibility audit. No new database index/schema added for this small dataset. SQLite concurrency guard protects classification; this is not a multi-user production guarantee. Final Owner Approval Gate is the delivery boundary; no push/release/publication performed.
+HTTP Ticket IDs remain positive signed-64 JSON **numbers**. React preserves decimal tokens as strings using JSON.parse source context; older browsers support safe integers and reject unsafe IDs without rounding. Use a current browser. New DBs use AUTOINCREMENT. **Existing DBs retain ID reuse until separately migrated**, see [ID decision and migration proposal](docs/ID_MIGRATION_DECISION.md).
 
-## Portfolio CV bullets
+## Three-minute demo
 
-- Built a full-stack support-ticket application with React, TypeScript, FastAPI and SQLite, including searchable/filterable/sortable paginated lists and database-derived dashboard KPIs.
-- Designed a three-tier backend and documented INVEST requirements, C4 architecture, ERD, UML and a validated OpenAPI 3.0.3 contract.
-- Implemented on-demand classification through independent mock/Gemini adapters, with strict structured validation, bounded retry/timeout policies, human review and stale-update protection.
-- Verified the local application using69 unit/integration tests, backward-compatible OpenAPI contract checks, a production frontend build and21 real-browser workflow groups.
+1. Start Mock with the optional synthetic seed; inspect KPI totals and status distribution.
+2. Search/filter/sort Tickets and change pages. Create `Urgent invoice question` / `Synthetic demo: payment appears blocked.`
+3. Open it, click Classify and inspect Mock/Demo, BILLING/HIGH and summary. Edit priority/category to demonstrate human review.
+4. Change description/status; stale summary/source/time clear. Revisit Dashboard to see updated counts.
+5. Try Delete cancellation, then confirmation; inspect success toast and refreshed list.
+
+[Screenshots](docs/screenshots) show actual local UI with synthetic data. They do not prove Live classification or deployment.
+
+## AI evidence and safe configuration
+
+| Mode/check | Evidence |
+|---|---|
+| Mock workflows | Local API/UI tests PASS, no key/network required by app |
+| Mock quality | 24-case measured Category 15/24, Priority 12/24, joint 9/24; English keyword demo with poor Vietnamese/LOW handling |
+| Historical limited Gemini | One Owner-authorized synthetic adapter result PASS after a provider-schema fix |
+| Gemini evaluation / full API→DB→UI persistence | NOT VERIFIED; no Live requests in this hardening task |
+
+Read [AI evaluation and gated E2E procedure](docs/AI_EVALUATION_REPORT.md) and [private Gemini setup](docs/GEMINI_LIVE_SETUP.md). Configure the key only in your backend process or a private Git-ignored `backend/.env` that **you** edit. If creating that file, copy `.env.example` only when absent; never overwrite an existing file. Uvicorn can load it with `--env-file .env`, but Mock Quickstart deliberately does not. Never send keys in chat, commit them, put them in VITE_* variables or show them in logs/screenshots.
+
+Gemini sends Ticket title/description to Google's external API only on explicit classification. Use synthetic data, review provider privacy/quota terms and obtain separate Owner approval before any call. Structured validation limits shape, not semantic correctness or prompt-injection resistance. No silent fallback.
+
+## Tests, lint and evaluation
+
+From repo root (PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m ruff check .
+Set-Location backend
+..\.venv\Scripts\python.exe -m coverage run --rcfile=../pyproject.toml -m pytest -q
+..\.venv\Scripts\python.exe -m coverage report --rcfile=../pyproject.toml --fail-under=80
+Set-Location ../frontend
+npm test
+npm run typecheck
+npm run build
+Set-Location ..
+.\.venv\Scripts\python.exe scripts/evaluate_ai.py --provider mock
+.\.venv\Scripts\python.exe scripts/scan_secrets.py --history
+.\.venv\Scripts\python.exe scripts/audit_dependencies.py --output artifacts/portfolio-dependency-audit.json
+```
+
+All 69 baseline regression tests are retained. Additional ID/tooling tests, measured coverage and browser results are detailed in [Portfolio Hardening Report](docs/PORTFOLIO_HARDENING_REPORT.md) and [Test Report](docs/TEST_REPORT.md). Backend coverage measures app statements/branches, not all dev scripts or frontend. Node unit tests exercise exact ID parsing; full frontend coverage is not claimed. [CI workflow](.github/workflows/ci.yml) uses pinned Actions, contents:read and no credentials/Live calls. A prepared workflow is not a GitHub PASS.
+
+Browser scripts require a NEW, EMPTY, isolated Mock DB, Chrome on Windows and explicit `SMOKE_API_URL`/`SMOKE_FRONTEND_URL`; instructions/evidence are in the report. They must never target the Owner demo DB. Reports/runtime artifacts/DBs remain ignored. Pattern-based secret scanning is not proof that all secrets are absent. No auth, production/security certification, exhaustive accessibility audit or load-testing claim.
+
+## Portfolio bullets
+
+- Built a React/TypeScript support workspace and FastAPI three-tier backend with validated OpenAPI 3.0.3, SQLite persistence and searchable, paginated Ticket workflows.
+- Implemented human-reviewed classification through independent Mock/Gemini adapters with structured validation, bounded retries/timeouts and stale-update guards.
+- Preserved exact signed-64 identifiers across browser CRUD; added isolated regression, browser and bilingual synthetic evaluation evidence.
+- Prepared least-privilege GitHub Actions CI, correctness lint and measured backend branch coverage; verify hosted run results separately. Full Gemini workflow remains unverified.
+
+## License and delivery
+
+[MIT License](LICENSE), selected by the Owner. Owner approved exactly43 whitelist files in3 commits and a feature-branch push with offline CI, using the confirmed GitHub noreply identity. Stop at **External Independent Review Gate**. RV-05 remains **PARTIALLY RESOLVED**: the measured Mock still lacks improved bilingual handling and LOW generation. See [review packet](docs/FINAL_RELEASE_REVIEW_PACKET.md) and [external findings](docs/EXTERNAL_REVIEW_FINDINGS.md). No main merge, history rewrite, DB migration, tag/release or Live call is authorized.

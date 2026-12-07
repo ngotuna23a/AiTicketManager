@@ -1,5 +1,9 @@
 # Backend UML class diagram
 
+Portfolio note: Ticket/TicketRead.id remain Python int and HTTP numeric signed-64.
+Only the frontend Ticket view model uses string IDs via ticketId.ts. Ticket's
+SQLite table enables AUTOINCREMENT for new databases; existing DDL is preserved.
+
 ```mermaid
 classDiagram
   class Category {

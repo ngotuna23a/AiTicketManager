@@ -1,0 +1,215 @@
+{
+  "verification_date_local": "2026-12-06",
+  "timezone": "Asia/Bangkok",
+  "baseline_head": "3785a23d89017122ba52dcf525c1989dff0f6f07",
+  "branch": "fix/v1.0.0-portfolio-hardening",
+  "delivery_state": "LOCAL_UNCOMMITTED_FINAL_OWNER_APPROVAL_GATE",
+  "backend": {
+    "status": "PASS",
+    "pytest_cases": 84,
+    "unit_directory_cases": 42,
+    "integration_directory_cases": 42,
+    "duration_seconds": 8.89,
+    "baseline_regression_cases_retained": 69,
+    "baseline_test_functions_ast_unchanged": 43,
+    "coverage_scope": "backend/app only, branch=true, not scripts/frontend",
+    "coverage_totals": {
+      "covered_lines": 465,
+      "num_statements": 484,
+      "percent_covered": 95.27272727272727,
+      "percent_covered_display": "95.27",
+      "missing_lines": 19,
+      "excluded_lines": 4,
+      "percent_statements_covered": 96.07438016528926,
+      "percent_statements_covered_display": "96.07",
+      "num_branches": 66,
+      "num_partial_branches": 7,
+      "covered_branches": 59,
+      "missing_branches": 7,
+      "percent_branches_covered": 89.39393939393939,
+      "percent_branches_covered_display": "89.39"
+    }
+  },
+  "clean_source_copy": {
+    "status": "PASS",
+    "source_files": 57,
+    "copied_env_files": 0,
+    "copied_owner_databases": 0,
+    "new_venv_install": "backend/requirements-dev.txt",
+    "pytest_cases": 84,
+    "duration_seconds": 8.15,
+    "frontend": "npm ci,5 tests,tsc/build PASS",
+    "limitations": "Windows/Python3.13/Node26 local source copy, not published clone, Linux or Node24 execution"
+  },
+  "frontend": {
+    "tests": 5,
+    "unit_status": "PASS",
+    "typescript": "PASS",
+    "build": "PASS",
+    "vite_modules": 26
+  },
+  "lint": {
+    "tool": "ruff",
+    "version": "0.17.6",
+    "status": "PASS",
+    "rules": [
+      "E9",
+      "F63",
+      "F7",
+      "F82",
+      "F401",
+      "F811",
+      "F821"
+    ]
+  },
+  "ui": {
+    "status": "PASS",
+    "browser": "Chrome headless",
+    "groups_total": 26,
+    "reports": {
+      "ui-smoke.json": {
+        "status": "PASS",
+        "browser": "Chrome headless",
+        "checks": [
+          "empty dashboard and counters",
+          "create and detail deep link",
+          "combined filters",
+          "mock classify and persisted source",
+          "network error retains record and retry succeeds",
+          "edit clears stale AI metadata and preserves priority/category",
+          "dashboard actual counts and mobile viewport",
+          "delete cancellation and confirmed delete",
+          "not-found state",
+          "Swagger renders canonical contract with seven operations"
+        ],
+        "javascript_exceptions": [],
+        "mode": "MOCK",
+        "live_gemini": "NOT VERIFIED"
+      },
+      "enhancement-ui-smoke.json": {
+        "status": "PASS",
+        "checks": [
+          "server pagination, page reset and highest-priority sorting",
+          "valid custom URL page size matches dropdown and server page",
+          "literal search with combined filters and URL state",
+          "out-of-range empty state and first-page recovery",
+          "database-derived resolution rate, high-priority KPI and status bars",
+          "mobile dashboard/list without page overflow",
+          "create/delete flash toasts and keyboard-labelled dismiss",
+          "successful human edit clears stale AI error and success state",
+          "untrusted Ticket/mock summary render as text, not executable HTML",
+          "deleted-Ticket reload clears stale details and mutation controls",
+          "dashboard refreshes after create/delete without hardcoded counts"
+        ],
+        "javascript_exceptions": [],
+        "mode": "MOCK",
+        "live_api_calls": 0,
+        "frontend_url": "http://127.0.0.1:5176",
+        "api_url": "http://127.0.0.1:8003"
+      },
+      "portfolio-id-ui-smoke.json": {
+        "status": "PASS",
+        "checks": [
+          "distinct exact list links",
+          "exact detail + classification",
+          "exact edit with unchanged neighbor",
+          "exact delete with preserved neighbor",
+          "out-of-range route rejected"
+        ],
+        "javascript_exceptions": [],
+        "live_api_calls": 0
+      }
+    },
+    "database": "artifacts/portfolio-smoke-20261206-a.db",
+    "owner_database_accessed": false
+  },
+  "mock_evaluation": {
+    "status": "PASS_EXECUTION",
+    "dataset_sha256": "5979b12a7ae63a4dd959f6a806a86143ae1a371097f76400e7cc5ddd26a6d384",
+    "summary": {
+      "cases": 24,
+      "valid": 24,
+      "category_correct": 15,
+      "priority_correct": 12,
+      "joint_correct": 9
+    },
+    "by_language": {
+      "en": {
+        "cases": 12,
+        "valid": 12,
+        "category_correct": 12,
+        "priority_correct": 8,
+        "joint_correct": 8
+      },
+      "vi": {
+        "cases": 12,
+        "valid": 12,
+        "category_correct": 3,
+        "priority_correct": 4,
+        "joint_correct": 1
+      }
+    },
+    "limitations": "Synthetic label matches only; not Gemini or production accuracy"
+  },
+  "demo_seed": {
+    "status": "PASS",
+    "new_db_records": 24,
+    "classification_calls": 0,
+    "existing_file_refusal_exit": 2,
+    "existing_file_sha256_unchanged": true,
+    "regressions": [
+      "existing file",
+      "WAL companion",
+      "URL query alias refused before file creation"
+    ]
+  },
+  "security": {
+    "pip_check": "PASS",
+    "osv_pinned_packages_checked": 59,
+    "osv_findings": 0,
+    "npm_advisories": 0,
+    "secret_scan": {
+      "status": "PASS",
+      "files_checked": 104,
+      "history_blobs_checked": 88,
+      "history_requested": true,
+      "findings": [],
+      "limitations": "Known patterns and credential paths only; not proof that all secrets are absent. Ignored runtime files are never read."
+    }
+  },
+  "independent_reviews": {
+    "round1": {
+      "status": "TWO_FINDINGS_FIXED",
+      "backend_cases": 82,
+      "duration_seconds": 8.22,
+      "findings": [
+        "P1 seed URL query alias",
+        "P2 mismatched smoke cleanup"
+      ]
+    },
+    "round2": {
+      "status": "PASS_NO_NEW_VERIFIED_FINDINGS",
+      "backend_cases": 84,
+      "duration_seconds": 7.4,
+      "source_snapshot_verified_files": 74,
+      "aggregate_sha256": "733e0821deef25b2b07c2a126a1e2f84f139457fbf6cab4d91b501d8b0265d9c"
+    }
+  },
+  "not_verified": [
+    "GitHub hosted CI",
+    "Linux/Node24 runtime",
+    "Gemini evaluation",
+    "Full live API-DB-UI persistence",
+    "Production/load/exhaustive accessibility"
+  ],
+  "owner_gates": [
+    "Existing database migration explicitly not authorized",
+    "Git commit/push/merge/tag/release and noreply identity deferred",
+    "Any live request/quota requires separate approval"
+  ],
+  "live_api_calls": 0,
+  "owner_database_mutations": 0,
+  "commits_created": 0,
+  "remote_writes": 0,
+  "source_snapshot": "PORTFOLIO_SOURCE_SNAPSHOT.json"
+}

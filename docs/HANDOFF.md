@@ -1,3 +1,93 @@
+# External Independent Review Handoff — 2026-12-07
+
+Owner approved the43-file whitelist,3 commits and feature-branch-only push with
+offline CI. **RV-05 remains PARTIALLY RESOLVED. Implementation unchanged.**
+
+- Review branch: `fix/v1.0.0-portfolio-hardening`; base:
+  `3785a23d89017122ba52dcf525c1989dff0f6f07`.
+- Group1: `2b61ce154a3fc047a4d46440845447e31bbe6b2b`.
+- Group2: `1fbe6e6ec1bf2cba23404428c3cb56b9dd3ebb98`.
+- This handoff is frozen before the third documentation commit/push. The final
+  exact SHA, clean working tree/remote equality and actual CI status are checked
+  after push and reported in the delivery response. Do not infer a hosted PASS
+  from this pre-push checkpoint or the historical local test results.
+- Branch: https://github.com/ngotuna23a/AiTicketManager/tree/fix/v1.0.0-portfolio-hardening
+- Packet: https://github.com/ngotuna23a/AiTicketManager/blob/fix/v1.0.0-portfolio-hardening/docs/FINAL_RELEASE_REVIEW_PACKET.md
+- CI: https://github.com/ngotuna23a/AiTicketManager/actions/workflows/ci.yml
+- Owner confirmed noreply author/committer email; configured only for each commit.
+  README now targets the review branch; its documentation-only hash override is
+  recorded alongside the preserved original74-file review snapshot. Other73
+  reviewed entries stay unchanged. No source/test/tool/workflow modifications.
+
+Stop at **External Independent Review Gate** after publication verification. No
+PR/main merge, force push, history rewrite, DB migration, tag/release or Live API.
+No fourth commit is authorized/planned solely to embed its own final SHA here.
+Use the actual published tip in the delivery response/GitHub history for review;
+earlier gates, process IDs, no-publication statements and local evidence below
+remain archived checkpoints. No claim that RV-05 or Live evaluation is complete.
+
+---
+## Archived Git Approval Gate preparation
+
+# Git Approval Gate Handoff — current (2026-12-07)
+
+**Final Review Preparation complete; Feature Freeze; STOP at Git Approval Gate.**
+Start with [FINAL_RELEASE_REVIEW_PACKET.md](FINAL_RELEASE_REVIEW_PACKET.md) and
+[EXTERNAL_REVIEW_FINDINGS.md](EXTERNAL_REVIEW_FINDINGS.md). Only those two new
+documents and PROGRESS/HANDOFF change in this task; no implementation changes.
+
+- Branch: fix/v1.0.0-portfolio-hardening. Local HEAD and remote main both
+  3785a23d89017122ba52dcf525c1989dff0f6f07. Remote feature branch absent at check;
+  no staged changes or commits.43 whitelist candidates:22 modified,21 new.
+- Frozen74-file snapshot verified unchanged. Reused actual2026-12-06 evidence:
+  84 backend PASS8.89s (independent7.40s, clean-copy8.15s),5 Node tests, lint,
+  TypeScript/build and26 UI groups PASS. No rerun/current runtime claim here.
+- Coverage:465/484 statements96.07%;59/66 branches89.39%; combined95.27%.
+  Packet lists all19 missed statements and seven missing branch arcs.
+- Official RV mapping supplied by Owner and assessed against current source:
+  six RESOLVED locally; **RV-05 PARTIALLY RESOLVED**. Mock unchanged: English-only
+  keywords, no LOW branch, truncated summary. Dataset/reporting done; EN/VI quality
+  improvement acceptance NOT MET. Feature Freeze prohibits fixing it in this task.
+- Mock actual Category Accuracy62.5%, Priority Accuracy50%, joint37.5% on24
+  synthetic cases; packet lists all15 wrong-label cases. No Gemini accuracy claim.
+- Candidate safety: no secrets detected within known-pattern scan scope; no real
+  credential/DB/runtime files or symlinks in whitelist.106 current publishable
+  files/88 history blobs scanned; ignored real .env/credentials were never read.
+- New DB AUTOINCREMENT fix is local; legacy DB reuse remains accepted RV-02
+  residual. No Owner DB access/migration. Hosted CI, published clone, Linux/Node24
+  and Gemini evaluation/E2E remain NOT VERIFIED.
+- Proposed Git sequence:10 ID files,12 CI/tooling files,21 docs/license/evidence
+  files in3 commits, then feature-branch-only push after approval. Push matches
+  fix/** and would activate offline CI. No main update/force-push/PR/merge/release.
+
+Owner decisions before publication: approve the exact whitelist/commit+push scope
+and CI execution, confirm author/committer GitHub noreply identity, and decide
+whether to publish for review with RV-05 open or separately authorize a later fix.
+Do not silently close RV-05, configure identity, stage files or call Live API.
+Existing source/design snapshot is raw-byte/Windows line-ending sensitive; GitHub
+review must use actual published commit SHAs/diff. Existing runtime processes were
+not inspected/restarted here; earlier ports/process IDs below are historical.
+
+---
+## Archived hardening handoff (2026-12-06)
+
+# Portfolio hardening handoff - current (2026-12-06)
+
+**Local delivery PASS after2/2 Independent Review & Fix rounds. STOP at Final Owner Approval Gate.** Delivery boundary: Final Owner Approval Gate. Read PORTFOLIO_HARDENING_REPORT.md first. Earlier sections below are archived and may contain stale Git/process information.
+
+- Branch fix/v1.0.0-portfolio-hardening; local HEAD and baseline remote main3785a23d89017122ba52dcf525c1989dff0f6f07, edits uncommitted. GitHub workflow local only; remote CI NOT VERIFIED.
+- Fixed exact signed64 frontend IDs without HTTP contract changes. Owner approved AUTOINCREMENT for NEW DBs; existing DDL/data untouched and ID reuse remains until separately approved migration (ID_MIGRATION_DECISION.md).
+- 84 backend tests PASS,69 baseline cases retained;95.27% app branch-inclusive coverage,5 frontend unit tests,TypeScript/build and26 Chrome groups PASS. Independent final84 PASS7.40s; both findings fixed, no new verified findings.
+- Measured Mock on24 EN/VI synthetic requests: Category15/24,Priority12/24,joint9/24; Gemini evaluation/E2E NOT VERIFIED. No new Live calls.
+- Safe demo script requires a NEW .db filename, refuses existing file/WAL, never classifies. Owner approved MIT; noreply configuration deferred to Git Approval Gate.
+- Isolated hardening test pair8003/5176; DB artifacts/portfolio-smoke-20261206-a.db, empty after smoke fixture cleanup. Existing8000/5173 and Owner DB left untouched. Do not point smoke scripts at Owner data.
+- No .env/credential reads/writes, Owner DB mutation/migration, commit/push/merge/tag/release or Live API authorized. No dependency changes beyond approved dev coverage/Ruff.
+
+Final evidence: PORTFOLIO_TEST_EVIDENCE.json;74-file source/design snapshot independently verified, aggregate733e0821deef25b2b07c2a126a1e2f84f139457fbf6cab4d91b501d8b0265d9c. Coverage: statements96.07%,branches89.39%,combined95.27%. No selected-scope unresolved FAIL. Existing-DB migration BLOCKED by explicit Owner gate; CI/Gemini NOT VERIFIED.
+
+---
+## Archived handoff from earlier tasks (historical only)
+
 # Final Owner Approval Handoff
 
 ## Latest follow-up — authorized Git delivery
