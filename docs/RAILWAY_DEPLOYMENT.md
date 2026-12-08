@@ -15,6 +15,25 @@ Website operation does not require the laptop or local servers. Trial expiry,
 credit exhaustion or platform outages can still stop it; no permanent uptime SLA.
 No main merge, release/tag change, paid upgrade or new Core Module.
 
+## Current public demo access policy
+
+Owner requested simple shared demo accounts for visitors,then explicitly chose
+**public CUSTOMER/STAFF only;ADMIN private** after a warning. Automatic approval
+review rejected full public ADMIN exposure;that action was not executed.
+Separate customer@demo.invalid and staff@demo.invalid accounts now exist;their
+intentionally public login details are in README. Existing private bootstrap
+ADMIN/STAFF credentials and privileges were not changed or published.
+
+Both public-role logins and admin-API403 enforcement PASS on the public website.
+Two synthetic customer-owned tickets were created;one assigned to public STAFF,
+Mock-classified and given a support reply;the other remains available to claim.
+0 paid operations/Live grants. No code/schema/config/dependency change or new
+ADMIN role. Shared demo data can be modified by visitors;fake data only. There
+is no automatic reset or permanent sample-data guarantee. Private-account
+instructions below remain Owner-only and are separate from the public demo pair.
+Any historical statement saying all STAFF credentials are private now refers to
+the original bootstrap STAFF;only the new approved shared pair is public.
+
 ## Acceptance results
 
 | Acceptance | Status | Evidence |
@@ -90,8 +109,9 @@ upgrade or budget expansion is authorized.
 Owner explicitly approved one new SSH key for Railway. Private key is only at
 `artifacts/railway-deploy-20261208/railway-demo-ed25519`, Git ignored and Windows
 ACL restricted to the current Owner account. It was never uploaded; only its
-public key was registered. No password/JWT/provider key is in Git, logs, reports
-or this guide. Preserve this private key securely; losing it requires registering
+public key was registered. No private Owner/bootstrap password,JWT or provider key is in Git,logs or reports.
+The separately approved shared CUSTOMER/STAFF demo password is intentionally
+public in README;it is not an Owner/provider credential. Preserve this private key securely; losing it requires registering
 another Owner-authorized key. Do not share privileged demo accounts publicly.
 
 From D:\AI-Ticket-Management, run privately (not in a recorded/shared terminal):

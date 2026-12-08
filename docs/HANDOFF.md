@@ -1,3 +1,20 @@
+# Public Portfolio demo accounts - 2026-12-08
+
+Owner requested README logins,then confirmed **CUSTOMER/STAFF public;ADMIN private**.
+Public site [https://support-web-production-f3d185f1.up.railway.app](https://support-web-production-f3d185f1.up.railway.app) now has separate customer@demo.invalid and
+staff@demo.invalid accounts;their shared synthetic password is intentionally in
+README. Both logins and role checks PASS;admin APIs403 for both.2 sample tickets,
+one assigned/Mock-classified with a support reply,one available to claim.
+Existing private bootstrap accounts unchanged;0 provider requests/paid operations/
+Live grants. No application/schema/dependency change or redeploy needed.
+Automatic approval review rejected public ADMIN exposure;not executed,Owner
+chose the safe alternative. Shared data may change;no automatic reset guarantee.
+README/deployment evidence updated;docs-only PR to main prepared separately,
+**do not merge main without Owner approval**. Original deployment remains active.
+
+---
+## Historical deployment checkpoints
+
 # Railway deployment completed - 2026-12-08
 
 **STOP AT DEPLOYMENT COMPLETED - OWNER REVIEW GATE.**
