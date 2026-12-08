@@ -1,4 +1,4 @@
-"""Isolated v2.0 metadata: no conversations, assignment or account-management API."""
+"""Isolated v2.1 support metadata; no account-management API."""
 from datetime import datetime
 
 from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Index, String, Text, UniqueConstraint
@@ -69,10 +69,12 @@ class Ticket(V2Base):
         CheckConstraint('version BETWEEN 1 AND 9007199254740991'),
         Index('ix_tickets_owner_created', 'owner_id', 'created_at', 'id'),
         Index('ix_tickets_status_priority', 'status', 'priority', 'created_at', 'id'),
+        Index('ix_tickets_assignee_status', 'assignee_id', 'status', 'updated_at', 'id'),
         {'sqlite_autoincrement': True},
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     owner_id: Mapped[int] = mapped_column(ForeignKey('users.id'))
+    assignee_id: Mapped[int | None] = mapped_column(ForeignKey('users.id'))
     title: Mapped[str] = mapped_column(String(120))
     description: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(16), default='OPEN')
@@ -84,6 +86,17 @@ class Ticket(V2Base):
     version: Mapped[int] = mapped_column(default=1)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class TicketMessage(V2Base):
+    __tablename__ = 'ticket_messages'
+    __table_args__ = (CheckConstraint('length(trim(body)) BETWEEN 1 AND 4000'),
+                     Index('ix_messages_ticket_id', 'ticket_id', 'id'), {'sqlite_autoincrement': True})
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ticket_id: Mapped[int] = mapped_column(ForeignKey('tickets.id', ondelete='CASCADE'))
+    sender_id: Mapped[int] = mapped_column(ForeignKey('users.id'))
+    body: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class BudgetAccount(V2Base):

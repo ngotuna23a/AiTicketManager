@@ -1,3 +1,132 @@
+# V2.1.0 release package checkpoint -2026-12-08
+
+**Final stop: V2.1 RELEASE COMPLETED - OWNER REVIEW GATE.** Owner approved
+v2.1.0 Core Support Workflow after external offline PASS at
+0fc3d7f59c2cd133fb1885118ea9fbbca7da7559; main baseline
+b3295e6a29e085f495466a618e88185d5b880603. Source/tests/dependencies frozen.
+Minimal whitelist4 docs: README, V2_1_RELEASE_NOTES, PROGRESS and HANDOFF.
+
+Conversation/Assignment complete. Reviewed exact-HEAD hosted CI314 backend +36
+frontend =350 tests PASS,94.40% combined coverage, Ruff/typecheck/build/secret
+scan PASS. Fresh/upgrade synthetic migration, rollback, RBAC, ownership and
+concurrency regressions retained. Historical0001 unchanged; no automatic Owner
+DB migration. Review P2 fixed; Round2 PASS. Browser UI smoke, Claude Live and
+production readiness NOT VERIFIED. No sandbox repair, provider credential access,
+Live/grant, Owner DB/config operation or new dependency/functionality.
+
+This is a pre-publication checkpoint: normal feature docs push -> hosted feature
+CI -> PR/merge commit only after PR checks PASS -> exact merged-main CI -> annotated
+v2.1.0 -> GitHub Release. Stop for CI FAIL/conflict/security finding. Preserve
+v1.0.0/v2.0.0 tags/history and private .env.example. Exact final main/tag/PR/CI
+receipt is published at [GitHub Release](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.1.0)
+and final Owner handoff, avoiding self-referential commit IDs in these docs.
+Remaining roadmap only v2.2 Admin Portal and Account Management; do not begin it.
+
+---
+## Historical implementation and delivery checkpoints
+
+# V2.1 Git delivery / CI receipt -2026-12-08
+
+**STOP AT V2.1 EXTERNAL REVIEW GATE.**
+Source delivery `135d2265402c081908f157567686afec03eda641` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333):314 backend,36 frontend,94.40% combined coverage; Ruff, TypeScript, build and secret scan PASS. All fresh/upgrade synthetic migration, RBAC/ownership/concurrent claim and SQLite rollback regressions are included. Final documentation HEAD is rechecked after publication and supplied in the Owner handoff.
+
+Approved39-file union, staged/raw/blob hashes and known-secret/path scans PASS.
+Source/tests/dependencies remain identical to the independently reviewed seal.
+The frozen baseline SQL dump retains its generated trailing spaces verbatim;
+all other staged files pass strict whitespace checks. Current confirmed GitHub
+noreply identity used. Normal feature push/local=remote verified; main and
+v1.0.0/v2.0.0 refs unchanged. This receipt is documentation only.
+
+Independent Review Round1 P2 SQLite partial-DDL rollback was fixed by explicit
+BEGIN IMMEDIATE/FK preflight; Round2 PASS and exact rollback regressions retained.
+UI smoke/Live/production NOT VERIFIED. No sandbox repair, key read, Owner DB/env/
+private template modification, paid call/grant, merge/tag/release or v2.2.
+Do not proceed beyond external review. Historical checkpoints preserved below.
+
+---
+# V2.1 approved Git delivery checkpoint -2026-12-08
+
+**STOP AT V2.1 EXTERNAL REVIEW GATE.** Owner approved commit/push of exactly39
+reviewed files on feature/v2.1-support-workflow from baseline
+b3295e6a29e085f495466a618e88185d5b880603. All prior sealed hashes match.
+Main and annotated v1.0.0/v2.0.0 tags must remain unchanged. No implementation,
+dependency, sandbox or scope change is permitted during delivery.
+
+Local verification314 backend/36 frontend PASS, combined94.40%; all265/29
+baseline regressions retained. Two-round review PASS after P2 SQLite DDL rollback
+fix (explicit BEGIN IMMEDIATE/FK preflight, injected-failure exact rollback).
+Hosted exact-HEAD offline CI is pending publication and will be checked before
+final handoff. Migration/ownership/CAS/RBAC regressions are part of that full suite.
+
+Public whitelist excludes Owner .env/.env.example, databases and artifacts.
+Current confirmed GitHub noreply identity; staged hashes/diff/secret checks required
+before commit. No real key, Live request/grant, Owner DB/config operation, merge,
+tag/release or v2.2 work. Browser smoke/Live/production remain NOT VERIFIED.
+Authoritative final publication SHA/run links are supplied in the Owner handoff;
+this committed checkpoint cannot contain its own commit SHA. Historical evidence
+and limitations below remain preserved. Await external review, no further work.
+
+---
+## Historical implementation checkpoints
+
+# V2.1 complete locally -2026-12-08
+
+**STOP AT V2.1 FINAL REVIEW GATE.** Branch feature/v2.1-support-workflow;
+HEAD/main/v2.0.0 target remains b3295e6a29e085f495466a618e88185d5b880603.
+Conversation and Assignment complete in existing3-tier/UI: own CUSTOMER/
+assigned STAFF/ADMIN messages, resolved block, immutable text; active-STAFF
+assignment/admin reassign/clear, atomic claim/version checks, shared read/dashboard.
+Four additive APIs/OpenAPI16, assignee fields/filters, synthetic-only0001->0002
+migration with no startup auto-upgrade. Historical migration0001 unchanged.
+
+Final314 backend PASS89.10s,36 frontend PASS;265/29 retained,49/7 additions.
+Combined coverage94.40% (96.22% statements,85.14% branch arcs), baseline93.69%.
+Ruff/pip check/typecheck/build/CORS API smoke PASS. Two review rounds complete:
+Round1 P2 SQLite partial-DDL failure; explicit BEGIN IMMEDIATE+FK preflight fix,
+exact fault rollback and preserved signed-session tests; Round2 PASS with9
+independent migration tests. No open P0/P1/P2 within reviewed scope.
+
+[Review report](V2_1_REVIEW_REPORT.md) and [evidence](V2_1_TEST_EVIDENCE.json)
+contain changed files, coverage gaps, policy-transition fixture changes and limits.
+README/ERD/OpenAPI/Security/C4/UML/IA/testing docs synchronized. Browser inventory
+still fails at sandbox helper initialization: UI smoke NOT VERIFIED, no repair.
+Actual JSX text escaping tested offline; historical screenshots not a new smoke.
+STAFF lookup first100 only; sender display_name is current profile name; existing
+ADMIN ticket delete cascades messages. No v2.2/account management/new dependency.
+
+No Owner DB/env/key read/migration/change, no Live/grant/network server, no Git
+publication/staging. Only synthetic fixtures/in-process clients, now closed;
+Owner .env.example content unread and metadata preserved. Existing adapter/
+BudgetGuard/credential resolver unchanged; Live authorization remains revoked.
+Ignored artifacts/v2_1-20261208-owner1/ holds JUnit/coverage/safe snapshots. Explicit
+migration CLI lab is artifacts/v2_1-synthetic, accepts only selected synthetic0001
+file with flag; never copy/hardlink Owner data there. Fresh local demo must use
+NEW v2.1 DB. Await Owner review; do not commit/push/migrate Owner DB or start v2.2.
+
+---
+## Historical phase checkpoints
+
+# V2.1 Implementation / Testing checkpoint -2026-12-08
+
+Conversation/Assignment implemented in existing3-tier/UI. First full309 backend
+PASS91.21s,36 frontend PASS, coverage93.98%;265/29 baseline cases retained.
+Independent Review Round1 found P2 SQLite DDL partial-commit; explicit BEGIN
+IMMEDIATE+FK preflight fix and9 migration tests PASS, including exact post-DDL
+fault rollback and existing signed-session preservation. Round2/final full tests
+in progress. Browser inventory still fails at Windows sandbox helper startup;
+UI smoke NOT VERIFIED, no investigation. No Owner DB/env/key/Live/dependency/Git
+publication. Stop at V2.1 FINAL REVIEW GATE.
+
+---
+# V2.1 Research / Minimal Design -2026-12-08
+
+Baseline main/tag verified; local feature/v2.1-support-workflow created. GO within
+approved Conversation/Assignment scope. See [minimal design](V2_1_REVIEW_REPORT.md).
+No Owner DB/env/key read or migration; historical0001 frozen synthetic fixture
+created. Startup auto-upgrade remains forbidden. Implementation/testing next;
+stop at V2.1 FINAL REVIEW GATE, no Git publication or Live.
+
+---
 # v2.0.0 Offline MVP release handoff checkpoint - 2026-12-08
 
 **Final stop: V2.0 RELEASE COMPLETED - OWNER REVIEW GATE.** Owner approved

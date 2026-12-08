@@ -32,7 +32,60 @@ class TicketService:
         return self._get(self.auth.recheck(actor),id)
 
     def list(self, actor, **query):
-        return self.repo.browse(self.auth.recheck(actor),**query)
+        actor = self.auth.recheck(actor)
+        if actor.role == 'CUSTOMER' and query.get('assignment', 'all') != 'all':
+            raise denied()
+        return self.repo.browse(actor,**query)
+
+    @staticmethod
+    def require_manager(actor, ticket):
+        if actor.role != 'ADMIN' and not (actor.role == 'STAFF' and ticket.assignee_id == str(actor.user_id)):
+            raise denied()
+
+    def assignees(self, actor):
+        actor = self.auth.recheck(actor)
+        if actor.role != 'ADMIN':
+            raise denied()
+        return self.repo.active_staff()
+
+    def assign(self, actor, id, data):
+        with write_transaction(self.repo.session):
+            actor = self.auth.recheck(actor)
+            current = self._get(actor, id)
+            if actor.role not in ('STAFF', 'ADMIN'):
+                raise denied()
+            if current.version != data.expected_version:
+                raise conflict()
+            if actor.role == 'STAFF':
+                if data.assignee_id != str(actor.user_id):
+                    raise denied()
+                if current.assignee_id is not None:
+                    raise AppError(409, 'ALREADY_ASSIGNED', 'Ticket is already assigned. Reload the ticket.')
+            target = identifier(data.assignee_id) if data.assignee_id is not None else None
+            if target is not None and not self.repo.active_staff(target):
+                raise AppError(422, 'INVALID_ASSIGNEE', 'Choose an active staff member.')
+            result = self.repo.update(actor, identifier(id), data.expected_version, {'assignee_id':target})
+        return result
+
+    def messages(self, actor, id, after_id=None, limit=50):
+        actor = self.auth.recheck(actor)
+        ticket = self._get(actor, id)
+        after = identifier(after_id) if after_id is not None else 0
+        return self.repo.messages(identifier(ticket.id), after, limit)
+
+    def send_message(self, actor, id, data):
+        with write_transaction(self.repo.session):
+            actor = self.auth.recheck(actor)
+            current = self._get(actor, id)
+            if actor.role != 'CUSTOMER':
+                self.require_manager(actor, current)
+            if current.version != data.expected_version:
+                raise conflict()
+            if current.status == 'RESOLVED':
+                raise AppError(409, 'TICKET_RESOLVED', 'Resolved tickets do not accept messages.')
+            updated = self.repo.update(actor, identifier(id), data.expected_version, {})
+            message = self.repo.add_message(actor, identifier(id), data.body)
+        return {'message':message, 'ticket':updated}
 
     def create(self, actor, data):
         with write_transaction(self.repo.session):
@@ -46,8 +99,7 @@ class TicketService:
         with write_transaction(self.repo.session):
             actor = self.auth.recheck(actor)
             current = self._get(actor,id)
-            if actor.role not in ('STAFF','ADMIN'):
-                raise denied()
+            self.require_manager(actor, current)
             values = patch.model_dump(exclude_unset=True,mode='json')
             version = values.pop('expected_version')
             if actor.role != 'ADMIN' and any(k in values for k in ('title','description')):
@@ -78,8 +130,7 @@ class TicketService:
     def _authorize_classify(self, actor, id, version):
         actor = self.auth.recheck(actor)
         current = self._get(actor,id)
-        if actor.role not in ('STAFF','ADMIN'):
-            raise denied()
+        self.require_manager(actor, current)
         if current.version != version:
             raise conflict()
         return actor,current
@@ -87,8 +138,7 @@ class TicketService:
     def classify(self, actor, id, version, key):
         actor = self.auth.recheck(actor)
         snapshot = self._get(actor,id)
-        if actor.role not in ('STAFF','ADMIN'):
-            raise denied()
+        self.require_manager(actor, snapshot)
         source = self.settings.ai_mode.upper()
         fingerprint = request_hash(snapshot,version,source)
         if source != 'MOCK':

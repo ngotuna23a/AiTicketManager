@@ -1,3 +1,35 @@
+# V2.1 hosted Git delivery verification
+
+Source delivery `135d2265402c081908f157567686afec03eda641` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333):314 backend,36 frontend,94.40% combined coverage; Ruff, TypeScript, build and secret scan PASS. All fresh/upgrade synthetic migration, RBAC/ownership/concurrent claim and SQLite rollback regressions are included. Final documentation HEAD is rechecked after publication and supplied in the Owner handoff.
+
+Local314/36 and94.40% remain the previous verification; the hosted run is
+additional evidence on the exact source delivery. Fresh/upgrade preservation,
+rollback/IDOR/RBAC/race tests execute in full backend suite. Browser smoke not
+rerun; Live requests0. No new dependency/source change. Gate: V2.1 EXTERNAL REVIEW GATE.
+
+---
+# V2.1 final verification -2026-12-08
+
+**314 backend PASS89.10s /36 frontend PASS**. All265 original backend case IDs
+retained (JUnit set comparison), original29 frontend test sources unchanged;
+49 new backend and7 frontend tests. Combined coverage**94.40%**, up from93.69%;
+statements1807/1878 (96.22%), branch arcs315/370 (85.14%). Ruff/pip check,
+TypeScript/production build PASS. OpenAPI3.0.3/16 operations and CORS PUT smoke PASS.
+Synthetic fresh0002/true old0001 upgrade preserves data/session/ledger/sequences;
+invalid FK and injected post-DDL failure roll back unchanged. No Owner DB migration.
+
+Review Round1 P2 SQLite partial-DDL failure fixed with explicit BEGIN IMMEDIATE
+and FK preflight; Round2 independent9 migration tests PASS0.35s, no open findings.
+Earlier focused route assertion/harness failures are disclosed in report; final
+full suite is post-fix. Browser inventory still fails at Windows sandbox helper
+startup: UI smoke NOT VERIFIED, no sandbox investigation. Actual JSX server-
+render XSS tests are not a browser smoke. Live and hosted v2.1 CI NOT VERIFIED,
+no provider key or dependency change. [Review report](V2_1_REVIEW_REPORT.md) and
+[evidence/gaps](V2_1_TEST_EVIDENCE.json). Gate: V2.1 FINAL REVIEW GATE.
+
+---
+## Historical verification checkpoints
+
 # v2.0.0 release verification - 2026-12-08
 
 Frozen source15f40270bd96c55b096baf589bdbec647fd16ff8: full265 backend tests PASS

@@ -6,15 +6,17 @@ import { api, message } from '../services/api';
 import { label, modeLabel } from '../types/ticket';
 import { useAuth } from '../features/auth/AuthContext';
 import { isV2, ticketListPath } from '../services/session';
+import { workflowPolicy } from '../services/workflowPolicy';
+import { TicketWorkflow } from '../components/tickets/TicketWorkflow';
 
 export function TicketDetailPage({ id }: { id: string }) {
   const auth = useAuth();
-  const canManage = !isV2 || auth.user?.role === 'STAFF' || auth.user?.role === 'ADMIN';
   const canDelete = !isV2 || auth.user?.role === 'ADMIN';
   const canEditText = !isV2 || auth.user?.role === 'ADMIN';
   const record = useResource(signal => api.get(id, signal), [id], false);
   const provider = useResource(signal => api.mode(signal), [], false);
   const ticket = record.data;
+  const canManage = !isV2 || workflowPolicy(auth.user?.role, auth.user?.id, ticket).manage;
   const mode = provider.data || 'UNAVAILABLE';
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -53,6 +55,7 @@ export function TicketDetailPage({ id }: { id: string }) {
           {canManage && <button onClick={classify} disabled={pending || mode === 'UNAVAILABLE'}>{busy ? 'Processing…' : 'Classify ticket'}</button>}
         </section>
       </>}
+      {isV2 && <TicketWorkflow ticket={ticket} disabled={pending || editing} onBusy={setBusy} onChange={record.setData} onReload={reload} />}
       <p className="muted timestamps">Created {new Date(ticket.created_at).toLocaleString()} · Updated {new Date(ticket.updated_at).toLocaleString()}</p>
     </>}
   </>;

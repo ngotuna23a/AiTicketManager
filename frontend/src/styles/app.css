@@ -15,3 +15,7 @@
 .session-label small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
 .header-inner { flex-wrap: wrap; gap: 18px; }
 @media (max-width: 600px) { .auth-page { margin: 24px auto; } .session-label { width: 100%; justify-content: space-between; } .session-label span { max-width: 200px; } }
+
+.message-list { list-style: none; padding: 0; }
+.message-list li { border-bottom: 1px solid #dce3ed; padding: 1rem 0; overflow-wrap: anywhere; }
+.message-list time { display: block; font-size: .85rem; color: #526176; }

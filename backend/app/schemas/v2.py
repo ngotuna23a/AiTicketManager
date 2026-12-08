@@ -94,9 +94,53 @@ class Classify(StrictModel):
     expected_version: Version
 
 
+class Assignment(Classify):
+    assignee_id: str | None
+
+    @field_validator('assignee_id')
+    @classmethod
+    def valid_assignee(cls, value):
+        if value is not None:
+            identifier(value)
+        return value
+
+
+class MessageCreate(Classify):
+    body: str = Field(strict=True, min_length=1, max_length=4000)
+
+    @field_validator('body', mode='before')
+    @classmethod
+    def plain_text(cls, value):
+        if isinstance(value, str):
+            value = value.strip()
+            if any(ord(c) < 32 and c not in '\n\r\t' for c in value):
+                raise ValueError('Invalid control character.')
+        return value
+
+
+class StaffRead(StrictModel):
+    id: str
+    display_name: str
+
+
+class MessageRead(StrictModel):
+    id: str
+    ticket_id: str
+    sender: StaffRead
+    body: str
+    created_at: datetime
+
+
+class MessagePage(StrictModel):
+    items: list[MessageRead]
+    next_cursor: str | None
+
+
 class TicketRead(StrictModel):
     id: str
     owner_id: str
+    assignee_id: str | None
+    assignee_name: str | None
     title: str = Field(min_length=1, max_length=120)
     description: str = Field(min_length=1, max_length=2000)
     status: Status
@@ -115,6 +159,13 @@ class TicketRead(StrictModel):
         identifier(value)
         return value
 
+    @field_validator('assignee_id')
+    @classmethod
+    def valid_assignee(cls, value):
+        if value is not None:
+            identifier(value)
+        return value
+
     @field_validator('classified_at', 'created_at', 'updated_at')
     @classmethod
     def utc(cls, value):
@@ -126,6 +177,11 @@ class TicketPage(StrictModel):
     total: int = Field(ge=0)
     page: int = Field(ge=1)
     page_size: int = Field(ge=1, le=100)
+
+
+class MessagePosted(StrictModel):
+    message: MessageRead
+    ticket: TicketRead
 
 
 # Re-export the unchanged strict create DTO shared with the legacy contract.

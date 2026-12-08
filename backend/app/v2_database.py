@@ -8,7 +8,7 @@ from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 
-REVISION = 'v2_0001'
+REVISION = 'v2_0002'
 
 
 def build_database(url: str):

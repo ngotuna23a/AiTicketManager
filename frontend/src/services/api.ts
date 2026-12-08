@@ -1,4 +1,4 @@
-import type { Mode, Stats, Ticket, TicketCreate, TicketPage, TicketPatch } from '../types/ticket';
+import type { Mode, Stats, Ticket, TicketCreate, TicketPage, TicketPatch, StaffOption, MessagePage, TicketMessage } from '../types/ticket';
 import { parseTicketJSON, ticketId } from './ticketId';
 import { canonicalId } from './authSession';
 import { apiBase, isV2, session } from './session';
@@ -38,6 +38,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 
 function record(data: Ticket): Ticket {
   canonicalId(data.id); canonicalId(data.owner_id);
+  if (data.assignee_id !== null && data.assignee_id !== undefined) canonicalId(data.assignee_id);
   if (!Number.isSafeInteger(data.version) || data.version! < 1) throw new ApiError('Invalid ticket version received.', 502);
   return data;
 }
@@ -54,6 +55,10 @@ interface V2Page { items: Ticket[]; total: number; page: number; page_size: numb
 const v2 = <T,>(path: string, options?: RequestInit) => session.request<T>('/api/v2' + path, options);
 
 export const api = {
+  assignees: (signal?: AbortSignal) => v2<StaffOption[]>('/staff/assignees', { signal }),
+  assign: async (id: string, assigneeId: string | null, expectedVersion?: number) => record(await v2<Ticket>(`/tickets/${canonicalId(id)}/assignment`, { method: 'PUT', body: JSON.stringify({ assignee_id: assigneeId === null ? null : canonicalId(assigneeId), expected_version: version(expectedVersion) }) })),
+  messages: (id: string, after?: string, signal?: AbortSignal) => v2<MessagePage>(`/tickets/${canonicalId(id)}/messages${after ? `?after_id=${canonicalId(after)}` : ''}`, { signal }),
+  sendMessage: (id: string, body: string, expectedVersion?: number) => v2<{ message: TicketMessage; ticket: Ticket }>(`/tickets/${canonicalId(id)}/messages`, { method: 'POST', body: JSON.stringify({ body, expected_version: version(expectedVersion) }) }),
   stats: (signal?: AbortSignal) => isV2 ? v2<Stats>('/dashboard/stats', { signal }) : request<Stats>('/dashboard/stats', { signal }),
   list: async (query = '') => isV2 ? (await v2<V2Page>(`/tickets?${scopedQuery(query)}`)).items.map(record) : request<Ticket[]>(`/tickets${query}`),
   browse: async (query: string, signal?: AbortSignal): Promise<TicketPage> => {

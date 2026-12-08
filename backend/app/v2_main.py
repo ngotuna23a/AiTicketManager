@@ -34,12 +34,12 @@ def create_app(settings=None, *, clock=time.time, key_loader=provider_key, provi
         finally:
             engine.dispose()
 
-    app = FastAPI(title='AI Customer Support System', version='2.0.0', lifespan=lifespan, redoc_url=None)
+    app = FastAPI(title='AI Customer Support System', version='2.1.0', lifespan=lifespan, redoc_url=None)
     app.state.settings, app.state.engine, app.state.sessions = settings, engine, sessions
     app.state.clock, app.state.key_loader, app.state.provider_factory = clock, key_loader, provider_factory
     app.add_middleware(BodyLimitMiddleware)
     app.add_middleware(CORSMiddleware, allow_origins=[settings.frontend_origin], allow_credentials=True,
-        allow_methods=['GET','POST','PATCH','DELETE'], allow_headers=['Authorization','Content-Type','X-CSRF-Token','Idempotency-Key'])
+        allow_methods=['GET','POST','PUT','PATCH','DELETE'], allow_headers=['Authorization','Content-Type','X-CSRF-Token','Idempotency-Key'])
 
     def safe_error(request, status, code, message):
         response = JSONResponse({'code':code,'message':message}, status_code=status)

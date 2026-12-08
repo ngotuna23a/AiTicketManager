@@ -1,10 +1,10 @@
 from sqlalchemy import case, delete, func, or_, select, update
 
 from app.errors import AppError
-from app.models.v2_entities import Category, Ticket
+from app.models.v2_entities import Category, Ticket, TicketMessage, User
 from app.repositories.v2_auth import now
 from app.schemas.tickets import CategoryCode, Priority, SortOrder, Status
-from app.schemas.v2 import TicketRead
+from app.schemas.v2 import TicketRead, MessageRead, StaffRead
 
 
 class TicketRepository:
@@ -16,21 +16,28 @@ class TicketRepository:
         return [Ticket.owner_id == actor.user_id] if actor.role == 'CUSTOMER' else []
 
     @staticmethod
-    def dto(row, category):
+    def dto(row, category, assignee_name):
         return TicketRead(id=str(row.id), owner_id=str(row.owner_id), title=row.title, description=row.description,
+            assignee_id=str(row.assignee_id) if row.assignee_id is not None else None, assignee_name=assignee_name,
             status=row.status, priority=row.priority, category=category, summary=row.summary,
             classification_source=row.classification_source, classified_at=row.classified_at,
             version=row.version, created_at=row.created_at, updated_at=row.updated_at)
 
     def query(self, actor):
-        return select(Ticket, Category.code).outerjoin(Category, Category.id == Ticket.category_id).where(*self.scope(actor))
+        return (select(Ticket, Category.code, User.display_name)
+            .outerjoin(Category, Category.id == Ticket.category_id)
+            .outerjoin(User, User.id == Ticket.assignee_id).where(*self.scope(actor)))
 
     def get(self, actor, id):
         row = self.session.execute(self.query(actor).where(Ticket.id == id).execution_options(populate_existing=True)).first()
         return self.dto(*row) if row else None
 
-    def browse(self, actor, *, status=None, priority=None, search=None, category=None, sort=SortOrder.NEWEST, page=1, page_size=20):
+    def browse(self, actor, *, status=None, priority=None, search=None, category=None, sort=SortOrder.NEWEST, page=1, page_size=20, assignment='all'):
         conditions = []
+        if assignment == 'mine':
+            conditions.append(Ticket.assignee_id == actor.user_id)
+        elif assignment == 'unassigned':
+            conditions.append(Ticket.assignee_id.is_(None))
         if status is not None:
             conditions.append(Ticket.status == status)
         if priority is not None:
@@ -74,6 +81,32 @@ class TicketRepository:
         changed = self.session.execute(delete(Ticket).where(Ticket.id == id,Ticket.version == version,*self.scope(actor)))
         if changed.rowcount != 1:
             raise AppError(409,'VERSION_CONFLICT','Ticket changed. Reload before retrying.')
+
+    def active_staff(self, id=None):
+        query = select(User).where(User.role == 'STAFF', User.is_active.is_(True)).order_by(User.id)
+        if id is not None:
+            query = query.where(User.id == id)
+        return [StaffRead(id=str(u.id), display_name=u.display_name) for u in self.session.scalars(query.limit(100))]
+
+    @staticmethod
+    def message_dto(row, sender_name):
+        return MessageRead(id=str(row.id), ticket_id=str(row.ticket_id),
+            sender=StaffRead(id=str(row.sender_id), display_name=sender_name), body=row.body,
+            created_at=row.created_at.replace(tzinfo=now().tzinfo))
+
+    def messages(self, ticket_id, after, limit):
+        query = (select(TicketMessage, User.display_name).join(User, User.id == TicketMessage.sender_id)
+            .where(TicketMessage.ticket_id == ticket_id, TicketMessage.id > after)
+            .order_by(TicketMessage.id).limit(limit+1))
+        rows = self.session.execute(query).all()
+        items = [self.message_dto(*row) for row in rows[:limit]]
+        return {'items':items, 'next_cursor':items[-1].id if len(rows)>limit else None}
+
+    def add_message(self, actor, ticket_id, body):
+        row = TicketMessage(ticket_id=ticket_id, sender_id=actor.user_id, body=body, created_at=now())
+        self.session.add(row); self.session.flush()
+        name = self.session.scalar(select(User.display_name).where(User.id == actor.user_id))
+        return self.message_dto(row, name)
 
     def stats(self, actor):
         # One read transaction / one aggregate row, so counters share a snapshot.

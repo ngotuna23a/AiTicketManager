@@ -1,3 +1,24 @@
+# V2.1 implemented INVEST acceptance overlay -2026-12-08
+
+Owner approval activates only Conversation and Assignment. All existing auth,
+ownership, safe-ID, version and budget controls remain required. No v2.2 UI/API.
+
+| Story | Independent acceptance / verification |
+|---|---|
+| CUS-03 | CUSTOMER appends trimmed1-4000 plain-text characters only on own non-resolved ticket, immutable sender/date; foreign404, spoof422, stale409; paginated GET thread |
+| STF-02 | Active STAFF atomically claims unassigned to self; concurrent same-version claims yield one200/one409; cannot steal/clear/assign others |
+| STF-03/04 | Only assigned STAFF or ADMIN changes workflow/classifies/replies; shared read/dashboard unchanged; AI checks again before dispatch/after result |
+| ADM assignment | ADMIN assigns/reassigns/unassigns only active STAFF with expected_version; id/display_name-only active lookup, no account CRUD |
+| Conversation lifecycle | Append and ticket version increment commit together; resolved409; no message edit/delete routes; existing ADMIN ticket deletion cascades thread |
+| Migration | Fresh0002 plus explicit synthetic0001 upgrade preserves users/tickets/sessions/ledger/sequences; failure rolls back DDL/data/revision; startup refuses old schema |
+
+REST additions only: GET/POST ticket messages, PUT assignment, GET assignable
+STAFF; ticket list assignment=all|mine|unassigned and nullable assignee read fields.
+The v2.0 requirements below remain historical where explicitly superseded here.
+
+---
+## Historical v2.0 scope and full-upgrade blueprint
+
 # v2.0 requirements implementation mapping
 
 Current authority:[V2_0_SCOPE.md](V2_0_SCOPE.md), approved staged plan. The original

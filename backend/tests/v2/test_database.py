@@ -14,9 +14,9 @@ from app.v2_main import create_app
 def test_initial_migration_schema_subset_restart_and_persistence(v2app,v2client,v2settings,password):
     v2client.post('/api/v2/auth/register',json={'email':'persistent@synthetic.invalid','display_name':'Persistent','password':password})
     tables=inspect(v2app.state.engine).get_table_names()
-    assert not any('message' in t or 'assignment' in t for t in tables)
+    assert 'ticket_messages' in tables
     with v2app.state.engine.connect() as con:
-        assert con.scalar(text('SELECT version_num FROM alembic_version'))=='v2_0001'
+        assert con.scalar(text('SELECT version_num FROM alembic_version'))=='v2_0002'
         assert not con.execute(text('PRAGMA foreign_key_check')).all()
     with TestClient(create_app(v2settings),headers={'Origin':v2settings.frontend_origin}) as restarted:
         assert restarted.post('/api/v2/auth/login',json={'email':'persistent@synthetic.invalid','password':password}).status_code==200

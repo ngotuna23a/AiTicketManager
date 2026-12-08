@@ -1,3 +1,37 @@
+# V2.1 implemented workflow sequences
+
+TicketService adds assign/messages/send_message/require_manager; TicketRepository
+adds active_staff/messages/add_message and assignee filter/join. TicketMessage
+belongs to Ticket and sender User; Ticket has nullable assignee User. Existing
+three-tier classes are reused; no extra architecture/module boundary.
+
+```mermaid
+sequenceDiagram
+  participant UI as Ticket Detail
+  participant C as Ticket controller
+  participant S as TicketService
+  participant DB as Repository / SQLite
+  UI->>C: PUT assignment or POST message + expected_version
+  C->>S: Validated DTO + authenticated actor
+  S->>DB: BEGIN IMMEDIATE
+  S->>DB: Recheck active actor, ownership, assignee, version/status
+  alt Authorized and current
+    S->>DB: CAS ticket version + assignee OR insert message
+    S->>DB: COMMIT together
+    C-->>UI: New ticket/version and optional immutable message
+  else Invalid role, stale version or resolved thread
+    S->>DB: ROLLBACK
+    C-->>UI: Safe403/404/409/422
+  end
+```
+
+AI assignment rechecks wrap the existing reserve/dispatch/result sequence, with
+no automatic retry/fallback. Migration uses explicit BEGIN IMMEDIATE around
+additive DDL and revision changes; tested fault injection rolls back all changes.
+
+---
+## Historical v2.0 UML and archived blueprint
+
 # v2.0 implemented class and sequence mapping
 
 ```mermaid

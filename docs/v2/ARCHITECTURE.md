@@ -1,3 +1,31 @@
+# V2.1 implemented component overlay
+
+Baseline v2.0.0/3-tier/stack retained. Ticket controller now exposes4 additive
+operations, TicketService enforces conversation/assignment policy, and the same
+TicketRepository performs scoped message queries/active-STAFF lookup/CAS writes.
+BEGIN IMMEDIATE serializes assignment, message and ticket mutations. Network AI
+remains outside DB transaction; assigned-actor checks run before dispatch and
+before persistence. No ConversationService framework, event bus or new dependency.
+
+React TicketDetail embeds TicketWorkflow/ConversationMessages. TicketList adds
+assignee and assignment filter. Existing AuthSession/useResource/toasts/forms
+remain. Plain React text rendering; no HTML, polling, WebSocket or chatbot.
+No Admin Portal/account-management surface; ADMIN-only staff lookup returns
+at most100 active id/display_name pairs, solely for assignment selection.
+C4 Context/Container boundaries below are unchanged; new internal component edges:
+
+```mermaid
+flowchart LR
+  Detail[Existing Ticket Detail] --> W[TicketWorkflow and ConversationMessages]
+  W --> C[Existing v2 ticket controller]
+  C --> S[Existing TicketService policies]
+  S --> R[Existing TicketRepository]
+  R --> T[(Tickets assignee and ticket_messages)]
+```
+
+---
+## Historical v2.0 implemented architecture / archived blueprint
+
 # v2.0 implemented architecture
 
 Current scope is [V2_0_SCOPE.md](V2_0_SCOPE.md). React/TypeScript/Vite and FastAPI/

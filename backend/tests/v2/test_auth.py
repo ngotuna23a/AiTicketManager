@@ -123,8 +123,10 @@ def test_ip_rejection_does_not_allocate_unique_account_buckets(v2client,v2app,pa
 
 
 def test_no_legacy_or_future_routes_and_body_limit(v2client):
-    for path in ['/tickets','/dashboard/stats','/api/v2/admin/users','/api/v2/tickets/1/messages','/api/v2/tickets/1/assignment']:
+    for path in ['/tickets','/dashboard/stats','/api/v2/admin/users']:
         assert v2client.get(path).status_code==404
+    assert v2client.get('/api/v2/tickets/1/messages').status_code==401
+    assert v2client.put('/api/v2/tickets/1/assignment',json={'expected_version':1,'assignee_id':None}).status_code==401
     assert v2client.get(PREFIX+'/me').status_code==401
     assert v2client.post(PREFIX+'/register',content=b'x'*17000,headers={'Content-Type':'application/json'}).status_code==413
     assert v2client.get(PREFIX+'/me').headers['cache-control']=='no-store'
@@ -150,8 +152,8 @@ def test_json_media_type_and_runtime_contract(v2client,v2app):
     assert v2client.post(PREFIX+'/register',content='{}').status_code==415
     assert v2client.post(PREFIX+'/login',content='{}',headers={'Content-Type':'text/plain'}).status_code==415
     spec=v2client.get('/openapi.json').json();validate(spec)
-    expected={(path,verb,op['operationId']) for path,item in spec['paths'].items() for verb,op in item.items() if verb in {'get','post','patch','delete'}}
+    expected={(path,verb,op['operationId']) for path,item in spec['paths'].items() for verb,op in item.items() if verb in {'get','post','put','patch','delete'}}
     # Framework generator expands included routers; canonical serving remains3.0.3.
     runtime=FastAPI.openapi(v2app)
-    actual={(path.removeprefix('/api/v2'),method,op['operationId']) for path,item in runtime['paths'].items() for method,op in item.items() if method in {'get','post','patch','delete'}}
-    assert len(expected)==12 and actual==expected
+    actual={(path.removeprefix('/api/v2'),method,op['operationId']) for path,item in runtime['paths'].items() for method,op in item.items() if method in {'get','post','put','patch','delete'}}
+    assert len(expected)==16 and actual==expected

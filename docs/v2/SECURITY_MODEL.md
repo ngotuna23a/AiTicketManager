@@ -1,3 +1,38 @@
+# V2.1 effective authorization overlay
+
+| Operation | CUSTOMER | STAFF | ADMIN |
+|---|---|---|---|
+| Read ticket/thread | Own only, foreign404 | Shared queue | Shared queue |
+| Send message | Own, non-resolved | Assigned self, non-resolved | Any non-resolved |
+| Patch workflow/classify |403| Assigned self only | Any |
+| Assign | Own403/foreign404 | Claim unassigned to self only | Active STAFF/null |
+| Edit text/delete ticket |403|403| Versioned, existing behavior |
+| Active staff lookup |403|403| First100 id/display_name only |
+| Dashboard |403| Existing shared aggregate | Existing shared aggregate |
+
+Role/session is rechecked inside every write transaction. Assignment validity,
+expected_version and message status are checked under BEGIN IMMEDIATE; mutations
+increment ticket version atomically. No client sender/owner/timestamp fields are
+accepted. Body is trimmed1-4000 plain text, immutable via API and React-rendered
+as text; no dangerous HTML rendering. Cursor pages remain ticket-scoped.
+
+STAFF assignment is checked before paid replay/reservation, immediately before
+provider dispatch, and again before persistence. Reassignment during a fake paid
+call records known usage but blocks stale writes; pre-dispatch reassignment
+cancels reservation without provider construction. Existing runtime/model/grant/
+pricing/cost/key gates remain. No provider key read/Live request is authorized.
+
+Synthetic migration path restriction and explicit approval flag do not prove DB
+provenance: operators must use test fixtures, not copy/hardlink Owner data. The
+migration starts explicit SQLite transaction and rejects bad source FKs before
+DDL. Old startup schemas are refused without modification. No Owner DB migration.
+Auth/JWT/CSRF/throttling/cross-tab protections below remain effective. Historical
+statements saying conversation/assignment are deferred are superseded only for
+these approved v2.1 operations; Admin Portal/account management remain deferred.
+
+---
+## Historical v2.0 policy and full-upgrade blueprint
+
 # v2.0 implemented security policy
 
 Auth controls below apply now; assignment/account-management clauses in the

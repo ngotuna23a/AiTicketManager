@@ -1,3 +1,27 @@
+# V2.1 verification overlay
+
+Retain all265 backend/29 frontend baseline case IDs. Legacy staff-workflow/budget
+fixtures explicitly start assigned under the tightened policy; new v2.1 tests
+use real unassigned creation/claim endpoints. Old schema/contract assertions now
+expect0002 and16 API operations (including PUT), not removed cases.
+
+New coverage: foreign-owner message/assignment404, own customer403, active-target
+validation, claim theft/clear/spoof denial, concurrent claim and reply-vs-resolve,
+version exhaustion/rollback, strict DTOs/cursors, message pagination/plain text/
+authorship/cascade/restart, paid dispatch/result reassignment and ledger behavior.
+Migration tests use frozen0001 SQL, preserve every preexisting table/sequence,
+verify usable existing signed session, refusal/no automatic upgrade, invalid FK
+and injected post-DDL failure byte-for-byte rollback, CLI flag/path safety.
+Frontend tests retain29 and add7 role/precision/actual JSX escaping/list tests
+using already-pinned Vite/React tooling, no new dependencies or env loading.
+
+Final counts/coverage and two-round independent review evidence are recorded in
+V2_1_REVIEW_REPORT.md. Browser smoke and Live remain NOT VERIFIED; no fix to the
+sandbox belongs to this scope. No Owner DB, real keys or hosted Git/CI operation.
+
+---
+## Historical test strategy
+
 # v2.0 executed verification scope
 
 R3/R4 remediation checkpoint:258 backend/29 frontend tests PASS, preserving the
