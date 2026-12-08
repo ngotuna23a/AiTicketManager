@@ -2,8 +2,8 @@
 
 Frozen application/test hashes match the sealed bound review. Local evidence:
 265 backend +29 frontend PASS, combined93.69%, Ruff/typecheck/build/pip check PASS.
-Hosted offline exact-HEAD CI will be verified after publication; no new local
-suite is represented as executed in this documentation-only delivery step.
+Source-delivery commit `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260):265 backend,29 frontend,93.69% combined coverage, Ruff, TypeScript, build and secret scan. This documentation handoff changes no source/tests/dependencies. Final documentation HEAD is rechecked after publication; exact final SHA/run are supplied in the Owner handoff.
+No new local suite is represented as executed in this documentation-only delivery step.
 Workspace Global PASS is Owner Console evidence, not an API test. Budget Guard
 PASS is offline only; actual Claude Live requests0 and Live NOT VERIFIED.
 Gate: FINAL BUDGET EXTERNAL REVIEW GATE. Historical results retained below.

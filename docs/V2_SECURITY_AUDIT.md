@@ -9,8 +9,10 @@ The previous workspace NOT VERIFIED statements below are historical snapshots.
 Only the approved Budget Guard constants/tests/docs are published. Exact14-file
 whitelist, raw/staged hashes, staged diff, path/secret scan and current approved
 GitHub noreply identity must pass before commit; Owner template remains excluded.
+Source-delivery commit `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260):265 backend,29 frontend,93.69% combined coverage, Ruff, TypeScript, build and secret scan. This documentation handoff changes no source/tests/dependencies. Final documentation HEAD is rechecked after publication; exact final SHA/run are supplied in the Owner handoff.
 Actual Live requests0, no Live grant. Offline guard remains PASS; conditional
-reservation is not an invoice cap. Hosted CI evidence follows publication.
+reservation is not an invoice cap. CI uses Mock/fake transports and no provider secrets.
+No separate network-egress capture or new vulnerability-advisory scan is claimed.
 Stop at FINAL BUDGET EXTERNAL REVIEW GATE. Prior security findings/limits remain.
 
 ---

@@ -1,7 +1,7 @@
-# AI Customer Support System — v2.0 local implementation
+# AI Customer Support System — v2.0 review delivery
 
-Current budget-bound checkpoint: the local context-bound adjustment and offline
-regressions passed; the proposed single-request $0.55 reservation is conditional
+Published budget-bound checkpoint: the context-bound adjustment and offline
+regressions passed; the approved single-request $0.55 reservation is conditional
 on the uncached request contract. Workspace Global is **PASS from Owner Console
 evidence** (storageUS and inferenceGlobal are distinct); no Admin API verification.
 Claude Live remains **NOT
@@ -15,6 +15,8 @@ billable input-token bound (including provider-added format instructions) was
 not verified. No key was read and no Live runtime/grant started. See
 [Claude E2E report](docs/CLAUDE_E2E_REPORT.md) and
 [sanitized evidence](docs/CLAUDE_E2E_EVIDENCE.json). Offline MVP remains verified.
+
+Source-delivery commit `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260):265 backend,29 frontend,93.69% combined coverage, Ruff, TypeScript, build and secret scan. This documentation handoff changes no source/tests/dependencies. Final documentation HEAD is rechecked after publication; exact final SHA/run are supplied in the Owner handoff.
 
 Auth/RBAC and a Customer Portal extend the existing support workspace, retaining
 React/TypeScript/Vite, FastAPI, SQLAlchemy/SQLite and backend three-tier design.

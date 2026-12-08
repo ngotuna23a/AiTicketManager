@@ -10,7 +10,9 @@ and approved publication on feature/v2.0-customer-support from exact parent
 | Workspace Global: PASS | Owner-provided Console evidence: workspace storage geo United States; inference Global by default, any geo allowed. These are different controls. Owner reports the image was reviewed by Owner and ChatGPT; it was not independently reobserved in this Git delivery and no Admin API was used. No Workspace ID, original image, key or personal information is committed. |
 | Budget Guard: PASS offline | Input1,000,000/output1024, conservative estimated502,560 microUSD, approved single-request reservation550,000, global cap5,000,000/usable4,000,000. Existing265 backend/29 frontend tests and93.69% combined coverage; no implementation change during Git delivery. |
 | Claude Live: NOT VERIFIED | Actual provider requests0; no key load, Live grant, authentication/output/usage/API-DB-UI verification. Approval here is Git delivery only. |
-| Hosted CI | Pending publication verification at this checkpoint; final Git handoff records exact tested SHA and run. |
+| Hosted CI: PASS | Source delivery `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9`; [run](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260).265 backend/29 frontend,93.69% combined, Ruff/typecheck/build/secret scan PASS. Final documentation HEAD is separately rechecked after publication. |
+
+Source-delivery commit `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260):265 backend,29 frontend,93.69% combined coverage, Ruff, TypeScript, build and secret scan. This documentation handoff changes no source/tests/dependencies. Final documentation HEAD is rechecked after publication; exact final SHA/run are supplied in the Owner handoff.
 
 The previously missing global condition is accepted PASS specifically from Owner
 Console evidence, not Admin API verification or a wire-omission inference.

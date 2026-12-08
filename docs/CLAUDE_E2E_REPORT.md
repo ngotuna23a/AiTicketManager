@@ -15,6 +15,8 @@ Live authentication/output/usage/persistence result. Reservation is not an
 invoice hard cap. Source changes remain only those in the approved
 [bound resolution](CLAUDE_BUDGET_BOUND_RESOLUTION.md).
 
+Source-delivery commit `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260):265 backend,29 frontend,93.69% combined coverage, Ruff, TypeScript, build and secret scan. This documentation handoff changes no source/tests/dependencies. Final documentation HEAD is rechecked after publication; exact final SHA/run are supplied in the Owner handoff.
+
 Stop at **FINAL BUDGET EXTERNAL REVIEW GATE**. Before Live: external review,
 separate exact-source Live approval and refreshed account/config/rates/budget
 preflight. No Admin API, Live request, grant, retry or fallback now.

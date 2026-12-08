@@ -10,11 +10,13 @@ Workspace Global PASS is dated Owner Console evidence (storageUS vs inference
 Global by default/any geo allowed), not Admin API verification. No re-observation
 of Console image/key here; no image/Workspace ID/private metadata in Git.
 Budget Guard PASS offline:265 backend/29 frontend, combined93.69%; source/tests
-match the sealed review. Hosted CI is pending publication at this checkpoint.
+match the sealed review.
+Source-delivery commit `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260):265 backend,29 frontend,93.69% combined coverage, Ruff, TypeScript, build and secret scan. This documentation handoff changes no source/tests/dependencies. Final documentation HEAD is rechecked after publication; exact final SHA/run are supplied in the Owner handoff.
+
 Claude Live NOT VERIFIED, requests0; no grant, key load or provider/Admin request.
 
-Next: verify normal feature push, exact-HEAD CI, local=remote, unchanged main/tag,
-then external review. Before any Live: new exact-source Owner approval, refreshed
+Source delivery normal push/local=remote/main/tag preservation PASS. Final docs-only
+handoff is published and checked again at exact final HEAD, then stop for external review. Before any Live: new exact-source Owner approval, refreshed
 account/rates/geography and offline guard preflight, isolated synthetic DB/runtime,
 explicit reservation550000/cost_limit550000/request_limit1 grant only after Live
 approval. No invoice cap claim, retry, fallback or extra grant. Preserve Owner

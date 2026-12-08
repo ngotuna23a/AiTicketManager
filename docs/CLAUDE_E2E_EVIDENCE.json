@@ -202,6 +202,16 @@
     "admin_api_requests": 0,
     "provider_key_loaded": false,
     "live_approval_required": true,
-    "hosted_ci": "PENDING exact-HEAD publication verification"
+    "hosted_ci": {
+      "status": "PASS",
+      "scope": "source delivery; final documentation commit separately verified in Owner handoff",
+      "sha": "69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9",
+      "run_url": "https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260",
+      "backend_tests": 265,
+      "frontend_tests": 29,
+      "combined_coverage_percent": 93.69,
+      "mock_fake_only": true,
+      "physical_live_requests": 0
+    }
   }
 }

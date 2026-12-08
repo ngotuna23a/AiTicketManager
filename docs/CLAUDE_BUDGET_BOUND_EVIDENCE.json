@@ -4,7 +4,7 @@
   "gate": "FINAL BUDGET EXTERNAL REVIEW GATE",
   "base_head": "1c3ec1272d69c2f6a107c7a95f4f17c5aa327864",
   "branch": "feature/v2.0-customer-support",
-  "delivery": "Owner-approved Git publication preparation; final handoff follows hosted exact-HEAD CI",
+  "delivery": "Source delivery published and exact-HEAD CI PASS; documentation receipt finalized for External Review gate",
   "decision": "GO WITH CONDITIONS for offline bound adjustment; no Live authorization exercised",
   "bounds": {
     "model": "claude-haiku-5-5",
@@ -44,7 +44,36 @@
     "typescript": "PASS",
     "frontend_build": "PASS",
     "ui_smoke": "NOT RERUN: no UI change; prior39 groups historical",
-    "hosted_ci_for_adjustment": "NOT VERIFIED: no commit/push",
+    "hosted_ci_for_adjustment": {
+      "status": "PASS",
+      "source_delivery_sha": "69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9",
+      "run_url": "https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260",
+      "metrics": {
+        "frontend": {
+          "status": "PASS",
+          "tests": 29,
+          "passed": 29,
+          "typecheck": "PASS step",
+          "build": "PASS step",
+          "log_known_secret_patterns": "none",
+          "raw_logs_persisted": false
+        },
+        "backend": {
+          "status": "PASS",
+          "tests_passed": 265,
+          "seconds": 35.72,
+          "statements": 1704,
+          "missing_statements": 72,
+          "branches": 326,
+          "partial_branches": 54,
+          "combined_coverage_percent": 93.69,
+          "mock_evaluation": "PASS step; explicit --provider mock",
+          "log_known_secret_patterns": "none",
+          "raw_logs_persisted": false
+        }
+      },
+      "final_documentation_head": "separately checked after publication and provided in Owner handoff"
+    },
     "new_tests_before_fix": {
       "failed": 5,
       "passed": 2
@@ -63,12 +92,12 @@
         "TypeScript/build",
         "one targeted Independent Review round",
         "delivery secret/path scan",
-        "Workspace Global via Owner Console evidence"
+        "Workspace Global via Owner Console evidence",
+        "Source-delivery hosted CI at exact SHA"
       ],
       "FAIL": [],
       "NOT VERIFIED": [
         "Claude Live/auth/usage/invoice/E2E",
-        "hosted CI on local change",
         "fresh vulnerability advisory database",
         "rerun browser UI smoke"
       ]
@@ -216,20 +245,21 @@
       "backend/app/services/v2/budget.py"
     ],
     "hashes": {
-      "README.md": "706fc03ed02f8b80cfd2c8f9552969213f8b5e1864c8e2cc2223f9f6e7a148ee",
+      "README.md": "e25745c216e8bdb35039723de4e8571b96f5761d7bfd10b9f908bf6edda81ccc",
       "backend/app/services/v2/budget.py": "0a4b4b39dd56b4df1749b107a2d8f90fb50d3e78916b0541aaba73c05e1846aa",
       "backend/tests/v2/test_budget.py": "ea6d5745f2c778a291b7a43ef68141d712d32eb1059bf853d265fe5447a1dea9",
       "backend/tests/v2/test_claude.py": "2f44e90afd2b0c78bcabf7454cc3b2763dfa4d8c7c98e0521b9d11bb7a72021f",
-      "docs/CLAUDE_BUDGET_BOUND_RESOLUTION.md": "a1b9588d94d1f48b1da9f309a447f42aa33175e93282bef4c61caeacbe1a1ca1",
-      "docs/CLAUDE_E2E_EVIDENCE.json": "8ed7e47e9bb800792ea0e247a53353c4519b3ed242fe9ab7466bba8def411798",
-      "docs/CLAUDE_E2E_REPORT.md": "789b9ef6a86d6c4a67e4d44e4fd1e85e56428cae78ff690f71c603988e1ecfb2",
+      "docs/CLAUDE_BUDGET_BOUND_RESOLUTION.md": "a9b4ab188a0410dfbf2b29d5f2d7e8beaea3303cdfae553bda228cdd61ee2979",
+      "docs/CLAUDE_E2E_EVIDENCE.json": "37cee9db6aca91a4e03a383ca95ca05db1f7f30f0e4bf6c9aaa32979c3241ac5",
+      "docs/CLAUDE_E2E_REPORT.md": "53c1497686371ac7e24ecfc63ad8778be9a3252dadd0fce69dd982c756f5f28b",
       "docs/CLAUDE_LIVE_VERIFICATION_PLAN.md": "a195ed50024ec0d3978e6826ed8dca3548ff4f0457d0c134f2940ad1e6658e53",
-      "docs/HANDOFF.md": "d36c0781a7b1a5af445f7ee7551fe471a2e598cc0679ce39e8e47b833ffa61db",
-      "docs/PROGRESS.md": "184ca960727bdc9cdd62ef309b0a8318a94249a48584d2efcb9a5722631fd4c8",
-      "docs/TEST_REPORT.md": "34037df7f59e8a1e1b11fa00a635dd7538a8911ef8f0de472eafe7b66ea15243",
-      "docs/V2_SECURITY_AUDIT.md": "d7c8a38cecc8cbc23641aefb26ab44e194886c52e3ca9ab85cf187688e9ec6e8",
+      "docs/HANDOFF.md": "d45d5b33520cc186f30a3f29f2a4b705c725b866e05c975e46eb1a0693571a61",
+      "docs/PROGRESS.md": "a1d509b875b62de6c9b14f93370f78b6d0b9111a3d7c8af13440884715770965",
+      "docs/TEST_REPORT.md": "73133eb39e4e5670302af33b21cd361b7654a646a91395f49903a39f8b875b46",
+      "docs/V2_SECURITY_AUDIT.md": "5d7ab48548a9b52eb0c7632d4ae41b64515126ce06554f924cce7f7ded2d8698",
       "docs/v2/SECURITY_MODEL.md": "e71eb1beba13ad9ae98cc0b5fdc410698d2fb8b9cccb108997300f49f41baee5"
-    }
+    },
+    "hash_scope": "Raw local UTF-8/worktree hashes at documentation seal; Git staged blob OIDs stored separately in ignored delivery manifest"
   },
   "sources": [
     "https://platform.claude.com/docs/en/build-with-claude/context-windows",
@@ -294,7 +324,44 @@
     "main_and_v1_tag": "26d650634441e91869551ad0a3845cab8bf63f91",
     "identity": "Owner-confirmed current GitHub noreply",
     "whitelist_count": 14,
-    "hosted_ci": "PENDING exact-HEAD verification",
-    "no_live_authorization": true
+    "hosted_ci": {
+      "status": "PASS",
+      "source_delivery_sha": "69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9",
+      "run_url": "https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260",
+      "metrics": {
+        "frontend": {
+          "status": "PASS",
+          "tests": 29,
+          "passed": 29,
+          "typecheck": "PASS step",
+          "build": "PASS step",
+          "log_known_secret_patterns": "none",
+          "raw_logs_persisted": false
+        },
+        "backend": {
+          "status": "PASS",
+          "tests_passed": 265,
+          "seconds": 35.72,
+          "statements": 1704,
+          "missing_statements": 72,
+          "branches": 326,
+          "partial_branches": 54,
+          "combined_coverage_percent": 93.69,
+          "mock_evaluation": "PASS step; explicit --provider mock",
+          "log_known_secret_patterns": "none",
+          "raw_logs_persisted": false
+        }
+      },
+      "final_documentation_head": "separately checked after publication and provided in Owner handoff"
+    },
+    "no_live_authorization": true,
+    "source_delivery_sha": "69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9",
+    "normal_push": "PASS",
+    "source_local_remote_equal": true,
+    "main_and_tag_unchanged": true,
+    "private_template_preserved": true,
+    "excluded_files_unread": true,
+    "final_gate": "FINAL BUDGET EXTERNAL REVIEW GATE",
+    "final_documentation_ci": "checked separately after this receipt is published; exact SHA/run in final Owner handoff"
   }
 }
