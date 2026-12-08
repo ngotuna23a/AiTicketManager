@@ -1,3 +1,22 @@
+# Railway deployment preparation - 2026-12-08
+
+Owner approved isolated deployment from release4e19953fac70d77467c370c85348b7a636d737bf
+on deploy/railway-v2.2. Railway CLI authenticated; no login required. New project/
+single support-web service/500MB Volume/domain created separately from tuna-shop.
+1 replica,0.5GB/0.5vCPU,sleep enabled; no paid upgrade. Workspace usage limits
+unavailable on Trial; no limit claimed. Runtime generates own JWT/demo credentials
+on Railway, no Owner secrets copied. Same-origin React/FastAPI, HTTPS secure
+cookies, forced Mock/Live disabled, new synthetic DB with no automatic reset.
+374 backend +44 frontend PASS; all410 old tests retained;Ruff/typecheck/build PASS.
+Coverage93.46% includes new runtime vs94.68% baseline; startupCLI gaps disclosed.
+Public build/API/persistence verification pending, not claimed PASS yet.
+[Deployment design/operator guide](RAILWAY_DEPLOYMENT.md).
+No main merge, tag rewrite, real key/Owner DB/config change or sandbox work.
+Target: **DEPLOYMENT COMPLETED - OWNER REVIEW GATE**.
+
+---
+## Historical release checkpoints
+
 # V2.2.0 final release checkpoint - 2026-12-08
 
 **Functional Core Module development complete.** Owner approved v2.2.0 -
