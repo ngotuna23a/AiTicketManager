@@ -1,0 +1,618 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Bangkok",
+  "baseline": "b3295e6a29e085f495466a618e88185d5b880603",
+  "branch": "feature/v2.1-support-workflow",
+  "delivery": "local/uncommitted; no hosted CI/publication",
+  "gate": "V2.1 FINAL REVIEW GATE",
+  "features": {
+    "conversation": "PASS offline API/integration/actual React JSX text-render tests",
+    "assignment": "PASS offline API/RBAC/CAS/filter/recheck tests",
+    "migration": "PASS fresh0002 and true frozen0001 upgrade, existing signed session/data/ledger/sequences, explicit transaction/failure rollback",
+    "api_contract": "PASS OpenAPI3.0.3,16 operations;4 additions",
+    "browser_ui": "NOT VERIFIED - kernel exited during Windows sandbox helper startup",
+    "account_management_admin_portal": "NOT IMPLEMENTED - out of scope"
+  },
+  "tests": {
+    "backend": {
+      "passed": 314,
+      "failed": 0,
+      "seconds": 89.1,
+      "baseline_case_ids_retained": 265,
+      "baseline_cases_removed": [],
+      "new_cases": 49
+    },
+    "frontend": {
+      "passed": 36,
+      "failed": 0,
+      "baseline_tests_unchanged": 29,
+      "new_policy_and_actual_jsx_render_tests": 7
+    },
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "typescript": "PASS",
+    "frontend_build": "PASS",
+    "cors_put_api_smoke": "PASS200 for approved origin,400 foreign origin",
+    "UI_smoke": "NOT VERIFIED; no browser screenshots/interaction asserted"
+  },
+  "coverage": {
+    "baseline_combined_percent": 93.69,
+    "final": {
+      "covered_lines": 1807,
+      "num_statements": 1878,
+      "percent_covered": 94.3950177935943,
+      "percent_covered_display": "94.40",
+      "missing_lines": 71,
+      "excluded_lines": 4,
+      "percent_statements_covered": 96.21938232161874,
+      "percent_statements_covered_display": "96.22",
+      "num_branches": 370,
+      "num_partial_branches": 53,
+      "covered_branches": 315,
+      "missing_branches": 55,
+      "percent_branches_covered": 85.13513513513513,
+      "percent_branches_covered_display": "85.14"
+    },
+    "per_file_gaps": {
+      "app\\database.py": {
+        "missing_lines": [
+          11
+        ],
+        "missing_branches": [
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      "app\\main.py": {
+        "missing_lines": [
+          49
+        ],
+        "missing_branches": []
+      },
+      "app\\repositories\\tickets.py": {
+        "missing_lines": [
+          68,
+          69,
+          70,
+          78,
+          87,
+          88,
+          89,
+          96,
+          97,
+          98
+        ],
+        "missing_branches": [
+          [
+            77,
+            78
+          ]
+        ]
+      },
+      "app\\repositories\\v2_tickets.py": {
+        "missing_lines": [
+          42,
+          44,
+          46,
+          70,
+          83
+        ],
+        "missing_branches": [
+          [
+            41,
+            42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            45,
+            46
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            82,
+            83
+          ]
+        ]
+      },
+      "app\\schemas\\tickets.py": {
+        "missing_lines": [],
+        "missing_branches": [
+          [
+            58,
+            63
+          ]
+        ]
+      },
+      "app\\schemas\\v2.py": {
+        "missing_lines": [
+          89
+        ],
+        "missing_branches": [
+          [
+            58,
+            62
+          ],
+          [
+            88,
+            89
+          ]
+        ]
+      },
+      "app\\security\\auth.py": {
+        "missing_lines": [
+          38,
+          39,
+          59,
+          68,
+          90,
+          91,
+          92
+        ],
+        "missing_branches": [
+          [
+            58,
+            59
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            89,
+            90
+          ]
+        ]
+      },
+      "app\\security\\http.py": {
+        "missing_lines": [
+          26,
+          43
+        ],
+        "missing_branches": [
+          [
+            25,
+            26
+          ],
+          [
+            31,
+            23
+          ],
+          [
+            40,
+            43
+          ]
+        ]
+      },
+      "app\\services\\ai\\classifiers.py": {
+        "missing_lines": [
+          217,
+          222,
+          228,
+          229,
+          243
+        ],
+        "missing_branches": [
+          [
+            221,
+            222
+          ],
+          [
+            242,
+            243
+          ]
+        ]
+      },
+      "app\\services\\ai\\claude.py": {
+        "missing_lines": [
+          34,
+          82,
+          83,
+          84,
+          85
+        ],
+        "missing_branches": [
+          [
+            33,
+            34
+          ],
+          [
+            83,
+            84
+          ],
+          [
+            83,
+            85
+          ]
+        ]
+      },
+      "app\\services\\tickets.py": {
+        "missing_lines": [
+          38,
+          52
+        ],
+        "missing_branches": [
+          [
+            37,
+            38
+          ],
+          [
+            51,
+            52
+          ]
+        ]
+      },
+      "app\\services\\v2\\auth.py": {
+        "missing_lines": [
+          36,
+          71,
+          81,
+          88,
+          95,
+          96,
+          106
+        ],
+        "missing_branches": [
+          [
+            35,
+            36
+          ],
+          [
+            70,
+            71
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            85,
+            87
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            94,
+            95
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            109,
+            -104
+          ],
+          [
+            111,
+            -104
+          ]
+        ]
+      },
+      "app\\services\\v2\\bootstrap.py": {
+        "missing_lines": [
+          18,
+          25
+        ],
+        "missing_branches": [
+          [
+            17,
+            18
+          ],
+          [
+            24,
+            25
+          ]
+        ]
+      },
+      "app\\services\\v2\\budget.py": {
+        "missing_lines": [
+          46,
+          57,
+          82,
+          91,
+          113
+        ],
+        "missing_branches": [
+          [
+            45,
+            46
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            81,
+            82
+          ],
+          [
+            90,
+            91
+          ],
+          [
+            102,
+            -99
+          ],
+          [
+            112,
+            113
+          ]
+        ]
+      },
+      "app\\services\\v2\\tickets.py": {
+        "missing_lines": [
+          166,
+          174,
+          181,
+          182
+        ],
+        "missing_branches": [
+          [
+            163,
+            166
+          ],
+          [
+            168,
+            170
+          ],
+          [
+            172,
+            174
+          ]
+        ]
+      },
+      "app\\v2_bootstrap.py": {
+        "missing_lines": [
+          34
+        ],
+        "missing_branches": [
+          [
+            33,
+            34
+          ]
+        ]
+      },
+      "app\\v2_config.py": {
+        "missing_lines": [
+          29,
+          35,
+          37,
+          39,
+          47
+        ],
+        "missing_branches": [
+          [
+            27,
+            29
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            46,
+            47
+          ]
+        ]
+      },
+      "app\\v2_database.py": {
+        "missing_lines": [
+          17,
+          20,
+          33
+        ],
+        "missing_branches": [
+          [
+            16,
+            17
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            32,
+            33
+          ]
+        ]
+      },
+      "app\\v2_grant.py": {
+        "missing_lines": [
+          41
+        ],
+        "missing_branches": [
+          [
+            40,
+            41
+          ]
+        ]
+      },
+      "app\\v2_main.py": {
+        "missing_lines": [
+          68,
+          72
+        ],
+        "missing_branches": []
+      },
+      "app\\v2_migrate.py": {
+        "missing_lines": [
+          35,
+          53
+        ],
+        "missing_branches": [
+          [
+            34,
+            35
+          ],
+          [
+            52,
+            53
+          ]
+        ]
+      }
+    },
+    "scope": "Backend app statements/branches; migration revision files, frontend coverage and live/UI behavior are not included in this percentage"
+  },
+  "regression_adjustments": [
+    "Old staff workflow/paid fixtures explicitly assigned via trusted fixture setup, no case removal; newtests use actual unassigned API creation/claim",
+    "Old schema assertions advance0001->0002; route contract counts12->16 withPUT; formerly future message/assignment paths now require401 instead of404",
+    "First focused77 suite had1 obsolete future-route assertion; corrected, final314 PASS",
+    "Frontend TypeScript7 package lacks former compiler API; JSX security harness uses existing Vite in-memory SSR build/envDirfalse; no dependency added"
+  ],
+  "independent_review": {
+    "rounds": 2,
+    "round1": "FAIL1 P2 confirmed: SQLite legacy mode partial DDL commit after failed upgrade;44 focused backend and36 frontend PASS",
+    "P2_fix": "Explicit BEGIN IMMEDIATE before revision/FK checks, source FK preflight, existing postcheck; exact injected post-DDL rollback and invalid-source hash preservation tests",
+    "round2": "PASS; no open P0/P1/P2 within scoped review",
+    "independent_final_migration_tests": {
+      "passed": 9,
+      "seconds": 0.35
+    }
+  },
+  "preservation": {
+    "historical_0001_migration_unchanged": true,
+    "dependencies_stack_unchanged": true,
+    "Claude_adapter_BudgetGuard_unchanged": true,
+    "main_and_release_tag_unchanged": true,
+    "owner_template_content_read": false,
+    "real_env_or_provider_key_read": false,
+    "Owner_DB_read_migrated_modified": false,
+    "provider_requests": 0,
+    "live_grants_created": 0,
+    "owned_browser_or_test_servers_started": 0,
+    "git_commit_push_merge_tag_release": false
+  },
+  "limitations": [
+    "Browser smoke/responsive interaction NOT VERIFIED due sandbox helper; no environment repair attempted",
+    "Assignable directory returns first100 activeSTAFF; direct assignment validates any activeSTAFF ID",
+    "Sender ID/body/date are immutable through API; displayed sender name follows current User display_name",
+    "Existing ADMIN ticket deletion cascades thread; no independent message edit/delete API",
+    "Synthetic path/flag does not prove data provenance; never copy/hardlink Owner DB into lab",
+    "Historical0001 dynamically creates current ORM metadata;0002 accommodates fresh and old schema without altering0001",
+    "SQLite single-node, remaining coverage gaps and production/Live NOT VERIFIED",
+    "No new advisory database audit or hosted CI in this local scope"
+  ],
+  "changed_files": [
+    "README.md",
+    "backend/app/controllers/v2_tickets.py",
+    "backend/app/models/v2_entities.py",
+    "backend/app/repositories/v2_tickets.py",
+    "backend/app/schemas/v2.py",
+    "backend/app/services/v2/tickets.py",
+    "backend/app/v2_database.py",
+    "backend/app/v2_main.py",
+    "backend/app/v2_migrate.py",
+    "backend/migrations/v2/versions/0002_support_workflow.py",
+    "backend/tests/fixtures/v2_0001.sql",
+    "backend/tests/v2/test_auth.py",
+    "backend/tests/v2/test_budget.py",
+    "backend/tests/v2/test_database.py",
+    "backend/tests/v2/test_tickets.py",
+    "backend/tests/v2/test_workflow.py",
+    "backend/tests/v2/test_workflow_migration.py",
+    "docs/HANDOFF.md",
+    "docs/PROGRESS.md",
+    "docs/TEST_REPORT.md",
+    "docs/V2_1_REVIEW_REPORT.md",
+    "docs/V2_1_TEST_EVIDENCE.json",
+    "docs/v2/ARCHITECTURE.md",
+    "docs/v2/DATA_MIGRATION.md",
+    "docs/v2/REQUIREMENTS.md",
+    "docs/v2/SECURITY_MODEL.md",
+    "docs/v2/TEST_STRATEGY.md",
+    "docs/v2/UI_UX.md",
+    "docs/v2/UML.md",
+    "docs/v2/openapi.yaml",
+    "frontend/src/components/tickets/ConversationMessages.tsx",
+    "frontend/src/components/tickets/TicketWorkflow.tsx",
+    "frontend/src/pages/TicketDetailPage.tsx",
+    "frontend/src/pages/TicketListPage.tsx",
+    "frontend/src/services/api.ts",
+    "frontend/src/services/workflowPolicy.ts",
+    "frontend/src/styles/app.css",
+    "frontend/src/types/ticket.ts",
+    "frontend/tests/workflow.test.mjs"
+  ],
+  "secret_scan": {
+    "status": "PASS",
+    "public_candidate_tree_files": 199,
+    "changed_files": 39,
+    "findings": [],
+    "scope": "Known patterns/credential/database paths; public baseline blobs for unchanged files including baseline template. Owner .env and private template workcopy never read. No history/advisory scan."
+  },
+  "PASS": [
+    "314 backend/36 frontend",
+    "Assignment/Conversation offline acceptance",
+    "Migration preservation/failure rollback",
+    "Ruff/typecheck/build",
+    "Independent Review Round2"
+  ],
+  "FAIL": [],
+  "NOT VERIFIED": [
+    "Browser UI smoke",
+    "Claude/Gemini Live",
+    "Production readiness",
+    "Hosted CI for this uncommitted branch",
+    "Fresh dependency advisory audit"
+  ],
+  "changed_file_count": 39,
+  "hash_scope": "Raw current worktree SHA256; evidence JSON itself is sealed separately under ignored artifacts",
+  "file_sha256": {
+    "README.md": "e61431e938ec097bff766dd1861b1341605a7324d07cb56358eceb89138be65c",
+    "backend/app/controllers/v2_tickets.py": "c83d268e83cd5b764ac3e532c001267921d60b572c576b4ac1fb205f61836216",
+    "backend/app/models/v2_entities.py": "07ff07b522f3239aeacfd92d88431ffa3be8d936a2540177428a70b310c4bc0b",
+    "backend/app/repositories/v2_tickets.py": "368eea88a5efd59eb02f539c2b1b616ad433a66bb252f91e8ef03b0c321ced11",
+    "backend/app/schemas/v2.py": "3e007a59b3c534b756a89407b6dc389e2cb86b5be380599ff16b1e819608a852",
+    "backend/app/services/v2/tickets.py": "1ade9af012a1a1f2a4a059241ed6b1d14bec23b19a1ea190168ab95a0201b61d",
+    "backend/app/v2_database.py": "c465fa7fd1478d515b6f9bd79a47b65851e2d261217e1d9f79a707a0e19aa78f",
+    "backend/app/v2_main.py": "0ca3d7ffba05c2555716c8e542e54fdf296e5be59ef58576cd01a0bb13d26f7e",
+    "backend/app/v2_migrate.py": "d65266b0bf9c267b8cd79a8fa79fbcf51f2b91bf422438955ba786b555a082ba",
+    "backend/migrations/v2/versions/0002_support_workflow.py": "bd8c5764724bf3147b5655d1e6d7eacc01aa21fe0d15ccfc04c7e2504b2812b7",
+    "backend/tests/fixtures/v2_0001.sql": "cb923e4dee6beec06658e827468ee6247a20269edac75c78857f3e6abaa6ec60",
+    "backend/tests/v2/test_auth.py": "1e3afa27ae1eee3ad4d52062eb05915fc9357a05b168ce4dc8c77fa1f79de052",
+    "backend/tests/v2/test_budget.py": "4f79b52914da6758214ea67b634e4025be2e598cb34d3e4b92a3f4a889ecf43b",
+    "backend/tests/v2/test_database.py": "89b5f436c24efd4c10ed5b5e1945affbe3f0714834bed7ce06716a7f5d91841a",
+    "backend/tests/v2/test_tickets.py": "f8cf9b95aec3adc3a1bc7b2ffdb93f4c58630497aaa41daed8b01326b1255b7e",
+    "backend/tests/v2/test_workflow.py": "6176c7eaad23bb01de1899884191a50f275886f8f1a291e5247ffc471373b026",
+    "backend/tests/v2/test_workflow_migration.py": "79bacd7f92ae9338ba3cc0822195b23cc6496f69b87d188f22731398e4d6e996",
+    "docs/HANDOFF.md": "b2fc501e17790a8c058f1df61b284403d0c1b857d7561a3228de1fd68d010767",
+    "docs/PROGRESS.md": "ddb66c20e8b0af4d957b355a92c1d3292a1cf0ec0852fb44ea1b0229b69e6976",
+    "docs/TEST_REPORT.md": "0eae017dbf33429538d27ddeb141f6ccff74d65df53a69250227c9beac2e5af0",
+    "docs/V2_1_REVIEW_REPORT.md": "501fc5b58683a6d2f198c433a41d693494d6ade4c5a66350d62e384c1e64f080",
+    "docs/v2/ARCHITECTURE.md": "0c1d99fa04fa34480bf394c654ba3b54f6dd83fd1db460914e418b319bebeb6e",
+    "docs/v2/DATA_MIGRATION.md": "f546a3b0fc89954419ec7308eccd2c18e2573f1635605ec286b072aca630bce1",
+    "docs/v2/REQUIREMENTS.md": "cbb0db2bdcacfae26abd17931fe7d342b130fbfcbc8bc6c0f81d5f75ed0e48e0",
+    "docs/v2/SECURITY_MODEL.md": "f548927f2ad38bbcc0a9656d0c8bb2bc71cec886ad7aa78093ab03de52d9723d",
+    "docs/v2/TEST_STRATEGY.md": "983914fd3ba02b0b65499f0410539723adb3fcc8f89f8bd69c9231c3f27c0637",
+    "docs/v2/UI_UX.md": "b4a2e63446bcb2e7571acaf0cb20e86bda292cc0f5fdfabf2213701ce42016b3",
+    "docs/v2/UML.md": "6881acc997dc8172c6265b40cd27ac28b61ebed81c6c84bb8ae2c7b70f1456ef",
+    "docs/v2/openapi.yaml": "4dab0eea01393bcd93c6fb8275d38b164dbe92c00657135f9309da419f4e82a7",
+    "frontend/src/components/tickets/ConversationMessages.tsx": "da4fd250ea57b18d83389de5b8feb6d364d3e3ed69e3147ef5fd56219a3e89f3",
+    "frontend/src/components/tickets/TicketWorkflow.tsx": "9db0a9632a39e861651c8f906da5449e5b7045f944c16e3bd373b95af0a02236",
+    "frontend/src/pages/TicketDetailPage.tsx": "14403382599a96f9dfc1d302d1dd01f9fd6a58540f6320c5761877280dd314ef",
+    "frontend/src/pages/TicketListPage.tsx": "05eb74eb10976ea68a21bb6efa074ff082e8f86cd293f374af49455273e90f1a",
+    "frontend/src/services/api.ts": "f494d164233eb8489e2e205bdc49d4f0a6a0404bfeaea8bd164ce0acb4cec849",
+    "frontend/src/services/workflowPolicy.ts": "d54b3921741d78ed03ad689ce3c18be180232cd1ac1794dd89a95dd5ea14e953",
+    "frontend/src/styles/app.css": "939fc65ffad7b5084e154eff9210c7827e2c712417e4aea0d16ba3ac4744c3dc",
+    "frontend/src/types/ticket.ts": "a546212ec99e9b3656a3347ee5a1a7b5f16c72365abbb39f2e205e3c049027e1",
+    "frontend/tests/workflow.test.mjs": "d452a8aeeb2b5bc7f9fae08b6c810ef01f225e1e6e0290999867871b92b32dee"
+  }
+}

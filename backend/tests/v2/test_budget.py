@@ -31,6 +31,10 @@ def paid(v2app,v2client,users,clock):
             return ProviderReply({'category':'BILLING','priority':'LOW','summary':'Synthetic result'},100,50)
     v2app.state.provider_factory=lambda source:Fake()
     t=v2client.post(BASE,headers=users['alice']['headers'],json={'title':'Synthetic charge','description':'Description'}).json()
+    # Paid-behavior fixtures start assigned; the v2.1 authorization tests cover
+    # denial/claim/reassignment through actual endpoints separately.
+    with v2app.state.sessions() as session:
+        session.get(Ticket,int(t['id'])).assignee_id=users['staff']['id'];session.commit()
     def send(key=None,version=None):
         return v2client.post(BASE+'/'+t['id']+'/classify',headers={**users['staff']['headers'],'Idempotency-Key':key or str(uuid4())},
             json={'expected_version':t['version'] if version is None else version})

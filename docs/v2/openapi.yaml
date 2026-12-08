@@ -1,11 +1,10 @@
 openapi: 3.0.3
 info:
   title: AI Customer Support System
-  version: 2.0.0
-  description: Secured v2.0. CUSTOMER owns tickets; STAFF handles shared queue; ADMIN
-    additionally edits request text/deletes. No assignment/conversation/account-management.
-    String signed64 IDs, active DB sessions/current roles, Mock default and separately
-    approved budgeted Live calls only.
+  version: 2.1.0
+  description: 'Secured v2.1 core workflow: customer-owned plain-text conversation,
+    assigned-STAFF processing and ADMIN assignment. Mock default; paid grants remain
+    separately gated. No Admin Portal/account management.'
 servers:
 - url: /api/v2
   description: Future v2 composition root; no deployment performed
@@ -337,6 +336,17 @@ paths:
           minimum: 1
           maximum: 100
           default: 20
+      - name: assignment
+        in: query
+        schema:
+          type: string
+          enum:
+          - all
+          - mine
+          - unassigned
+          default: all
+        description: STAFF/ADMIN filter. CUSTOMER may use only all; ownership scope
+          always applies.
       description: CUSTOMER own rows/counts; STAFF/ADMIN shared queue. Stable ID tie-break
         and literal escaped LIKE.
     post:
@@ -583,6 +593,136 @@ paths:
           $ref: '#/components/responses/SafeError'
         '504':
           $ref: '#/components/responses/SafeError'
+  /staff/assignees:
+    get:
+      operationId: listAssignableStaff
+      summary: ADMIN-only active STAFF lookup; first100 id/display_name only
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StaffOption'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '404':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '422':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /tickets/{id}/assignment:
+    parameters: &id001
+    - name: id
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+    put:
+      operationId: assignTicket
+      summary: ADMIN assigns active STAFF/null; STAFF claims unassigned to self; versioned
+        atomic write
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '404':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '422':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Assignment'
+  /tickets/{id}/messages:
+    parameters: *id001
+    get:
+      operationId: listTicketMessages
+      summary: Own customer/shared staff conversation, immutable oldest-first pages
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessagePage'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '404':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '422':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+      parameters:
+      - name: after_id
+        in: query
+        schema:
+          type: string
+          pattern: ^[1-9][0-9]{0,18}$
+          description: Canonical decimal ID; service also enforces <= 9223372036854775807.
+            Never JavaScript Number.
+          x-integer-maximum: '9223372036854775807'
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+    post:
+      operationId: postTicketMessage
+      summary: Own CUSTOMER/assigned STAFF/ADMIN append to non-RESOLVED ticket; version
+        increments atomically
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessagePosted'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '404':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '422':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageCreate'
 components:
   schemas:
     Id:
@@ -781,6 +921,17 @@ components:
         updated_at:
           type: string
           format: date-time
+        assignee_id: &id002
+          type: string
+          pattern: ^[1-9][0-9]{0,18}$
+          description: Canonical decimal ID; service also enforces <= 9223372036854775807.
+            Never JavaScript Number.
+          x-integer-maximum: '9223372036854775807'
+          nullable: true
+        assignee_name:
+          type: string
+          nullable: true
+          maxLength: 80
       required:
       - id
       - owner_id
@@ -795,6 +946,8 @@ components:
       - version
       - created_at
       - updated_at
+      - assignee_id
+      - assignee_name
     TicketPatch:
       type: object
       additionalProperties: false
@@ -921,6 +1074,90 @@ components:
       - total
       - page
       - page_size
+    StaffOption:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - id
+      - display_name
+    Assignment:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: &id003
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        assignee_id: *id002
+      required:
+      - expected_version
+      - assignee_id
+    MessageCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id003
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          description: Trimmed plain text; control characters except tab/newline rejected.
+      required:
+      - expected_version
+      - body
+    Message:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        ticket_id:
+          $ref: '#/components/schemas/Id'
+        sender:
+          $ref: '#/components/schemas/StaffOption'
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - ticket_id
+      - sender
+      - body
+      - created_at
+    MessagePage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+        next_cursor: *id002
+      required:
+      - items
+      - next_cursor
+    MessagePosted:
+      type: object
+      additionalProperties: false
+      properties:
+        message:
+          $ref: '#/components/schemas/Message'
+        ticket:
+          $ref: '#/components/schemas/Ticket'
+      required:
+      - message
+      - ticket
   securitySchemes:
     AccessBearer:
       type: http

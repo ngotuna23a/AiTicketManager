@@ -1,3 +1,61 @@
+# V2.1 ERD / synthetic-only migration overlay
+
+Revision v2_0002 adds nullable tickets.assignee_id -> users.id, index
+ix_tickets_assignee_status(assignee_id,status,updated_at,id), and ticket_messages
+(id AUTOINCREMENT, ticket_id CASCADE FK, sender_id users FK, body1-4000,
+created_at), indexed by(ticket_id,id). Message author/body/date have no update/
+delete API. Existing ADMIN ticket deletion cascades its messages, while AI ledger
+continues to survive with nullable ticket reference.
+
+```mermaid
+erDiagram
+  USERS ||--o{ TICKETS : owns
+  USERS o|--o{ TICKETS : assigned_staff
+  TICKETS ||--o{ TICKET_MESSAGES : contains
+  USERS ||--o{ TICKET_MESSAGES : sends
+  TICKETS {
+    integer id PK
+    integer owner_id FK
+    integer assignee_id FK
+    integer version
+  }
+  TICKET_MESSAGES {
+    integer id PK
+    integer ticket_id FK
+    integer sender_id FK
+    text body
+    datetime created_at
+  }
+```
+
+NEW DB initialization reaches0002. Existing0001/unknown DB startup is refused;
+there is no automatic Owner DB migration. Historical0001 is unchanged and uses
+current metadata, so0002 checks existing fresh columns/tables before ADD DDL.
+A frozen synthetic v2.0 SQL fixture independently exercises the true old schema.
+
+Approved lab upgrade only: place an existing **synthetic**0001 fixture under
+repository artifacts/v2_1-synthetic/, preserve a pre-upgrade synthetic backup,
+stop its test runtime, then from backend/ run:
+
+```powershell
+..\.venv\Scripts\python.exe -m app.v2_migrate --database ..\artifacts\v2_1-synthetic\example.db --synthetic-only
+```
+
+The CLI resolves/restricts paths to that lab, requires existing .db/0001 and an
+explicit flag, and refuses other paths before opening the DB. The path/flag is
+an operator safety boundary, not proof that copied contents are synthetic. Never
+place/hardlink an Owner DB there. This task upgrades only test fixtures.
+
+Explicit BEGIN IMMEDIATE starts a real SQLite transaction before SELECT/DDL;
+FK checks run before and after Alembic. Injected post-DDL failure preserves the
+original file hash/schema/revision/data. Successful upgrade keeps existing rows,
+SQLite sequences, JWT sessions, refresh digests and AI ledger. No downgrade:
+rollback means restore the retained synthetic pre-upgrade backup with matching
+v2.0 source; do not overwrite current data or run destructive downgrade commands.
+
+---
+## Historical v2.0 ERD and full-upgrade blueprint
+
 # v2.0 implemented ERD / safe initialization
 
 Canonical migration revision:v2_0001. A NEW file is reserved with O_EXCL, then

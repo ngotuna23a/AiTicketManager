@@ -1,3 +1,26 @@
+# V2.1 current screen overlay
+
+No new portal/routes. TicketList adds assigned staff and All/My tickets/Unassigned
+filter for STAFF/ADMIN; CUSTOMER retains own-ticket scope. Admin My tickets means
+literal assigned-to-self and is normally empty because only STAFF can be assigned.
+TicketDetail shows assignee; unassigned STAFF can Claim, ADMIN selects active
+STAFF/unassigned. The minimal lookup returns first100 active staff only.
+
+Assigned STAFF/ADMIN get existing Edit/Classify controls. Everyone authorized to
+read may inspect the paginated plain-text conversation. Own CUSTOMER, assigned
+STAFF and ADMIN can send on non-resolved tickets. Composer disappears on RESOLVED;
+sent messages have sender/time/body and no edit/delete controls. Refresh/Load next
+messages are explicit GETs, not polling. Mutations share the existing busy state,
+toasts, safe errors and manual reload on conflict; no automatic write retry.
+
+React text escaping is tested through actual JSX server rendering with hostile
+sender/body strings. Browser interaction/responsive/accessibility smoke remains
+NOT VERIFIED: UI automation still fails at Windows sandbox helper initialization;
+no sandbox repair or claim of a new browser smoke was made.
+
+---
+## Historical v2.0 UI and full-upgrade blueprint
+
 # v2.0 implemented IA and screen hierarchy
 
 ```text

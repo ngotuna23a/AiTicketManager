@@ -11,7 +11,13 @@ BASE='/api/v2/tickets'
 def create(client,user,title='Synthetic invoice question',description='Duplicate charge, not urgent.'):
     r=client.post(BASE,headers=user['headers'],json={'title':title,'description':description})
     assert r.status_code==201
-    return r.json()
+    # Existing workflow regressions now require an explicitly assigned STAFF
+    # fixture. New v2.1 tests create unassigned tickets via the real API instead.
+    with client.app.state.sessions() as session:
+        from sqlalchemy import select
+        staff=session.scalar(select(User).where(User.role=='STAFF',User.is_active.is_(True)))
+        session.get(Ticket,int(r.json()['id'])).assignee_id=staff.id;session.commit()
+    return client.get(BASE+'/'+r.json()['id'],headers=user['headers']).json()
 
 
 def classify(client,user,ticket,key=None):
