@@ -1,3 +1,78 @@
+# v1 approved release / v2 staged optimization — current (2026-12-08)
+
+Owner approves7-file v1 documentation/evidence commit/push, offline CI, conflict-
+free main merge, annotated v1.0.0 tag and Release after all checks PASS. Preserve
+the separate Owner .env.example change. Next gate: **V2.0 Implementation Approval
+Gate**. No v2 implementation/Live/dependency/Owner DB operation is approved.
+
+- Baseline/local/remote feature735e3cf and remote main3785a23 verified; index empty.
+- Current local checks PASS:119 backend tests,5 frontend, Ruff/TS/build;
+  coverage95.83%;16 Chrome UI/Mock groups; synthetic DB and owned-listener cleanup.
+- Release execution/checkpoint results will be recorded after actual Git/CI
+  actions; do not infer publication from this pre-commit snapshot.
+- V2 split optimized: v2.0 auth/RBAC/own-ticket portal/reused Staff UI/Claude+budget;
+  v2.1 conversation+assignment; v2.2 Admin Portal+account management. Standalone
+  v2.0 uses shared STAFF queue and first-run ADMIN/STAFF bootstrap, no deferred
+  message/assignment/admin-management dependency.
+- Human-only hours:48–68 /16–24 /12–20; AI-assisted:24–36 /9–14 /7–12 by version.
+  Security/ownership/key/budget tests remain mandatory. Detailed critical path,
+  reusable/parallel work and minimum AC are in the two local V2 reports.
+- Only seven approved v1 docs are staged/published;10 local v2 design files and
+  Owner template remain outside this release. Implementation stays frozen.
+
+---
+## Archived release preparation / full-upgrade design checkpoint
+
+# v1 release preparation / v2 feasibility — current (2026-12-08)
+
+**Offline MVP PASS; Gemini Live E2E FAIL (HTTP504), accepted by Owner.**
+**v2: GO WITH CONDITIONS for future implementation. STOP at Owner Release &
+V2.0 Design Approval Gate.** No v2 implementation or release operation authorized.
+
+| Phase | Status | Evidence / boundary |
+|---|---|---|
+| Baseline and v1 assessment | PASS | Local/remote feature HEAD735e3cf59a9c93a77e0f94984d969ed7a4bab204; main3785a23; empty index; `.env` ignored/untracked |
+| E2E documentation review | PASS | Report/evidence consistently record1 request, HTTP504,0 remaining; downstream Live checks NOT VERIFIED |
+| Release preparation | DONE, approval pending | V1_FINAL_RELEASE_PACKET.md: seven-path v1 whitelist, checklist and separate commit/merge/tag/release gates |
+| Official v2 research | PASS for documentation | Haiku ID claude-haiku-5-5, official SDK/schema/options verified; Owner account/key access and compatibility NOT VERIFIED |
+| v2 design | DRAFT COMPLETE | V2_FEASIBILITY_REPORT.md / V2_IMPLEMENTATION_PLAN.md + eight docs/v2 artifacts; versioned secured API/new DB/RBAC/budget require design approval |
+| Design verification | PASS within static scope | OpenAPI3.0.3 validated:13 paths/19 operations; final link/traceability/secret checks recorded in handoff |
+| Implementation / tests | NOT PERFORMED here | No source edits, installs, Live, database operations or Git writes;119+5 PASS and95.83% coverage remain recorded baseline results |
+
+Owner-modified `backend/.env.example` is outside the candidate whitelist. Its
+contents were not inspected or changed; it needs a separate sanitized review if
+publication is desired. Do not claim a clean working tree or automatically add it.
+v2 budget target USD5 is a design proposal, not currently enforced by env values.
+No v1 Gemini retry/investigation is planned. Previous gate records below are
+historical and do not supersede the current Owner decisions/restrictions.
+
+---
+## Archived Gemini Live E2E checkpoint
+
+# Gemini Live E2E — current (2026-12-08)
+
+**Attempt complete:FAIL (upstream HTTP504). STOP at Final Release Approval Gate.**
+Verified HEAD735e3cf59a9c93a77e0f94984d969ed7a4bab204, initially clean tree.
+Feature Freeze: unchanged production source/API/schema/dependencies/datasets.
+
+| Phase / criterion | Status | Evidence |
+|---|---|---|
+| Safe preparation | PASS | New isolated DB,free8007/5180/9233; actual .env loaded only inside backend; frontend envDir:false |
+| Offline guard preflight | PASS | Fake SDK transport/fetch,0 Live calls; second intent blocked |
+| Single synthetic UI classify | FAIL | Exactly1 UI click/1 app intent/1 transport attempt; API504/provider504; max attempts1/no retry/fallback |
+| Auth / structured output | NOT VERIFIED | No successful provider result; no invalid-key claim |
+| Classification persistence / restart / human edit | NOT VERIFIED | Stopped on failure, not attempted again |
+| Secret containment / cleanup | PASS within observed checks |0 pattern findings; .env metadata unchanged; all owned test listeners stopped; existing servers/DBs untouched |
+| Reports / gate | DONE | GEMINI_E2E_REPORT.md / GEMINI_E2E_EVIDENCE.json; README/TEST_REPORT/HANDOFF updated; no Git operations |
+
+Budget1/1 spent,0 remaining. HTTP504 is an upstream/gateway timeout observation;
+precise provider cause is not established and raw errors/headers are not exposed.
+Offline MVP/hosted CI PASS at735e3cf is unchanged. Another Live attempt needs new
+explicit Owner approval; do not rerun the spent harness or allocate another budget.
+
+---
+## Archived final remediation Git delivery
+
 # Owner-approved final remediation delivery — current
 
 Owner accepted reported Mock/holdout/HIGH→MEDIUM residuals and approved commit/push

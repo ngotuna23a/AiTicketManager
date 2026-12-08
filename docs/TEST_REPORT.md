@@ -1,3 +1,44 @@
+# v1 release verification — 2026-12-08
+
+Owner accepts Offline MVP PASS and Gemini Live E2E FAIL HTTP504. Live Gemini
+authentication/output/persistence/edit remain NOT VERIFIED; no new Live requests.
+Application source/datasets are unchanged from735e3cf.
+
+Current local preflight:119 backend tests PASS (13.67s),5 frontend tests PASS,
+Ruff/TypeScript/build PASS; coverage statements528/547 (96.53%), branches69/76
+(90.79%), combined597/623 (95.83%). Chrome smoke PASS16 groups (10 core UI +6
+bilingual Mock/reload),0 JS exceptions and0 Live calls; new synthetic DB/ports,
+envDir:false, all owned listeners stopped. The initial immediate cleanup probe
+raced teardown; a fresh complete run with bounded cleanup wait PASS, with no app
+change. Evidence remains in ignored artifacts/v1-release-20261208-owner1/.
+Hosted feature/main CI and clean-source checks must pass at the actual release
+candidate before tagging; final links/results are recorded in the handoff/release.
+
+---
+
+# Gemini Live E2E attempt — latest (2026-12-08)
+
+Owner approved exactly1 synthetic UI-initiated Gemini request at unchanged
+HEAD735e3cf59a9c93a77e0f94984d969ed7a4bab204. Overall **FAIL**: provider HTTP hook504
+and API classify504. Exactly1 UI click,1 application intent and1 outbound attempt;
+AI_MAX_ATTEMPTS=1, no retry/fallback. No successful output was received, so Gemini
+authentication, structured-output acceptance, classification API→DB→UI, reload/
+backend-restart persistence and human edit remain **NOT VERIFIED**.
+
+PASS: new isolated DB/unused ports, synthetic creation from UI, one-request budget,
+observed secret containment and cleanup. All owned test API8007/UI5180/Chrome9233
+listeners stopped; Owner DB/servers and actual .env unchanged. Key/config values
+not printed; no raw provider body/headers captured. No additional testing after
+failure except safe cleanup/evidence/documentation. Offline MVP remains PASS.
+
+See [GEMINI_E2E_REPORT.md](GEMINI_E2E_REPORT.md) and
+[sanitized evidence](GEMINI_E2E_EVIDENCE.json). No full test rerun is claimed for
+this documentation-only follow-up. No commit/push or further Live call. Stop at
+**Final Release Approval Gate**; current one-request budget is exhausted.
+
+---
+## Archived offline AI remediation verification
+
 # Final AI quality verification — latest (2026-12-07)
 
 Current local result:119 backend PASS15.98s; independent119 PASS7.50s.5 frontend
