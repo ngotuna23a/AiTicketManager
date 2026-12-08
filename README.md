@@ -1,12 +1,16 @@
 # AI Customer Support System - v2.1 local workflow
 
-**v2.1 local/unpublished** | React / TypeScript / FastAPI / SQLite
+**v2.1 feature-branch review delivery** | React / TypeScript / FastAPI / SQLite
 
 Current branch `feature/v2.1-support-workflow` starts from released v2.0.0
 `b3295e6a29e085f495466a618e88185d5b880603`. Conversation and Assignment are
-implemented locally; awaiting **V2.1 FINAL REVIEW GATE**. No v2.1 publication,
-Owner DB migration, new dependency or Live permission.
+implemented and published on the feature branch; awaiting **V2.1 EXTERNAL REVIEW
+GATE**. Main/release tags stay unchanged; no Owner DB migration, new dependency
+or Live permission.
 [V2.1 design/review/evidence](docs/V2_1_REVIEW_REPORT.md).
+
+Source delivery `135d2265402c081908f157567686afec03eda641` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333):314 backend,36 frontend,94.40% combined coverage; Ruff, TypeScript, build and secret scan PASS. All fresh/upgrade synthetic migration, RBAC/ownership/concurrent claim and SQLite rollback regressions are included. Final documentation HEAD is rechecked after publication and supplied in the Owner handoff.
+
 
 A portfolio support application with customer-owned tickets, a shared staff
 workspace, authentication and backend authorization. The default classifier is
@@ -57,8 +61,8 @@ enforced by backend services, including direct API access.
 
 Prerequisites: **Python 3.13**, **Node.js 24+**, npm and Git. The following
 PowerShell commands use a NEW synthetic database; no existing database is reset.
-V2.1 is not pushed: a public clone/tag still supplies released v2.0.0. Use this
-local branch for v2.1. Setup uses the existing pinned dependencies, with no new
+V2.1 is available on `feature/v2.1-support-workflow`; released tags still refer
+to v2.0.0. Clone that feature branch or switch an existing checkout for v2.1. Setup uses the existing pinned dependencies, with no new
 packages; do not reinstall when your existing environment already has them.
 
 ```powershell
@@ -239,7 +243,8 @@ check PASS. Combined backend coverage **94.40%**, increased from93.69%; statemen
 synthetic migration fault rollback and the two Independent Review rounds. Round1
 found1 P2 SQLite DDL rollback issue; Round2 PASS after fix. Browser smoke remains
 NOT VERIFIED because the Windows sandbox helper still cannot initialize.
-No hosted CI is claimed for the uncommitted branch. V2.0 release/CI evidence is
+Hosted source-delivery CI PASS: https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333.
+The final documentation HEAD is additionally checked in the Owner handoff. V2.0 release/CI evidence is
 historical and linked separately above. No production or Live certification.
 
 [Full test history](docs/TEST_REPORT.md) includes earlier failures/fixes;
@@ -264,4 +269,4 @@ are distributed in the release.
 - v2.2 roadmap: dedicated Admin Portal, Account Management and employee management.
   These v2.2 features remain unimplemented.
 
-MIT licensed. See [LICENSE](LICENSE). Stop at **V2.1 FINAL REVIEW GATE**; no automatic rollout or roadmap implementation.
+MIT licensed. See [LICENSE](LICENSE). Stop at **V2.1 EXTERNAL REVIEW GATE**; no automatic rollout or roadmap implementation.

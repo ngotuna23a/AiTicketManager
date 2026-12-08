@@ -1,3 +1,19 @@
+# V2.1 External Review delivery checkpoint
+
+**Gate: V2.1 EXTERNAL REVIEW GATE.**
+Source delivery `135d2265402c081908f157567686afec03eda641` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333):314 backend,36 frontend,94.40% combined coverage; Ruff, TypeScript, build and secret scan PASS. All fresh/upgrade synthetic migration, RBAC/ownership/concurrent claim and SQLite rollback regressions are included. Final documentation HEAD is rechecked after publication and supplied in the Owner handoff.
+
+Published source is the previously accepted39-file Conversation/Assignment
+implementation. This receipt changes only documentation; final exact-HEAD CI
+is additionally verified in the Owner handoff. Main and release tags remain
+unchanged. Frozen SQL fixture retained byte-for-byte despite generated trailing
+spaces; strict whitespace checks pass on other files. No new implementation,
+sandbox investigation, dependency, Live or Owner DB operation. Findings/fixes
+below remain unchanged.
+
+---
+## Historical implementation review checkpoint
+
 # V2.1 Final Review Report - Core Support Workflow
 
 Date2026-12-08 (Asia/Bangkok). **GO within approved offline/local scope.**

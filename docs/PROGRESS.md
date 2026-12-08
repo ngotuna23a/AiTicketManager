@@ -1,3 +1,22 @@
+# V2.1 Git delivery / CI receipt -2026-12-08
+
+**STOP AT V2.1 EXTERNAL REVIEW GATE.**
+Source delivery `135d2265402c081908f157567686afec03eda641` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333):314 backend,36 frontend,94.40% combined coverage; Ruff, TypeScript, build and secret scan PASS. All fresh/upgrade synthetic migration, RBAC/ownership/concurrent claim and SQLite rollback regressions are included. Final documentation HEAD is rechecked after publication and supplied in the Owner handoff.
+
+Approved39-file union, staged/raw/blob hashes and known-secret/path scans PASS.
+Source/tests/dependencies remain identical to the independently reviewed seal.
+The frozen baseline SQL dump retains its generated trailing spaces verbatim;
+all other staged files pass strict whitespace checks. Current confirmed GitHub
+noreply identity used. Normal feature push/local=remote verified; main and
+v1.0.0/v2.0.0 refs unchanged. This receipt is documentation only.
+
+Independent Review Round1 P2 SQLite partial-DDL rollback was fixed by explicit
+BEGIN IMMEDIATE/FK preflight; Round2 PASS and exact rollback regressions retained.
+UI smoke/Live/production NOT VERIFIED. No sandbox repair, key read, Owner DB/env/
+private template modification, paid call/grant, merge/tag/release or v2.2.
+Do not proceed beyond external review. Historical checkpoints preserved below.
+
+---
 # V2.1 approved Git delivery checkpoint -2026-12-08
 
 **STOP AT V2.1 EXTERNAL REVIEW GATE.** Owner approved commit/push of exactly39
