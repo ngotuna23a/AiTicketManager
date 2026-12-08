@@ -1,16 +1,16 @@
-# AI Customer Support System - v2.1 local workflow
+# AI Customer Support System - v2.1.0
 
-**v2.1 feature-branch review delivery** | React / TypeScript / FastAPI / SQLite
+**v2.1.0 - Core Support Workflow** | React / TypeScript / FastAPI / SQLite
 
-Current branch `feature/v2.1-support-workflow` starts from released v2.0.0
-`b3295e6a29e085f495466a618e88185d5b880603`. Conversation and Assignment are
-implemented and published on the feature branch; awaiting **V2.1 EXTERNAL REVIEW
-GATE**. Main/release tags stay unchanged; no Owner DB migration, new dependency
-or Live permission.
-[V2.1 design/review/evidence](docs/V2_1_REVIEW_REPORT.md).
+Conversation and Assignment are complete. External Review PASS within offline
+scope at `0fc3d7f59c2cd133fb1885118ea9fbbca7da7559`; this release preparation
+changes documentation only. **350 automated tests PASS** (314 backend +36
+frontend), backend combined coverage **94.40%**. Browser UI smoke, Claude Live
+and production readiness remain **NOT VERIFIED**. No automatic Owner DB migration.
 
-Source delivery `135d2265402c081908f157567686afec03eda641` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333):314 backend,36 frontend,94.40% combined coverage; Ruff, TypeScript, build and secret scan PASS. All fresh/upgrade synthetic migration, RBAC/ownership/concurrent claim and SQLite rollback regressions are included. Final documentation HEAD is rechecked after publication and supplied in the Owner handoff.
-
+[Release / final main-tag-CI receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.1.0) |
+[Release notes](docs/V2_1_RELEASE_NOTES.md) |
+[Reviewed implementation/evidence](docs/V2_1_REVIEW_REPORT.md).
 
 A portfolio support application with customer-owned tickets, a shared staff
 workspace, authentication and backend authorization. The default classifier is
@@ -57,17 +57,17 @@ ADMIN uses the shared staff workspace; there is no dedicated Admin Portal or
 general account-management UI in v2.0. Authorization and ticket ownership are
 enforced by backend services, including direct API access.
 
-## Local v2.1 Quickstart - Offline Mock
+## Clean-clone v2.1.0 Quickstart - Offline Mock
 
 Prerequisites: **Python 3.13**, **Node.js 24+**, npm and Git. The following
 PowerShell commands use a NEW synthetic database; no existing database is reset.
-V2.1 is available on `feature/v2.1-support-workflow`; released tags still refer
-to v2.0.0. Clone that feature branch or switch an existing checkout for v2.1. Setup uses the existing pinned dependencies, with no new
+Clone the released tag below. Setup uses the existing pinned dependencies, with no new
 packages; do not reinstall when your existing environment already has them.
 
 ```powershell
-# From this repository after Owner-approved v2.1 implementation:
-git switch feature/v2.1-support-workflow
+git clone https://github.com/ngotuna23a/AiTicketManager.git
+Set-Location AiTicketManager
+git checkout v2.1.0
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
 Set-Location frontend
@@ -264,9 +264,9 @@ are distributed in the release.
 - SQLite single-node limits, refresh-race re-login and token/throttle maintenance
   remain operational concerns. App caps are local controls; Mock needs human review.
 - No automatic import/migration of existing Owner/v1 data. Fresh v2 setup only.
-- v2.1 implemented locally: Ticket Conversation and Assignment, pending review.
+- v2.1 delivered: Ticket Conversation and Assignment.
   Admin lookup shows the first100 active STAFF entries only; no account CRUD.
-- v2.2 roadmap: dedicated Admin Portal, Account Management and employee management.
+- Remaining roadmap: v2.2 dedicated Admin Portal and Account Management only.
   These v2.2 features remain unimplemented.
 
-MIT licensed. See [LICENSE](LICENSE). Stop at **V2.1 EXTERNAL REVIEW GATE**; no automatic rollout or roadmap implementation.
+MIT licensed. See [LICENSE](LICENSE). Stop at **V2.1 RELEASE COMPLETED - OWNER REVIEW GATE**; no automatic rollout or roadmap implementation.

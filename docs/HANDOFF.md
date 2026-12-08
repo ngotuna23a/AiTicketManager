@@ -1,3 +1,30 @@
+# V2.1.0 release package checkpoint -2026-12-08
+
+**Final stop: V2.1 RELEASE COMPLETED - OWNER REVIEW GATE.** Owner approved
+v2.1.0 Core Support Workflow after external offline PASS at
+0fc3d7f59c2cd133fb1885118ea9fbbca7da7559; main baseline
+b3295e6a29e085f495466a618e88185d5b880603. Source/tests/dependencies frozen.
+Minimal whitelist4 docs: README, V2_1_RELEASE_NOTES, PROGRESS and HANDOFF.
+
+Conversation/Assignment complete. Reviewed exact-HEAD hosted CI314 backend +36
+frontend =350 tests PASS,94.40% combined coverage, Ruff/typecheck/build/secret
+scan PASS. Fresh/upgrade synthetic migration, rollback, RBAC, ownership and
+concurrency regressions retained. Historical0001 unchanged; no automatic Owner
+DB migration. Review P2 fixed; Round2 PASS. Browser UI smoke, Claude Live and
+production readiness NOT VERIFIED. No sandbox repair, provider credential access,
+Live/grant, Owner DB/config operation or new dependency/functionality.
+
+This is a pre-publication checkpoint: normal feature docs push -> hosted feature
+CI -> PR/merge commit only after PR checks PASS -> exact merged-main CI -> annotated
+v2.1.0 -> GitHub Release. Stop for CI FAIL/conflict/security finding. Preserve
+v1.0.0/v2.0.0 tags/history and private .env.example. Exact final main/tag/PR/CI
+receipt is published at [GitHub Release](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.1.0)
+and final Owner handoff, avoiding self-referential commit IDs in these docs.
+Remaining roadmap only v2.2 Admin Portal and Account Management; do not begin it.
+
+---
+## Historical implementation and delivery checkpoints
+
 # V2.1 Git delivery / CI receipt -2026-12-08
 
 **STOP AT V2.1 EXTERNAL REVIEW GATE.**
