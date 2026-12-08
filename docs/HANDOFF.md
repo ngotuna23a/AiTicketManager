@@ -1,3 +1,33 @@
+# V2.2.0 final release checkpoint - 2026-12-08
+
+**Functional Core Module development complete.** Owner approved v2.2.0 -
+Complete Portfolio MVP after final offline External Review PASS at
+`c0629a6b9626552bb9a36e2954cd243d4e20c015`; main baseline
+`a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25`. This release whitelist is only4 docs:
+README, V2_2_RELEASE_NOTES, PROGRESS and HANDOFF. Source/tests/schema/dependencies
+and migration history frozen; Owner private template excluded/unread, .env and
+Owner DB untouched. Verified GitHub noreply identity. No Live/key/grant/deployment.
+
+Reviewed exact-HEAD [hosted CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48060088686)
+PASS:366 backend +44 frontend =410 tests,94.68% combined coverage; Ruff, TypeScript,
+build and secret scan PASS. Last-admin concurrency, RBAC/privilege escalation,
+all-session revocation/reactivation/assignment compatibility and existing synthetic
+fresh/upgrade/rollback regressions retained. Two-round Independent Review PASS;
+no open P0/P1/P2. Browser UI, Claude Live, fresh advisory audit and production
+NOT VERIFIED; screenshots historical;0 Live requests; Mock is deterministic.
+
+This is a pre-publication checkpoint: normal feature docs commit/push -> exact
+feature CI PASS -> PR CI PASS -> merge commit only (stop for conflicts/failures)
+-> exact merged-main CI PASS -> annotated v2.2.0 and GitHub Release. Preserve old
+v1.0.0/v2.0.0/v2.1.0 tags/history. Final exact main/tag/PR/CI receipt will appear
+at [Release](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.2.0)
+and the Owner handoff, avoiding self-referential commit IDs. No new functional
+version or automatic development follows. [Release notes/CV](V2_2_RELEASE_NOTES.md).
+**Final stop: PROJECT COMPLETED - FINAL OWNER REVIEW GATE.**
+
+---
+## Historical delivery and implementation checkpoints
+
 # V2.2 Git delivery / hosted source verification - 2026-12-08
 
 **STOP AT V2.2 EXTERNAL REVIEW GATE.** Owner-approved source commit

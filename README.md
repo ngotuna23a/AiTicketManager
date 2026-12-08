@@ -1,21 +1,28 @@
-# AI Customer Support System - v2.2 review delivery
+# AI Customer Support System - v2.2.0
 
-**Final Portfolio core scope: Administration + Account Management** | React / TypeScript / FastAPI / SQLite
+**v2.2.0 - Complete Portfolio MVP** | React / TypeScript / Vite / FastAPI / SQLAlchemy / SQLite
 
-v2.2 adds an ADMIN-only account screen and reuses the existing dashboard and
-Ticket workflows. No database schema or dependency change. Implementation is published on the [v2.2 feature branch](https://github.com/ngotuna23a/AiTicketManager/tree/feature/v2.2-administration)
-for External Review; v2.2 is not merged or released. [Hosted source CI PASS](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48059444825). See [v2.2 review report](docs/V2_2_REVIEW_REPORT.md)
-and [test evidence](docs/V2_2_TEST_EVIDENCE.json). **410 tests PASS** (366 backend +44
-frontend), combined backend coverage **94.68%**. Browser UI smoke, Claude Live
-and production readiness are **NOT VERIFIED**. No automatic Owner DB migration.
+All approved Core Modules are complete: Authentication/RBAC, Customer Portal,
+Staff workflow, Conversation, Assignment, Admin Portal and Account Management.
+**410 automated tests PASS** (366 backend +44 frontend), with **94.68% combined
+backend coverage**. Final External Review PASS within offline scope at
+`c0629a6b9626552bb9a36e2954cd243d4e20c015`; release preparation changes docs only.
 
-[Released v2.1.0 archive](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.1.0) |
-[v2.1 release notes](docs/V2_1_RELEASE_NOTES.md).
+[Release / final main-tag-PR-CI receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.2.0) |
+[Release notes and CV summary](docs/V2_2_RELEASE_NOTES.md) |
+[Reviewed implementation](docs/V2_2_REVIEW_REPORT.md) |
+[Test evidence and coverage gaps](docs/V2_2_TEST_EVIDENCE.json).
 
 A portfolio support application with customer-owned tickets, a shared staff
 workspace, authentication and backend authorization. The default classifier is
 **deterministic rule-based Mock**, not an LLM. Offline development and tests need
 **no provider API key**.
+
+Customers submit and track their own requests. Staff claim unassigned tickets
+or receive an ADMIN assignment, exchange plain-text messages, review Mock labels
+and resolve the request. ADMIN oversees the shared dashboard, ticket workflow
+and account permissions. Backend ownership, roles, versions and active sessions
+authorize each operation; hiding a control in the UI is not the security boundary.
 
 ![CI](https://github.com/ngotuna23a/AiTicketManager/actions/workflows/ci.yml/badge.svg?branch=main)
 
@@ -61,17 +68,17 @@ ADMIN navigation opens `/admin` (the existing Dashboard), `/admin/accounts`
 (Account Management), and existing shared Ticket screens. Backend services enforce
 ADMIN-only operations and ticket ownership independently of UI visibility.
 
-## v2.2 feature-review Quickstart - Offline Mock
+## v2.2.0 Quickstart - Offline Mock (no API key)
 
 Prerequisites: **Python 3.13**, **Node.js 24+**, npm and Git. The following
 PowerShell commands use a NEW synthetic database; no existing database is reset.
-The released baseline remains v2.1.0; use the approved feature branch for v2.2 review. Setup uses existing pinned dependencies, with no new
-packages; do not reinstall when your existing environment already has them.
+Clone the released tag below. Setup uses the existing pinned dependencies; do
+not reinstall when your existing environment already has them.
 
 ```powershell
 git clone https://github.com/ngotuna23a/AiTicketManager.git
 Set-Location AiTicketManager
-git switch --track origin/feature/v2.2-administration
+git checkout v2.2.0
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
 Set-Location frontend
@@ -80,7 +87,7 @@ Set-Location ..\backend
 ..\.venv\Scripts\python.exe -m app.v2_bootstrap --database support-v2-2-demo.db
 ```
 
-For an existing v2.2 checkout, skip clone/checkout and run the same bootstrap/start
+For an existing v2.2.0 checkout, skip clone/checkout and run the same bootstrap/start
 commands below. Bootstrap prompts for separate ADMIN and STAFF email, display name and hidden
 passwords (15-128 characters). Use synthetic identities such as
 `admin@synthetic.invalid` and `staff@synthetic.invalid`; choose your own passwords.
@@ -131,7 +138,7 @@ exposes only the public API-origin/app-version prefixes; no API key goes to UI.
    select Classify in Mock mode, review category/priority/summary, then edit
    allowed fields and advance its status.
 4. Log in as ADMIN to demonstrate assignment, title/description edits and the
-   reused Dashboard. In the v2.2 checkout, open Accounts, create another
+   reused Dashboard. Open Accounts, create another
    STAFF using an explicit password, filter accounts, change a role/active state
    and verify that prior sessions require a new login. Final active ADMIN cannot
    be demoted/deactivated; stale edits require reload. No user deletion/reset.
@@ -147,8 +154,9 @@ exposes only the public API-origin/app-version prefixes; no API key goes to UI.
 
 ![Shared staff dashboard - historical synthetic UI evidence](docs/screenshots/v2-staff-dashboard.png)
 
-Screenshots and prior 39 UI smoke groups are **historical evidence**. UI smoke was
-not rerun for this release; the current automation environment could not start.
+Screenshots and prior 39 UI smoke groups are **historical evidence** from earlier
+synthetic runs. Browser UI smoke was not rerun for v2.2.0 and remains
+**NOT VERIFIED**. No sandbox investigation belongs to this release.
 
 ## Architecture and API
 
@@ -252,10 +260,13 @@ V2.2 final local results, baseline retention, measured coverage and gaps are in
 [review report](docs/V2_2_REVIEW_REPORT.md). New tests cover ADMIN/RBAC, final-admin
 and stale-version concurrency, rollback, all-session revocation/refresh denial,
 reactivation, assignment compatibility, explicit Argon2id credentials and JSX
-escaping. Hosted v2.2 [source CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48059444825) passed366 backend/44 frontend with94.68% coverage;
-final documentation HEAD is rechecked in the Owner handoff. The released v2.1
-CI314/36 at94.40% remains historical evidence. Browser UI smoke is not
-rerun; the known Windows sandbox blocker remains outside this scope.
+escaping. [Reviewed exact-HEAD hosted CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48060088686)
+passed366 backend/44 frontend at94.68% coverage. Final feature, PR and merged-main
+CI must all pass before publication; their exact SHAs/run URLs appear in the
+[Release execution receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.2.0).
+Ruff, TypeScript, build and secret scan PASS. Combined coverage measures legacy
+and v2 backend app modules, not frontend/migration-script coverage. Browser UI
+smoke remains NOT VERIFIED; JSX server-render tests are not browser E2E.
 
 [Full test history](docs/TEST_REPORT.md) includes earlier failures/fixes;
 [external remediation](docs/V2_EXTERNAL_REMEDIATION_REPORT.md) covers cross-tab
@@ -264,7 +275,7 @@ historical evidence; this release reruns pip compatibility/secret scans, not a n
 advisory-database audit. No secrets, databases, browser profiles or runtime artifacts
 are distributed in the release.
 
-## Known limitations and roadmap
+## Known limitations
 
 - Claude Live authentication/output/usage/persistence/geography and actual invoice:
   **NOT VERIFIED**,0 requests. No key/adapter defect was established. Prior Live
@@ -276,10 +287,10 @@ are distributed in the release.
 - No automatic import/migration of existing Owner/v1 data. Fresh v2 setup only.
 - v2.1 delivered Conversation/Assignment; the assignment selector still returns
   the first100 active STAFF. Account Management has separate paginated search.
-- v2.2 completes the final approved Portfolio functional scope on the feature branch: Admin
-  Portal and Account Management. No further functional version is proposed here.
+- v2.2.0 completes the final approved Portfolio functional scope, including
+  Admin Portal and Account Management. Core Module development is complete.
 - Account email/name/password changes, recovery/MFA and hard-delete are outside
   scope. Account changes preserve historical assignment references; ADMIN can reassign.
 
-MIT licensed. See [LICENSE](LICENSE). Stop at **V2.2 EXTERNAL REVIEW GATE**;
-feature publication approved/completed. No merge, release, deployment or further implementation is authorized.
+MIT licensed. See [LICENSE](LICENSE). Functional development is complete.
+This release includes no deployment, additional modules or Live verification.
