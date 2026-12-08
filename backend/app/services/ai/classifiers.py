@@ -1,5 +1,7 @@
 import json
 import math
+import re
+import unicodedata
 from typing import Protocol
 
 from google import genai
@@ -33,17 +35,125 @@ class AIClassifier(Protocol):
 
 
 class MockClassifier:
+    """Deterministic bilingual rules, not an LLM or a semantic language model."""
     source = "MOCK"
 
+    # Score distinct signals once. Title intent wins over incidental description
+    # vocabulary; ties have a stable order. No Ticket IDs or dataset lookup.
+    category_rules = {
+        "BILLING": (
+            (3, r"refunds?|charged? twice|double charg\w*|duplicate payment|payment fail\w*|hoan (?:tien|phi)|tru tien (?:hai|2) lan|thu tien (?:hai|2) lan"),
+            (1, r"invoices?|billing|payments?|charges?|subscriptions?|hoa don|thanh toan|cuoc phi|goi (?:cuoc|thang)|tru tien|thu tien"),
+        ),
+        "ACCOUNT": (
+            (3, r"log\s?in|sign\s?in|passwords?|authentication|reset password|dang nhap|mat khau|xac thuc|truy cap"),
+            (1, r"accounts?|profiles?|tai khoan|ho so"),
+        ),
+        "TECHNICAL": (
+            (2, r"errors?|crash\w*|bugs?|outages?|exports?|loi|bi sap|ung dung sap|xuat (?:du lieu|bang|bao cao)|khong xuat duoc|bieu tuong|lech (?:vi tri|nhe)"),
+            (1, r"software|applications?|servers?|performance|phan mem|ung dung|may chu|hieu nang|ket noi"),
+        ),
+    }
+
+    @staticmethod
+    def normalize(text: str) -> str:
+        text = text.casefold().replace("đ", "d").replace("’", "'")
+        # Preserve this common semantic distinction before accent folding. Bare
+        # English 'gap' and Vietnamese 'gặp' are not evidence of urgency.
+        text = re.sub(r"\bgấp\b", "gap_urgent", text)
+        text = re.sub(r"\bgặp\b", "encounter", text)
+        text = unicodedata.normalize("NFKD", text)
+        return " ".join("".join(c for c in text if not unicodedata.combining(c)).split())
+
+    @staticmethod
+    def matches(pattern: str, text: str) -> bool:
+        return re.search(r"\b(?:" + pattern + r")\b", text) is not None
+
+    @classmethod
+    def category(cls, title: str, description: str) -> str:
+        for text in (title, description):
+            # Accent folding must not turn ordinary 'trả lời' into technical 'lỗi'.
+            text = re.sub(r"\b(?:tra loi|loi nhan|loi chao|loi cam on)\b", " ", text)
+            text = re.sub(
+                r"\b(?:not|no|without|khong phai|khong co)\s+(?:a |an |the |any |loi |van de )?"
+                r"(?:billing|payments?|accounts?|technical|errors?|loi|login|log in|password|dang nhap|mat khau)"
+                r"(?:\s+(?:issue|problem|error))?\b", " ", text)
+            scores = {code: sum(weight for weight, pattern in rules if cls.matches(pattern, text))
+                      for code, rules in cls.category_rules.items()}
+            best = max(scores, key=scores.get)
+            if scores[best]:
+                return best
+        return "OTHER"
+
+    @staticmethod
+    def without_negated_risk(text: str) -> str:
+        # Only bounded grammatical fillers are allowed: negated urgency must not
+        # swallow a real inability ('cannot work') or cross a contrast clause.
+        text = re.sub(
+            r"\b(?:not|no|never|without|nothing(?: is)?|isn't|aren't|is not|are not)\s+"
+            r"(?:(?:a|an|the|any|longer|currently|actually|really|being|system-wide)\s+){0,3}"
+            r"(?:urgent|urgently|urgency|critical|emergency|outages?|blocked|blocking|down|cosmetic|errors?|broken)\b", " ", text)
+        return re.sub(
+            r"\b(?:khong|chua|chang)\s+"
+            r"(?:(?:he|con|bi|can|phai|co|dang|qua|that su|xu ly|phan hoi)\s+){0,4}"
+            r"(?:khan cap|gap_urgent|gap|bi chan|bi khoa|gian doan|dung hoat dong|loi)\b", " ", text)
+
+    @classmethod
+    def asserted_impact(cls, clause: str) -> bool:
+        pattern = (r"\b(?:(?:the )?(?:system|service|server) (?:is|are|remains) down|"
+                   r"(?:we|users|staff|customers) are blocked|"
+                   r"(?:he thong|dich vu) dang ngung|chung toi dang bi chan)\b")
+        for match in re.finditer(pattern, clause):
+            prefix = clause[max(0, match.start() - 80):match.start()]
+            if not cls.matches(r"if|when|whether|neu|gia su", prefix):
+                return True
+        return False
+
+    @classmethod
+    def priority(cls, text: str) -> str:
+        clauses = re.split(r"[.!?;,]+|\b(?:but|however|nhung|tuy nhien)\b", text)
+        clean_clauses = [cls.without_negated_risk(clause) for clause in clauses]
+        clean = " . ".join(clean_clauses)
+        info_pattern = r"guides?|guidance|documentation|instructions?|how to|where can|copy|opening hours|office hours|huong dan|tai lieu|ban sao|gio (?:mo cua|lam viec)|tim hieu|doc sau"
+        info = cls.matches(info_pattern, clean)
+        workaround = cls.matches(r"can still (?:work|process|use|sign in)|still (?:can work|able to work)|continue working|workaround|van (?:lam viec|dang nhap|su dung|thanh toan|co the lam viec)|cach khac", clean)
+        urgent = cls.matches(r"urgent|urgently|critical|emergency|asap|immediately|khan cap|gap_urgent|(?:can|xu ly|phan hoi|ho tro|rat) gap|(?:xu ly|khoi phuc|ho tro) ngay", clean)
+        stopped = cls.matches(r"(?:cannot|can't|unable to) (?:work|operate|complete sales)|nobody can work|khong (?:the )?lam viec (?:duoc)?|cong viec (?:dang )?(?:dung|ngung)|hoat dong (?:ban hang )?(?:dang )?(?:dung|ngung)", clean)
+        strong_outage = r"outages?|(?:system|service|server) (?:is )?down|ung dung (?:bi )?sap"
+        blocked = r"blocked|blocking|bi chan|bi khoa|khoa truy cap"
+        # Documentation elsewhere must not cancel an active incident. A limited
+        # workaround can soften a blocked feature, not an actual service outage.
+        active_outage = any(cls.matches(strong_outage, clause) and not cls.matches(info_pattern, clause)
+                            for clause in clean_clauses)
+        active_block = any(cls.matches(blocked, clause) and not cls.matches(info_pattern, clause)
+                           for clause in clean_clauses)
+        asserted = any(cls.asserted_impact(clause) for clause in clean_clauses)
+        if urgent or stopped or asserted or active_outage or (active_block and not workaround):
+            return "HIGH"
+        cosmetic = cls.matches(r"cosmetic|misalign\w*|slightly|lech (?:nhe|vi tri)|bieu tuong.*lech", clean)
+        problem = cls.matches(r"fail\w*|errors?|broken|crash\w*|cannot|can't|unable|locked|missing|duplicate|charged twice|loi|khong.*duoc|tru tien hai lan|thu tien hai lan", clean)
+        routine = cls.matches(r"when(?:ever)? convenient|no rush|nonblocking|non-blocking|khi thuan tien|khi ranh", clean)
+        if (cosmetic or info or routine) and not problem:
+            return "LOW"
+        return "MEDIUM"
+
+    @staticmethod
+    def summary(title: str, description: str) -> str:
+        headline = " ".join(title.split())
+        detail = re.split(r"(?<=[.!?])\s+", " ".join(description.split()), maxsplit=1)[0]
+        summary = headline + (": " + detail if detail and detail.casefold() != headline.casefold() else "")
+        summary = summary.strip() or "Support request."
+        if len(summary) > 300:
+            prefix = summary[:297]
+            boundary = prefix.rfind(" ")
+            summary = (prefix[:boundary] if boundary >= 200 else prefix) + "..."
+        return summary
+
     def classify(self, title: str, description: str) -> dict:
-        text = (title + " " + description).lower()
-        category = "OTHER"
-        for code, words in [("BILLING", ("invoice", "payment", "refund")), ("ACCOUNT", ("login", "password", "account")), ("TECHNICAL", ("error", "crash", "bug"))]:
-            if any(word in text for word in words):
-                category = code
-                break
-        priority = "HIGH" if any(word in text for word in ("urgent", "outage", "blocked")) else "MEDIUM"
-        return {"category": category, "priority": priority, "summary": (title + ": " + description)[:300]}
+        normalized_title, normalized_description = self.normalize(title), self.normalize(description)
+        return {"category": self.category(normalized_title, normalized_description),
+                "priority": self.priority(normalized_title + ". " + normalized_description),
+                "summary": self.summary(title, description)}
 
 
 class GeminiClassifier:

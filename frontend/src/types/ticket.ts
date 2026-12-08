@@ -6,7 +6,7 @@ export type Priority = typeof priorities[number];
 export type Category = typeof categories[number];
 export type Mode = 'MOCK' | 'GEMINI' | 'UNAVAILABLE';
 export interface Ticket {
-  id: number; title: string; description: string; status: Status; priority: Priority;
+  id: string; title: string; description: string; status: Status; priority: Priority;
   category: Category | null; summary: string | null; classification_source: 'MOCK' | 'GEMINI' | null;
   classified_at: string | null; created_at: string; updated_at: string;
 }

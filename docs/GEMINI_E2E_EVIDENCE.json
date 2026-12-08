@@ -1,0 +1,113 @@
+{
+  "date_local": "2026-12-08",
+  "timezone": "Asia/Bangkok",
+  "head": "735e3cf59a9c93a77e0f94984d969ed7a4bab204",
+  "overall_live_e2e": "FAIL",
+  "gate": "Final Release Approval Gate",
+  "failure_reason": "Upstream HTTP504 received during the sole UI-initiated Gemini classify request. No retry.",
+  "checks": {
+    "gemini_authentication": "NOT VERIFIED",
+    "live_structured_output": "NOT VERIFIED",
+    "classification_api_database_ui": "NOT VERIFIED",
+    "ui_reload_persistence": "NOT VERIFIED",
+    "persistence_after_backend_restart": "NOT VERIFIED",
+    "human_review_edit": "NOT VERIFIED",
+    "synthetic_ticket_creation_from_ui": "PASS",
+    "request_budget_at_most_one": "PASS",
+    "no_observed_secret_leakage": "PASS",
+    "test_server_cleanup": "PASS",
+    "live_classify_request": "FAIL"
+  },
+  "request_evidence": {
+    "ui_click_intents": 1,
+    "application_classify_calls": 1,
+    "provider_http_attempts": 1,
+    "provider_http_response": 504,
+    "api_classify_http_response": 504,
+    "max_attempts": 1,
+    "automatic_retry": false,
+    "fallback": false,
+    "remaining_live_budget": 0
+  },
+  "configuration": {
+    "backend_mode": "GEMINI",
+    "api_key_configured": true,
+    "model_configured": true,
+    "key_value_exposed": false,
+    "model_value_in_report": false,
+    "timeout_seconds": 30,
+    "frontend_env_file_loading": false
+  },
+  "synthetic_ticket": {
+    "id": 1,
+    "title": "Synthetic duplicate subscription charge",
+    "description": "Synthetic demo only: the subscription was charged twice. Please review the duplicate invoice and refund the extra charge. Access remains available and this is a normal support request."
+  },
+  "initial_ticket_verified_before_classify": {
+    "status": "OPEN",
+    "classification_source": null,
+    "summary": null
+  },
+  "privacy_checks": {
+    "env_file_written": false,
+    "env_metadata_unchanged": true,
+    "raw_provider_body_headers_errors_in_evidence": false,
+    "key_read_by_assistant": false,
+    "runtime_loading": "Private Uvicorn --env-file; application-only use of the configured key. No credential file content was inspected by the assistant.",
+    "known_secret_pattern_findings": [],
+    "limitation": "Pattern checks and controlled capture are not proof against every possible encoded secret."
+  },
+  "test_environment": {
+    "api_port": 8007,
+    "frontend_port": 5180,
+    "browser_debug_port": 9233,
+    "database": "artifacts/gemini-e2e-735e3cf-owner1/e2e.db",
+    "database_created_new": true,
+    "owner_database_accessed": false,
+    "existing_servers_stopped": false,
+    "test_ports_stopped": {
+      "8007": true,
+      "5180": true,
+      "9233": true
+    }
+  },
+  "guards": {
+    "classifier_intent": "Atomic O_EXCL one-shot marker, persistent across backend restarts.",
+    "provider_transport": "Atomic one-shot HTTP request hook; only Gemini Developer API POST generateContent accepted; redirects disabled.",
+    "sdk_policy": "Original GeminiClassifier unchanged, AI_MAX_ATTEMPTS=1.",
+    "browser": "Persistent per-session single classify fetch guard; exactly one Classify click call site.",
+    "offline_preflight": "SDK MockTransport and fake JS fetch confirmed second-call blocking,0 Live calls."
+  },
+  "stopped_after_failure": [
+    "No second classify",
+    "No UI reload/persistence acceptance after failure",
+    "No backend restart for persistence verification",
+    "No human edit acceptance after failure"
+  ],
+  "reporting_note": "No valid structured result was received. A coarse failed classify step is reported separately as FAIL; authentication/output/persistence/edit criteria remain NOT VERIFIED, not falsely asserted as schema or key failures.",
+  "future_live_calls": "Not authorized; current one-request budget is spent.",
+  "production_source_changes": false,
+  "commit_push_merge_migration_tag_release": false,
+  "final_documentation_checks": {
+    "production_source_unchanged": true,
+    "head_unchanged": true,
+    "index_empty": true,
+    "documentation_files": [
+      "README.md",
+      "docs/GEMINI_E2E_EVIDENCE.json",
+      "docs/GEMINI_E2E_REPORT.md",
+      "docs/HANDOFF.md",
+      "docs/PROGRESS.md",
+      "docs/TEST_REPORT.md"
+    ],
+    "relative_links": "PASS",
+    "secret_scan": {
+      "status": "PASS",
+      "files_checked": 113,
+      "history_blobs_checked": 145,
+      "history_requested": true,
+      "findings": [],
+      "limitations": "Known patterns and credential paths only; not proof that all secrets are absent. Ignored runtime files are never read."
+    }
+  }
+}

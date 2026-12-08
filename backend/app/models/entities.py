@@ -24,6 +24,7 @@ class Ticket(Base):
         CheckConstraint("priority IN ('LOW','MEDIUM','HIGH')"),
         CheckConstraint("summary IS NULL OR length(trim(summary)) BETWEEN 1 AND 300"),
         CheckConstraint("classification_source IS NULL OR classification_source IN ('MOCK','GEMINI')"),
+        {"sqlite_autoincrement": True},
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(120))

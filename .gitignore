@@ -12,6 +12,8 @@ __pycache__/
 *.sqlite*
 *.log
 .coverage
+.ruff_cache/
+htmlcov/
 artifacts/
 *.pem
 *.key

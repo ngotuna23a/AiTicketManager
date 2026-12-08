@@ -1,0 +1,197 @@
+{
+  "label_policy": "Independent synthetic holdout authored before remediation, without reading the existing evaluation set, classifier, or tests. Category follows the primary requested help: BILLING for charges, refunds, subscriptions and invoices; ACCOUNT for authentication, access and profile; TECHNICAL for application functionality, errors and performance; OTHER for general or unclear intent. Incidental or explicitly denied topics do not decide category. Priority reflects active impact and explicit urgency: HIGH for broad outages, blocked work or an explicit immediate need; LOW for nonblocking information, cosmetic feedback and routine changes; MEDIUM for ordinary actionable problems or genuinely unclear urgency. Negation alone does not downgrade a real problem. Active major impact outweighs a phrase such as not urgent. Words embedded inside other words, such as unblocked, do not imply a blocked state. Some unclear-intent cases legitimately admit multiple interpretations; their MEDIUM labels express uncertainty rather than a claim that all vague requests are urgent. This small balanced sample is a diagnostic check, not evidence of general model quality.",
+  "cases": [
+    {
+      "id": "HEN01",
+      "language": "en",
+      "title": "Copy of last month's invoice",
+      "description": "Please send a PDF copy of the invoice for our records when convenient. My login and account access work normally; there is no disputed charge.",
+      "category": "BILLING",
+      "priority": "LOW"
+    },
+    {
+      "id": "HEN02",
+      "language": "en",
+      "title": "Refund for a duplicate payment",
+      "description": "Our card was charged twice for the same subscription renewal. The application works and this is not an emergency, but please refund the second charge.",
+      "category": "BILLING",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "HEN03",
+      "language": "en",
+      "title": "Renewal marked unpaid despite receipt",
+      "description": "We have the payment receipt, but our subscription was suspended as unpaid. Every branch is unable to process today's orders. Correct the renewal immediately so the teams can work again.",
+      "category": "BILLING",
+      "priority": "HIGH"
+    },
+    {
+      "id": "HEN04",
+      "language": "en",
+      "title": "Update the spelling of my display name",
+      "description": "Please change the name shown on my profile from Jon to John at your convenience. This is unrelated to the invoice contact, and I can use everything normally.",
+      "category": "ACCOUNT",
+      "priority": "LOW"
+    },
+    {
+      "id": "HEN05",
+      "language": "en",
+      "title": "Password reset link does not arrive",
+      "description": "I cannot sign in because I forgot my password and the reset email never arrives. There is no urgent deadline. The payment confirmation emails arrive fine; please help restore my login.",
+      "category": "ACCOUNT",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "HEN06",
+      "language": "en",
+      "title": "All staff locked out after access change",
+      "description": "The new permission setting denies login to every staff member. Nobody can handle customer requests, so work is stopped across the team. The billing page is not the issue. Please restore access now.",
+      "category": "ACCOUNT",
+      "priority": "HIGH"
+    },
+    {
+      "id": "HEN07",
+      "language": "en",
+      "title": "Misaligned label on payment history",
+      "description": "The invoice heading is a few pixels off center. Charges and totals are correct, the account works, and this is only cosmetic. No rush to adjust the layout.",
+      "category": "TECHNICAL",
+      "priority": "LOW"
+    },
+    {
+      "id": "HEN08",
+      "language": "en",
+      "title": "CSV export returns an error",
+      "description": "Exporting the customer list gives an error instead of a file. I can still view and edit the list, and it is not urgent, but I need the export function repaired. This is not a request for a refund.",
+      "category": "TECHNICAL",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "HEN09",
+      "language": "en",
+      "title": "Application crashes for the whole office",
+      "description": "Not urgent, I guess, but the application closes whenever anyone opens a ticket. Every employee is affected and all support work has stopped. Login succeeds and the subscription is paid.",
+      "category": "TECHNICAL",
+      "priority": "HIGH"
+    },
+    {
+      "id": "HEN10",
+      "language": "en",
+      "title": "Thanks for the help",
+      "description": "We are unblocked now and everything works. No account, billing or technical help is needed; I just wanted to thank the support team.",
+      "category": "OTHER",
+      "priority": "LOW"
+    },
+    {
+      "id": "HEN11",
+      "language": "en",
+      "title": "I need help figuring out what to report",
+      "description": "Something seems different since yesterday, but I cannot tell what changed or which team should investigate. Please help me describe it. I have not checked whether it affects my work yet.",
+      "category": "OTHER",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "HEN12",
+      "language": "en",
+      "title": "Urgent request for a support contact now",
+      "description": "Our onsite workshop begins in ten minutes and I need a human support contact immediately. I do not yet know what kind of help the attendees will need. Please respond now.",
+      "category": "OTHER",
+      "priority": "HIGH"
+    },
+    {
+      "id": "HVI01",
+      "language": "vi",
+      "title": "Hỏi giá gói thuê bao cho quý sau",
+      "description": "Nhờ gửi thông tin giá gia hạn thuê bao để tôi dự trù ngân sách. Tài khoản đang dùng bình thường, không có lỗi thanh toán và không cần xử lý gấp.",
+      "category": "BILLING",
+      "priority": "LOW"
+    },
+    {
+      "id": "HVI02",
+      "language": "vi",
+      "title": "Đã trừ tiền nhưng chưa nhận hóa đơn",
+      "description": "Ngân hàng đã trừ tiền mua gói tháng này nhưng hóa đơn chưa được gửi. Tôi vẫn đăng nhập và làm việc được, không gấp; nhờ kiểm tra và cấp hóa đơn cho khoản đã thanh toán.",
+      "category": "BILLING",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "HVI03",
+      "language": "vi",
+      "title": "Gia hạn không được ghi nhận, cả công ty dừng việc",
+      "description": "Không khẩn cấp đâu, nhưng gói thuê bao bị ngắt dù đã chuyển tiền gia hạn. Toàn bộ công ty không thể tạo đơn hàng, công việc đang đình trệ. Nhờ đối soát khoản thanh toán để mở lại gói.",
+      "category": "BILLING",
+      "priority": "HIGH"
+    },
+    {
+      "id": "HVI04",
+      "language": "vi",
+      "title": "Đổi ảnh đại diện hồ sơ",
+      "description": "Tôi muốn thay ảnh đại diện trong hồ sơ cá nhân khi bộ phận hỗ trợ có thời gian. Không phải thay thông tin hóa đơn. Tôi vẫn sử dụng ứng dụng bình thường.",
+      "category": "ACCOUNT",
+      "priority": "LOW"
+    },
+    {
+      "id": "HVI05",
+      "language": "vi",
+      "title": "Liên kết xác minh email đã hết hạn",
+      "description": "Liên kết xác minh địa chỉ email báo hết hạn nên tôi chưa hoàn tất đăng ký tài khoản. Chưa cần gấp nhưng nhờ gửi lại liên kết hợp lệ. Tôi không yêu cầu thay đổi gói thuê bao.",
+      "category": "ACCOUNT",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "HVI06",
+      "language": "vi",
+      "title": "Cả ca trực mất quyền truy cập",
+      "description": "Sau khi quản trị viên cập nhật vai trò, mọi nhân viên trong ca đều bị từ chối truy cập. Không ai tiếp nhận được yêu cầu khách hàng và công việc bị chặn hoàn toàn. Nhờ khôi phục quyền ngay; không có tranh chấp hóa đơn.",
+      "category": "ACCOUNT",
+      "priority": "HIGH"
+    },
+    {
+      "id": "HVI07",
+      "language": "vi",
+      "title": "Sai chính tả ở nút tải hóa đơn",
+      "description": "Chữ trên nút tải hóa đơn bị thiếu một dấu tiếng Việt. Nút vẫn tải đúng tệp, số tiền đúng và không ảnh hưởng thao tác. Nhờ chỉnh phần chữ khi tiện.",
+      "category": "TECHNICAL",
+      "priority": "LOW"
+    },
+    {
+      "id": "HVI08",
+      "language": "vi",
+      "title": "Không tải được tệp đính kèm",
+      "description": "Tệp đính kèm của một yêu cầu luôn báo lỗi khi tải xuống. Những chức năng khác vẫn dùng được và không cần gấp. Nhờ sửa chức năng tải tệp, không phải kiểm tra thanh toán hay mật khẩu.",
+      "category": "TECHNICAL",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "HVI09",
+      "language": "vi",
+      "title": "Màn hình xử lý yêu cầu treo toàn hệ thống",
+      "description": "Mọi người ở tất cả chi nhánh đều gặp màn hình quay mãi khi mở yêu cầu. Chúng tôi không xử lý được bất kỳ hồ sơ nào và toàn bộ công việc đang dừng. Đăng nhập vẫn thành công, hóa đơn không có vấn đề.",
+      "category": "TECHNICAL",
+      "priority": "HIGH"
+    },
+    {
+      "id": "HVI10",
+      "language": "vi",
+      "title": "Góp ý lời chào của nhóm hỗ trợ",
+      "description": "Tôi thấy lời chào mới rất thân thiện và muốn gửi lời cảm ơn. Không gặp lỗi, không bị khóa tài khoản, không cần hoàn tiền hay xử lý gì thêm.",
+      "category": "OTHER",
+      "priority": "LOW"
+    },
+    {
+      "id": "HVI11",
+      "language": "vi",
+      "title": "Chưa rõ cần nhờ bộ phận nào",
+      "description": "Tôi có một vấn đề chưa mô tả được rõ, cảm giác có điều gì đó thay đổi so với trước. Nhờ hỗ trợ làm rõ yêu cầu và hướng dẫn bước tiếp theo. Tôi chưa xác định được mức ảnh hưởng.",
+      "category": "OTHER",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "HVI12",
+      "language": "vi",
+      "title": "Cần người hỗ trợ ngay cho buổi hướng dẫn",
+      "description": "Khẩn cấp, buổi hướng dẫn của chúng tôi bắt đầu sau năm phút. Tôi cần liên hệ một nhân viên hỗ trợ ngay bây giờ để điều phối câu hỏi; hiện chưa có yêu cầu cụ thể về tài khoản, hóa đơn hay lỗi phần mềm.",
+      "category": "OTHER",
+      "priority": "HIGH"
+    }
+  ]
+}

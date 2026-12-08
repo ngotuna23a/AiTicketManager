@@ -1,4 +1,3 @@
-from app.errors import AppError
 from app.repositories.tickets import TicketRepository
 from app.schemas.tickets import TicketPatch
 from app.services.ai.classifiers import MockClassifier

@@ -1,3 +1,82 @@
+# v1 release verification — 2026-12-08
+
+Owner accepts Offline MVP PASS and Gemini Live E2E FAIL HTTP504. Live Gemini
+authentication/output/persistence/edit remain NOT VERIFIED; no new Live requests.
+Application source/datasets are unchanged from735e3cf.
+
+Current local preflight:119 backend tests PASS (13.67s),5 frontend tests PASS,
+Ruff/TypeScript/build PASS; coverage statements528/547 (96.53%), branches69/76
+(90.79%), combined597/623 (95.83%). Chrome smoke PASS16 groups (10 core UI +6
+bilingual Mock/reload),0 JS exceptions and0 Live calls; new synthetic DB/ports,
+envDir:false, all owned listeners stopped. The initial immediate cleanup probe
+raced teardown; a fresh complete run with bounded cleanup wait PASS, with no app
+change. Evidence remains in ignored artifacts/v1-release-20261208-owner1/.
+Hosted feature/main CI and clean-source checks must pass at the actual release
+candidate before tagging; final links/results are recorded in the handoff/release.
+
+---
+
+# Gemini Live E2E attempt — latest (2026-12-08)
+
+Owner approved exactly1 synthetic UI-initiated Gemini request at unchanged
+HEAD735e3cf59a9c93a77e0f94984d969ed7a4bab204. Overall **FAIL**: provider HTTP hook504
+and API classify504. Exactly1 UI click,1 application intent and1 outbound attempt;
+AI_MAX_ATTEMPTS=1, no retry/fallback. No successful output was received, so Gemini
+authentication, structured-output acceptance, classification API→DB→UI, reload/
+backend-restart persistence and human edit remain **NOT VERIFIED**.
+
+PASS: new isolated DB/unused ports, synthetic creation from UI, one-request budget,
+observed secret containment and cleanup. All owned test API8007/UI5180/Chrome9233
+listeners stopped; Owner DB/servers and actual .env unchanged. Key/config values
+not printed; no raw provider body/headers captured. No additional testing after
+failure except safe cleanup/evidence/documentation. Offline MVP remains PASS.
+
+See [GEMINI_E2E_REPORT.md](GEMINI_E2E_REPORT.md) and
+[sanitized evidence](GEMINI_E2E_EVIDENCE.json). No full test rerun is claimed for
+this documentation-only follow-up. No commit/push or further Live call. Stop at
+**Final Release Approval Gate**; current one-request budget is exhausted.
+
+---
+## Archived offline AI remediation verification
+
+# Final AI quality verification — latest (2026-12-07)
+
+Current local result:119 backend PASS15.98s; independent119 PASS7.50s.5 frontend
+tests,strict TypeScript,Vite build26 modules,Ruff correctness lint,pip check PASS.
+32 Chrome groups PASS on isolated Mock8005/5178 with0 JS exceptions. App coverage:
+528/547 statements96.53%,69/76 branches90.79%,combined597/623=95.83%;19 statements
+and7 arcs remain missed. Scripts/frontend excluded from this coverage metric.
+
+All84 prior cases retained. Only RV-08's existing test function changed: replace
+the requirement to make mistakes with metric correctness/consistency assertions.
+Other54 old test functions/decorators remain AST-identical. Known perfect/mixed/
+invalid fixture predictors verify counts; fake-Gemini tests verify distinct default
+reports and preserved approval/request-budget gates without any Live call.
+
+Baseline24 Before15/12/9 → final24/24/24 (Category/Priority/Joint counts). Holdout24
+Before9/8/4 → first-after15/14/10 → final diagnostic16/14/10. Datasets unchanged;
+first-after retained, no held-out label tuning.2 review/fix rounds done, all4
+verified findings fixed. Raw artifacts ignored; portable evidence and full failure
+list: FINAL_AI_QUALITY_EVIDENCE.json / FINAL_AI_QUALITY_REPORT.md.
+
+Latest hosted CI remains the previously published13b91d1 PASS. These new local
+changes are NOT VERIFIED on hosted CI until separately approved push. No Owner DB
+read/migration, API/schema/dependency change or Live API. Stop at Git Approval Gate.
+
+---
+## Archived portfolio hardening verification
+
+# Portfolio hardening verification - latest (2026-12-06)
+
+Current implementation:84 backend tests PASS in8.89s (root),8.15s (clean-source copy) (69 baseline retained),5 frontend Node tests PASS,strict TypeScript/build26 modules PASS,correctness Ruff PASS; app statement+branch coverage95.27% (484 statements,19 missed;66 branches,7 partial). Original10+enhancement11+exact-ID5=26 Chrome workflow groups PASS with0 JS exceptions on isolated Mock8003/5176. OSV59 packages0 findings,npm audit0,pip check PASS.24-case Mock label matches:Category15,Priority12,joint9. No Live calls.
+
+Independent review2/2 PASS; root84 PASS8.89s, independent84 PASS7.40s; PORTFOLIO_HARDENING_REPORT.md and AI_EVALUATION_REPORT.md supersede historical results below. Coverage excludes scripts/frontend; remote CI and Gemini evaluation/E2E remain NOT VERIFIED. Existing-DB migration explicitly gated.
+
+Final evidence: PORTFOLIO_TEST_EVIDENCE.json;74-file source/design snapshot independently verified, aggregate733e0821deef25b2b07c2a126a1e2f84f139457fbf6cab4d91b501d8b0265d9c. Coverage: statements96.07%,branches89.39%,combined95.27%. No selected-scope unresolved FAIL. Existing-DB migration BLOCKED by explicit Owner gate; CI/Gemini NOT VERIFIED.
+
+---
+## Historical verification reports
+
 # Test report
 
 Date: 2026-12-06. Environment: Windows, Python 3.13.9 (.venv), Node 26.14.0, npm 11.21.3. All automated tests use mock/fake AI; **no live Gemini request in automated tests**. Later Owner-authorized manual live checks are recorded separately below.

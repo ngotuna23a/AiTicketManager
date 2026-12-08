@@ -1,3 +1,211 @@
+# v1 approved release / v2 staged optimization — current (2026-12-08)
+
+Owner approves7-file v1 documentation/evidence commit/push, offline CI, conflict-
+free main merge, annotated v1.0.0 tag and Release after all checks PASS. Preserve
+the separate Owner .env.example change. Next gate: **V2.0 Implementation Approval
+Gate**. No v2 implementation/Live/dependency/Owner DB operation is approved.
+
+- Baseline/local/remote feature735e3cf and remote main3785a23 verified; index empty.
+- Current local checks PASS:119 backend tests,5 frontend, Ruff/TS/build;
+  coverage95.83%;16 Chrome UI/Mock groups; synthetic DB and owned-listener cleanup.
+- Release execution/checkpoint results will be recorded after actual Git/CI
+  actions; do not infer publication from this pre-commit snapshot.
+- V2 split optimized: v2.0 auth/RBAC/own-ticket portal/reused Staff UI/Claude+budget;
+  v2.1 conversation+assignment; v2.2 Admin Portal+account management. Standalone
+  v2.0 uses shared STAFF queue and first-run ADMIN/STAFF bootstrap, no deferred
+  message/assignment/admin-management dependency.
+- Human-only hours:48–68 /16–24 /12–20; AI-assisted:24–36 /9–14 /7–12 by version.
+  Security/ownership/key/budget tests remain mandatory. Detailed critical path,
+  reusable/parallel work and minimum AC are in the two local V2 reports.
+- Only seven approved v1 docs are staged/published;10 local v2 design files and
+  Owner template remain outside this release. Implementation stays frozen.
+
+---
+## Archived release preparation / full-upgrade design checkpoint
+
+# v1 release preparation / v2 feasibility — current (2026-12-08)
+
+**Offline MVP PASS; Gemini Live E2E FAIL (HTTP504), accepted by Owner.**
+**v2: GO WITH CONDITIONS for future implementation. STOP at Owner Release &
+V2.0 Design Approval Gate.** No v2 implementation or release operation authorized.
+
+| Phase | Status | Evidence / boundary |
+|---|---|---|
+| Baseline and v1 assessment | PASS | Local/remote feature HEAD735e3cf59a9c93a77e0f94984d969ed7a4bab204; main3785a23; empty index; `.env` ignored/untracked |
+| E2E documentation review | PASS | Report/evidence consistently record1 request, HTTP504,0 remaining; downstream Live checks NOT VERIFIED |
+| Release preparation | DONE, approval pending | V1_FINAL_RELEASE_PACKET.md: seven-path v1 whitelist, checklist and separate commit/merge/tag/release gates |
+| Official v2 research | PASS for documentation | Haiku ID claude-haiku-5-5, official SDK/schema/options verified; Owner account/key access and compatibility NOT VERIFIED |
+| v2 design | DRAFT COMPLETE | V2_FEASIBILITY_REPORT.md / V2_IMPLEMENTATION_PLAN.md + eight docs/v2 artifacts; versioned secured API/new DB/RBAC/budget require design approval |
+| Design verification | PASS within static scope | OpenAPI3.0.3 validated:13 paths/19 operations; final link/traceability/secret checks recorded in handoff |
+| Implementation / tests | NOT PERFORMED here | No source edits, installs, Live, database operations or Git writes;119+5 PASS and95.83% coverage remain recorded baseline results |
+
+Owner-modified `backend/.env.example` is outside the candidate whitelist. Its
+contents were not inspected or changed; it needs a separate sanitized review if
+publication is desired. Do not claim a clean working tree or automatically add it.
+v2 budget target USD5 is a design proposal, not currently enforced by env values.
+No v1 Gemini retry/investigation is planned. Previous gate records below are
+historical and do not supersede the current Owner decisions/restrictions.
+
+---
+## Archived Gemini Live E2E checkpoint
+
+# Gemini Live E2E — current (2026-12-08)
+
+**Attempt complete:FAIL (upstream HTTP504). STOP at Final Release Approval Gate.**
+Verified HEAD735e3cf59a9c93a77e0f94984d969ed7a4bab204, initially clean tree.
+Feature Freeze: unchanged production source/API/schema/dependencies/datasets.
+
+| Phase / criterion | Status | Evidence |
+|---|---|---|
+| Safe preparation | PASS | New isolated DB,free8007/5180/9233; actual .env loaded only inside backend; frontend envDir:false |
+| Offline guard preflight | PASS | Fake SDK transport/fetch,0 Live calls; second intent blocked |
+| Single synthetic UI classify | FAIL | Exactly1 UI click/1 app intent/1 transport attempt; API504/provider504; max attempts1/no retry/fallback |
+| Auth / structured output | NOT VERIFIED | No successful provider result; no invalid-key claim |
+| Classification persistence / restart / human edit | NOT VERIFIED | Stopped on failure, not attempted again |
+| Secret containment / cleanup | PASS within observed checks |0 pattern findings; .env metadata unchanged; all owned test listeners stopped; existing servers/DBs untouched |
+| Reports / gate | DONE | GEMINI_E2E_REPORT.md / GEMINI_E2E_EVIDENCE.json; README/TEST_REPORT/HANDOFF updated; no Git operations |
+
+Budget1/1 spent,0 remaining. HTTP504 is an upstream/gateway timeout observation;
+precise provider cause is not established and raw errors/headers are not exposed.
+Offline MVP/hosted CI PASS at735e3cf is unchanged. Another Live attempt needs new
+explicit Owner approval; do not rerun the spent harness or allocate another budget.
+
+---
+## Archived final remediation Git delivery
+
+# Owner-approved final remediation delivery — current
+
+Owner accepted reported Mock/holdout/HIGH→MEDIUM residuals and approved commit/push
+of the14 remediation/test/evaluation/documentation files listed in
+FINAL_AI_QUALITY_REPORT.md. Feature Freeze: no implementation or dataset changes.
+
+- Baseline local/remote feature tip verified13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4;
+  main remains3785a23d89017122ba52dcf525c1989dff0f6f07.
+- Whitelist14, empty index, frozen data/source hashes and secret scan PASS
+  (111 current files/131 history blobs) checked before staging.
+- One coherent remediation delivery commit planned, using previously confirmed
+  noreply author/committer identity per command, then feature-only non-force push.
+- This checkpoint is frozen before commit/push; actual final SHA, clean tree,
+  ahead/behind0/0 and hosted CI results are verified/reported after publication.
+- Boundary: **External Final Review Gate**. No merge/main update, migration,
+  force push/history rewrite, tag/release or Live request. Earlier gates below are
+  archived records, not revoked Owner approval.
+
+---
+## Archived local remediation checkpoint
+
+# Final AI quality remediation — current (2026-12-07)
+
+Review-demo follow-up: Owner requested a running demo. Started separate Mock
+API8006/UI5179 with24 synthetic Tickets in NEW backend/portfolio-review-20261207.db.
+UI/API/Swagger/CORS PASS; no source, existing Owner DB or Live API changes. Demo
+links and persistence path recorded in HANDOFF.md. Git Approval Gate unchanged.
+
+**GO WITH CONDITIONS; local work complete; STOP at Git Approval Gate.** Baseline
+HEAD remains13b91d1f18a3b5ca07e3a8338fb4787ad78ba3e4 on the existing feature branch.
+No commit/push/staging, merge/tag/release, Live request or Owner DB read/mutation.
+
+| Phase | Status | Evidence |
+|---|---|---|
+| Assessment/design | DONE | RV-05/08/09 scoped; no API/schema/stack/dependency change |
+| Holdout freeze / Before | DONE before algorithm edits | Independent author24 cases,12 EN/12 VI; SHA9233b8d0c899b3890fbd5af7def6a8042fcc2bc23bc330e2555cffc522310ae1; baseline24 unchanged |
+| Implementation | DONE | Bilingual deterministic rules/three priorities/negation/context/extractive preview; metrics assertions corrected; provider-specific default reports |
+| Testing | PASS |119 backend,5 frontend,lint/TypeScript/build,32 UI groups;combined app coverage95.83% |
+| Independent Review and Fix | DONE,2/2 rounds | Four verified findings fixed; independent119 PASS7.50s; local QA normalization/navigation fixes included |
+| Evidence/docs | DONE | FINAL_AI_QUALITY_REPORT.md / EVIDENCE.json; external findings/README/test report/handoff updated |
+| Git delivery | NOT AUTHORIZED | New approval needed; prior43-file delivery applies only to13b91d1 |
+
+Measured final baseline24: Category/Priority/Joint24/24. Holdout Before9/8/4,
+first-after15/14/10, final diagnostic16/14/10;14 cases retain a wrong label and3
+expected-HIGH remain MEDIUM. Keep these residuals visible; not a general LLM or
+production accuracy claim. Both frozen hashes and first-after evidence preserved.
+RV-05/08/09 locally resolved for bounded functional scope, with quality conditions.
+Gemini evaluation/E2E and hosted CI on these local changes remain NOT VERIFIED.
+Only the RV-08 existing test body changed as requested; other54 baseline test
+functions unchanged.119 cases include all84 prior cases and69 original regressions.
+
+Default sandbox setup failed; approved commands used normal escalated review. A
+usage-limit approval-service failure interrupted one evidence read; after Owner
+said continue the normal approval path recovered. No bypass or permissions change.
+
+---
+## Archived published delivery checkpoint
+
+# Owner-approved Git delivery — current (2026-12-07)
+
+Owner approved exactly43 whitelist files,3 commits and feature-branch-only push,
+including offline CI. RV-05 stays PARTIALLY RESOLVED; no implementation changes.
+Confirmed noreply identity is scoped to commits; global Git configuration untouched.
+
+| Delivery checkpoint | State at documentation freeze |
+|---|---|
+| Group1:10 ID/source files | COMMITTED:2b61ce154a3fc047a4d46440845447e31bbe6b2b |
+| Group2:12 CI/tooling files | COMMITTED:1fbe6e6ec1bf2cba23404428c3cb56b9dd3ebb98 |
+| Group3:21 docs/license/evidence files | This checkpoint is included in that final commit |
+| Push / synchronization / hosted CI | Verify after final commit/push; exact final SHA and run result belong to delivery response/Actions, not a pre-push assertion |
+| Boundary | STOP at External Independent Review Gate after verification |
+
+Only delivery documentation wording changed after approval; README hash override
+is recorded in PORTFOLIO_SOURCE_SNAPSHOT.json, retaining the original review map.
+Other73 frozen entries unchanged. No merge/main update, force push/history rewrite,
+real DB migration, tag/release or Live API. Previous preparation states below are
+historical. No extra documentation commit is planned beyond the approved3 commits.
+
+---
+## Archived Git Approval Gate preparation
+
+# Final Review Preparation — current (2026-12-07)
+
+**Preparation complete; Feature Freeze; STOP at Git Approval Gate.** No staging,
+commit, push, merge, tag, release, migration or Live call authorized/performed.
+Only FINAL_RELEASE_REVIEW_PACKET.md, EXTERNAL_REVIEW_FINDINGS.md, PROGRESS.md and
+HANDOFF.md are added/updated during this task; implementation stays unchanged.
+
+| Preparation phase | Status | Evidence |
+|---|---|---|
+| Git / complete inventory | PASS | Branch fix/v1.0.0-portfolio-hardening; HEAD/remote main3785a23d89017122ba52dcf525c1989dff0f6f07; index empty;43 candidates (22 modified,21 new); remote feature branch absent |
+| Frozen source verification | PASS | All74 review snapshot hashes unchanged; no new tests/build/UI runs claimed |
+| External mapping / assessment | DONE | Owner supplied definitions preserved in EXTERNAL_REVIEW_FINDINGS.md; RV-01/02/03/04/06/07 RESOLVED locally; RV-05 PARTIALLY RESOLVED |
+| Test / coverage / evaluation packet | DONE | Dated84 backend+5 frontend PASS,26 browser groups;95.27% combined coverage, seven untested arcs; all15 wrong-label cases listed |
+| Candidate security | PASS within scan scope | No credential/DB/runtime paths or symlinks in43 candidates; known-pattern scan106 current files/88 history blobs,0 findings; actual .env/credentials never read |
+| Publication proposal | READY FOR OWNER REVIEW | Explicit43-file whitelist,3 proposed commits; noreply confirmation and approval required; feature push would trigger offline CI |
+
+**Open acceptance:** RV-05's English/Vietnamese improvements and LOW generation
+are NOT MET. Only its dataset/evaluation/reporting is complete; Mock remains
+English keyword HIGH/MEDIUM and truncated summary. Earlier selected-scope PASS
+reports predate this formal external mapping. No algorithm changes under freeze.
+Hosted CI, published clean clone, Linux/Node24 and Gemini evaluation/E2E remain
+NOT VERIFIED. Old-DB migration remains explicitly forbidden and accepted as RV-02
+residual. Owner chooses publication for review with RV-05 open or a separate fix.
+
+See [FINAL_RELEASE_REVIEW_PACKET.md](FINAL_RELEASE_REVIEW_PACKET.md) for complete
+status, evidence, candidate inventory and commit/push proposal. Current task does
+not authorize Git operations, a PR or a release. Runtime servers were not probed
+or restarted in this preparation task; earlier process/port entries are history.
+
+---
+## Archived hardening delivery checkpoint (2026-12-06)
+
+# Portfolio hardening - current status (2026-12-06)
+
+Authoritative latest task: **GO WITH CONDITIONS; local delivery PASS after2/2 Independent Review & Fix rounds; STOP at Final Owner Approval Gate.** Branch fix/v1.0.0-portfolio-hardening, HEAD baseline3785a23d89017122ba52dcf525c1989dff0f6f07; local/remote main matched before edits. No commits or remote writes in this task.
+
+| Phase | Status | Evidence |
+|---|---|---|
+| Assessment | DONE | Baseline, AGENTS/plan/design/source reviewed; two ID findings reproduced in isolated DB |
+| Design | DONE | Nonbreaking frontend IDs; Owner approved AUTOINCREMENT for new DBs only; existing migration gated |
+| Implementation | DONE | ID fixes, CI, lint/coverage,24-case eval, new-file-only seed, MIT, docs |
+| Testing | PASS | 84 backend tests (69 baseline retained),95.27% app branch-inclusive coverage;5 Node tests;TS/build;26 UI groups;OSV59/npm0 advisories |
+| Independent Review and Fix | DONE | 2/2 rounds complete; P1 seed URL alias/P2 smoke cleanup fixed; final independent84 PASS7.40s; clean-source install PASS |
+| Delivery | COMPLETE LOCAL | STOP at Final Owner Approval Gate |
+
+Owner approved coverage/Ruff installation, MIT and new-DB allocation change. Noreply configuration deferred. No Live/quota, actual .env reads/writes, Owner DB writes/migration, current server termination, commit/push/merge/tag/release. API remains numeric signed64; existing-DB ID reuse remains an explicit migration gate. Details: PORTFOLIO_HARDENING_PLAN.md / PORTFOLIO_HARDENING_REPORT.md / AI_EVALUATION_REPORT.md.
+
+Final evidence: PORTFOLIO_TEST_EVIDENCE.json;74-file source/design snapshot independently verified, aggregate733e0821deef25b2b07c2a126a1e2f84f139457fbf6cab4d91b501d8b0265d9c. Coverage: statements96.07%,branches89.39%,combined95.27%. No selected-scope unresolved FAIL. Existing-DB migration BLOCKED by explicit Owner gate; CI/Gemini NOT VERIFIED.
+
+---
+## Historical delivery log (earlier tasks; not current authorization/runtime)
+
 # Progress
 
 **Git delivery follow-up — DONE:** Owner authorized commit/push to ngotuna23a/AiTicketManager. Five deliverable commits (design/backend/frontend/tests/evidence) pushed to main; exact source/evidence HEAD ba76921532ff88c00f4222eb5d84ea959dff24c8 matched remote after push. Follow-up documentation commit records that verification. See GIT_DELIVERY.md. Earlier no-commit/no-push statements are historical task gates, superseded only for this authorized Git delivery. No credentials/DB/runtime artifacts uploaded, no application changes for publication.
