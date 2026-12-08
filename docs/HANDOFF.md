@@ -1,3 +1,75 @@
+# Public Portfolio demo accounts - 2026-12-08
+
+Owner requested README logins,then confirmed **CUSTOMER/STAFF public;ADMIN private**.
+Public site [https://support-web-production-f3d185f1.up.railway.app](https://support-web-production-f3d185f1.up.railway.app) now has separate customer@demo.invalid and
+staff@demo.invalid accounts;their shared synthetic password is intentionally in
+README. Both logins and role checks PASS;admin APIs403 for both.2 sample tickets,
+one assigned/Mock-classified with a support reply,one available to claim.
+Existing private bootstrap accounts unchanged;0 provider requests/paid operations/
+Live grants. No application/schema/dependency change or redeploy needed.
+Automatic approval review rejected public ADMIN exposure;not executed,Owner
+chose the safe alternative. Shared data may change;no automatic reset guarantee.
+README/deployment evidence updated;docs-only PR to main prepared separately,
+**do not merge main without Owner approval**. Original deployment remains active.
+
+---
+## Historical deployment checkpoints
+
+# Railway deployment completed - 2026-12-08
+
+**STOP AT DEPLOYMENT COMPLETED - OWNER REVIEW GATE.**
+Public Mock website: [https://support-web-production-f3d185f1.up.railway.app](https://support-web-production-f3d185f1.up.railway.app)
+Railway project: [https://railway.com/project/5539c040-1454-48fc-95f1-c9712296c4b1](https://railway.com/project/5539c040-1454-48fc-95f1-c9712296c4b1)
+Deployment `de717190-1e68-4e46-95fd-2c9cf8dddc07` SUCCESS; code deploy/railway-v2.2 source
+9d9de2022f3b20bb62512972fc5ce97fb9b376ed,baseline4e19953fac70d77467c370c85348b7a636d737bf.
+Docs-only receipt updates do not change the verified image. No main merge/tags.
+
+One service/one500MB Volume,React+FastAPI same HTTPS origin,Secure Cookies,
+remote-generated persistent JWT/private synthetic ADMIN+STAFF. Forced Mock and
+forbidden provider resolver,0 paid operations/grants/Live requests. HTTP/API
+Customer/Staff/Admin,RBAC/ownership,last-admin,revocation/reactivation,assignment,
+human edits PASS. SQLite/message/JWT persistence after actual restart AND redeploy
+PASS (runtime process replacement verified). Website independent of laptop.
+
+374 backend +44 frontend =418 automated tests PASS;old410 retained;Ruff/TS/build
+PASS. Coverage93.46% including new startup wrapper (baseline core94.68% historical);
+runtime unit68.80%,real cloud checks separate. Browser UI,production and stable
+monthly total NOT VERIFIED. No sandbox work. Known-pattern runtime logs PASS.
+Trial usage-limit configuration unavailable without subscription;no upgrade/card/
+paid service.0.5GB/0.5vCPU ceiling,auto-sleep. Shared credits can expire/exhaust.
+Current new-project cost snapshot~$0.00051347;not a monthly forecast.
+
+Owner approved a separate SSH key in Gitignored artifacts with owner-only ACL;
+only public key registered. Privileged demo access kept private,operator command
+in [deployment guide](RAILWAY_DEPLOYMENT.md). No password/JWT/API key printed,
+logged or committed;Owner env/template contents/DB and existing SSH keys untouched.
+Shop3 services still SUCCESS. All local test/tool processes complete;hosted service
+is intentionally left running. [Safe evidence](RAILWAY_DEPLOYMENT_EVIDENCE.json).
+Next action: Owner manual visual/browser checks from guide;no new modules,
+automatic main merge or paid upgrade. Functional development remains complete.
+
+---
+## Historical preparation and release checkpoints
+
+# Railway deployment preparation - 2026-12-08
+
+Owner approved isolated deployment from release4e19953fac70d77467c370c85348b7a636d737bf
+on deploy/railway-v2.2. Railway CLI authenticated; no login required. New project/
+single support-web service/500MB Volume/domain created separately from tuna-shop.
+1 replica,0.5GB/0.5vCPU,sleep enabled; no paid upgrade. Workspace usage limits
+unavailable on Trial; no limit claimed. Runtime generates own JWT/demo credentials
+on Railway, no Owner secrets copied. Same-origin React/FastAPI, HTTPS secure
+cookies, forced Mock/Live disabled, new synthetic DB with no automatic reset.
+374 backend +44 frontend PASS; all410 old tests retained;Ruff/typecheck/build PASS.
+Coverage93.46% includes new runtime vs94.68% baseline; startupCLI gaps disclosed.
+Public build/API/persistence verification pending, not claimed PASS yet.
+[Deployment design/operator guide](RAILWAY_DEPLOYMENT.md).
+No main merge, tag rewrite, real key/Owner DB/config change or sandbox work.
+Target: **DEPLOYMENT COMPLETED - OWNER REVIEW GATE**.
+
+---
+## Historical release checkpoints
+
 # V2.2.0 final release checkpoint - 2026-12-08
 
 **Functional Core Module development complete.** Owner approved v2.2.0 -
