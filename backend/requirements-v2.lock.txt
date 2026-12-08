@@ -1,0 +1,11 @@
+-r requirements.lock.txt
+alembic==1.20.1
+anthropic==2.18.0
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+docstring_parser==0.18.0
+jiter==0.19.0
+Mako==1.4.3
+MarkupSafe==3.0.4
+pwdlib[argon2]==0.4.2
+PyJWT==2.15.1
