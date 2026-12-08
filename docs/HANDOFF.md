@@ -1,3 +1,133 @@
+# v1 Release Execution / V2.0 Implementation Approval — 2026-12-08
+
+**Owner-approved release execution snapshot; next gate V2.0 Implementation
+Approval Gate.** Offline MVP PASS; Gemini Live E2E FAIL HTTP504 accepted; no new
+Live calls or successful Live claim. Reviewed application source remains frozen.
+
+Release authorization covers only the7 paths in V1_FINAL_RELEASE_PACKET.md,
+feature commit/push, offline CI, main merge, annotated v1.0.0 tag and GitHub Release
+after all checks PASS. Stop on conflict/CI FAIL/unexpected scope. Preserve Owner's
+.env.example and all other excluded local files; no stash/reset or broad staging.
+
+Initial local/remote feature735e3cf59a9c93a77e0f94984d969ed7a4bab204 and remote
+main3785a23d89017122ba52dcf525c1989dff0f6f07 verified. Noreply identity confirmed;
+per-command identity overrides are required because local default differs.
+Current local preflight PASS:119 backend (13.67s),5 frontend,Ruff/TS/build,
+coverage95.83%,16 Chrome UI/Mock groups and owned-server cleanup. Actual hosted
+CI/merge/tag/release results must be recorded after execution, not assumed here.
+
+Local v2 reports (not included in v1 Git payload): `V2_FEASIBILITY_REPORT.md` and
+`V2_IMPLEMENTATION_PLAN.md`. Full docs/v2 blueprint is a target backlog, not all
+v2.0 scope. Proposed releases:
+
+| Release | Scope | Human-only | AI-assisted |
+|---|---|---|---|
+| v2.0 | Auth/RBAC, Customer own tickets, shared Staff UI, Claude+budget |48–68h|24–36h|
+| v2.1 | Conversation + Assignment |16–24h|9–14h|
+| v2.2 | Admin Portal + Account Management |12–20h|7–12h|
+
+Each works without the next release. v2.0 STAFF handles shared queue; ADMIN uses
+the same shell, initial privileged identities use first-run new-DB bootstrap.
+Assignment restrictions start with v2.1. Auth/authorization/ownership/key security
+and budget enforcement are never deferred to save time. No Sonnet/Opus, paid
+fallback, Live request, v2 code, new dependency or Owner DB migration is allowed.
+Do not inspect or modify private env; reuse Claude configuration privately only
+in a future approved implementation. Actual provider access remains NOT VERIFIED.
+
+After v1 delivery, stop for Owner approval of v2.0 implementation. V2 estimates
+are engineering ranges, not measured speed guarantees. Local plans may remain
+untracked; do not silently add them to the v1 release whitelist.
+
+---
+## Archived v1 preparation / full-upgrade design handoff
+
+# Owner Release & V2.0 Design Approval Handoff — 2026-12-08
+
+**STOP at Owner Release & V2.0 Design Approval Gate.**
+Owner accepts v1 as Offline MVP PASS with Gemini Live E2E FAIL HTTP504. Keep
+reviewed source/Gemini adapter and Mock limitations; no further v1 Live retry.
+
+Read [v1 release packet](V1_FINAL_RELEASE_PACKET.md),
+`V2_FEASIBILITY_REPORT.md` (local design, outside v1 payload), and
+`V2_IMPLEMENTATION_PLAN.md` (local design, outside v1 payload).
+
+- Verified local/remote feature HEAD735e3cf59a9c93a77e0f94984d969ed7a4bab204;
+  branch fix/v1.0.0-portfolio-hardening; remote main3785a23d89017122ba52dcf525c1989dff0f6f07;
+  remote v1.0.0 tag absent; index empty. No Git writes/publication performed.
+- V1 proposed commit whitelist has7 exact documentation/evidence paths. V2 has
+  a separate10-file design whitelist. No application source, datasets or real
+  database belong in either delta. Previously confirmed noreply identity is for
+  future explicitly approved commits only.
+- Actual backend/.env ignored/untracked; never inspected or rewritten. Existing
+  Owner Claude key will be reused privately by a future approved runtime resolver.
+  backend/.env.example is an independent Owner modification: contents NOT VERIFIED,
+  excluded from both whitelists, preserved unchanged. Do not stage/reset it.
+- v2 decision GO WITH CONDITIONS: approve secured `/api/v2` entry point with no
+  legacy-route bypass, RBAC/ownership rules, new-DB migration strategy, API/schema
+  additions and76–112-hour phased estimate. Stack and3-tier remain.
+- Official documentation confirms claude-haiku-5-5, Python SDK and structured
+  schema contract. No Sonnet/Opus, paid fallback, key reentry or Live call.
+  Account/model access, SDK lock compatibility and Claude quality NOT VERIFIED.
+- USD5 target requires a future persistent reservation/settlement ledger and
+  bounded Owner grants; an env variable is not enforcement or a vendor invoice
+  guarantee. Mock remains development/test/CI default. No budget guard is claimed
+  to exist now. Future dependencies and actual data import need separate approval.
+- Recorded baseline119 backend+5 frontend tests and combined95.83% coverage stand;
+  not rerun in this documentation-only task. Static design checks below do not
+  replace implementation/security/Live tests.
+
+Final static checks: PASS for OpenAPI3.0.3 (13 paths/19 unique operations and
+protected-route defaults), relative links across17 candidate files, sensitive
+path exclusions and known secret patterns (0 findings in those17 files).
+`git diff --check` passes for tracked documentation. No actual env, Owner-modified
+template or database was scanned; pattern scans cannot prove universal absence
+of secrets. No history scan was rerun; prior E2E evidence records its own scan.
+Both frozen dataset SHA-256 values remain identical to recorded baseline.
+Application implementation paths have no tracked diff other than the explicitly
+excluded Owner template; current documentation changes remain unstaged.
+
+Next permitted action after this handoff is Owner review/decision, not automatic
+implementation. Commit/push/merge/tag/release, dependency installation, Owner DB
+operation and all Live calls remain prohibited until their separate approval.
+All earlier gate text below is historical.
+
+---
+## Archived Gemini E2E handoff
+
+# Final Release Approval Handoff — 2026-12-08
+
+**Gemini Live E2E attempt FAIL: upstream HTTP504. STOP at Final Release Approval Gate.**
+Read [GEMINI_E2E_REPORT.md](GEMINI_E2E_REPORT.md) and
+[sanitized evidence](GEMINI_E2E_EVIDENCE.json). No automatic retry.
+
+- Application HEAD remains735e3cf59a9c93a77e0f94984d969ed7a4bab204. Offline MVP
+  external review and hosted CI PASS stand; app/API/schema/datasets unchanged.
+- Owner allowed exactly1 Live request. Used1 UI Classify click,1 app intent and1
+  provider HTTP attempt; SDK max attempts1; no fallback/retry. Response was504
+  at provider hook and API. Budget exhausted; another call requires new approval.
+- Authentication/structured output/classification API→DB→UI/reload or backend-
+  restart persistence/human edit are NOT VERIFIED. No successful result received;
+  downstream verification was skipped on failure. Do not infer invalid credentials
+  or claim current Live PASS from the historical limited adapter check.
+- PASS: synthetic creation from UI,new test DB/ports,observed secret containment,
+  one-request cap and cleanup. Key only loaded by backend runtime; no key/model
+  values or provider error payloads in chat/evidence. Actual .env not rewritten.
+- Owned API8007,UI5180,Chrome9233 processes stopped, listeners absent. Existing
+  Owner servers/DBs were not stopped/read/modified. Ignored test artifacts:
+  artifacts/gemini-e2e-735e3cf-owner1/ (synthetic DB,spent markers,safe metadata).
+- Do not rerun run_e2e.py or create a fresh session to reuse this authorization.
+  No further Live/evaluation/quota, model/key changes, optimization or v2 work.
+- Only README,TEST_REPORT,PROGRESS,HANDOFF and two E2E documents are changed.
+  No commit/push/merge/migration/tag/release. Evidence is local pending Owner review.
+
+Raw provider cause beyond HTTP504 is NOT VERIFIED; logs/details were intentionally
+not exposed. Current release decision belongs to Owner; no further actions are
+authorized at this gate. Earlier successful offline and prior delivery records
+below are historical and do not override the spent Live budget.
+
+---
+## Archived External Final Review delivery
+
 # External Final Review Handoff — owner-approved delivery
 
 Owner accepted the documented residuals and approved the14-file RV-05/08/09 commit,
