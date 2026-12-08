@@ -1,3 +1,32 @@
+# V2.2 Git delivery / hosted source verification - 2026-12-08
+
+**STOP AT V2.2 EXTERNAL REVIEW GATE.** Owner-approved source commit
+`89e71bd1ef5f5b8b47a43c1b1f5f0952951738a8` is pushed to [feature/v2.2-administration](https://github.com/ngotuna23a/AiTicketManager/tree/feature/v2.2-administration).
+Exact29-file diff vs baseline `a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25`
+verified; GitHub noreply identity and staged raw/blob hashes PASS. Main and
+annotated/peeled tags v1.0.0/v2.0.0/v2.1.0 unchanged; local source HEAD equals
+remote. Source/tests/dependencies/migrations frozen. Owner template excluded,
+unread and metadata preserved; real .env/Owner DB untouched; no Live requests.
+
+[Hosted source CI PASS](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48059444825): **366 backend +44 frontend tests**, **94.68%**
+combined coverage, Ruff/secret scan/TypeScript/build PASS. Backend66.53s; local
+baseline-retention/last-admin/RBAC/revocation/reactivation/assignment/migration
+regressions are included in the full hosted suite. Existing workflow dispatched
+with Mock/fakes, contents:read, no provider secrets/context or Live call.
+Two independent review rounds PASS; no open P0/P1/P2. Browser UI, Live, fresh
+advisory audit and production remain NOT VERIFIED; no sandbox investigation.
+
+Only approved documentation is updated after this source receipt. Final docs
+HEAD must pass offline hosted CI too; its exact SHA/run and synchronization
+receipt are supplied in the Owner handoff after publication (no self-referential
+SHA in committed files).29-file union remains fixed. Only preexisting private
+.env.example change may remain in the worktree. No merge/tag/release/deploy or
+new implementation. See [review](V2_2_REVIEW_REPORT.md) and
+[evidence](V2_2_TEST_EVIDENCE.json) for the full29-file list and measured gaps.
+
+---
+## Historical local checkpoints (superseded publication status)
+
 # V2.2 Git delivery approval checkpoint - 2026-12-08
 
 Owner approved the exact29-file union for feature/v2.2-administration. Reviewed

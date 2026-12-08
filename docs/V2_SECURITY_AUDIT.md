@@ -1,3 +1,21 @@
+# V2.2 hosted Git delivery verification
+
+Source `89e71bd1ef5f5b8b47a43c1b1f5f0952951738a8` passed [offline hosted CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48059444825):366 backend tests66.53s,
+44 frontend tests,94.68% combined coverage; Ruff, secret scan, TypeScript and
+build PASS. All account authorization/last-admin concurrency/revocation/
+reactivation/assignment and existing migration regressions run in that suite.
+No source, schema, dependency or provider-policy change in publication. Source
+hashes and exact29-file diff verified; private Owner template excluded/unread,
+.env untracked/ignored, no sensitive artifact committed. Live requests0.
+
+Final documentation HEAD receives separate offline CI verification in the Owner
+handoff. Browser UI, fresh advisory audit, Live and production NOT VERIFIED.
+Historical local and earlier release results below remain labeled snapshots.
+Gate: **V2.2 EXTERNAL REVIEW GATE**; no merge/tag/release/deploy.
+
+---
+## Historical verification checkpoints
+
 # V2.2 offline security review - 2026-12-08
 
 PASS within tested local scope; no open P0/P1/P2 after two independent rounds.
