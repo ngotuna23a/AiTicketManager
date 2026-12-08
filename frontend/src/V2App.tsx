@@ -4,6 +4,7 @@ import { ToastProvider } from './components/layout/Toast';
 import { AuthPage } from './features/auth/AuthPage';
 import { AuthProvider, useAuth } from './features/auth/AuthContext';
 import { DashboardPage } from './pages/DashboardPage';
+import { AccountsPage } from './pages/AccountsPage';
 import { TicketDetailPage } from './pages/TicketDetailPage';
 import { TicketListPage } from './pages/TicketListPage';
 import { canonicalId } from './services/authSession';
@@ -31,7 +32,7 @@ function Workspace() {
   if (!auth.ready) return <main className="auth-page"><p role="status">Restoring your session…</p></main>;
   if (!auth.user) return <AuthPage />;
   const customer = auth.user.role === 'CUSTOMER';
-  const crossRole = (customer && path.startsWith('/staff')) || (!customer && path.startsWith('/customer'));
+  const crossRole = (customer && path.startsWith('/staff')) || (!customer && path.startsWith('/customer')) || (path.startsWith('/admin') && auth.user.role !== 'ADMIN');
   const match = /^\/(customer|staff)\/tickets\/([0-9]+)$/.exec(path);
   let id: string | undefined;
   try { if (match) id = canonicalId(match[2]); } catch { /* Invalid identifiers render not found without an API call. */ }
@@ -39,6 +40,8 @@ function Workspace() {
     : path === landing ? <TicketListPage />
     : customer && path === '/customer/tickets/new' ? <TicketListPage initialCreate />
     : !customer && path === '/staff/dashboard' ? <DashboardPage />
+    : auth.user.role === 'ADMIN' && path === '/admin' ? <DashboardPage />
+    : auth.user.role === 'ADMIN' && path === '/admin/accounts' ? <AccountsPage />
     : id ? <TicketDetailPage id={id} />
     : <><h1>Page not found</h1><a href={landing}>Go to tickets</a></>;
   return <Layout user={auth.user} onLogout={() => void logout()} logoutBusy={logoutBusy}>{error && <p className="error" role="alert">{error}</p>}{content}</Layout>;

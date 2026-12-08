@@ -1,3 +1,30 @@
+# V2.2 current IA / screen overlay
+
+```text
+ADMIN navigation:
+  /admin -> existing DashboardPage
+  /staff/tickets and /staff/tickets/:id -> existing Ticket pages
+  /admin/accounts -> AccountManagement (one new screen)
+CUSTOMER/STAFF entering /admin* -> Access denied; backend ADMIN-only independently
+```
+
+AccountManagement reuses layout/cards/filters/table/toasts: search by name/email,
+role and active-state filters, stable paginated list (25 rows), create STAFF form
+and per-row role/active Save changes. Every write carries expected_version.
+Unchanged rows cannot save; in-flight controls disabled; conflicts require manual
+reload. Loading, empty, safe error/retry and success feedback provided. Account
+names/email render as React plain text with labeled controls and scrollable table.
+Creation requires an explicit hidden15-128 character password; never persisted in
+browser storage or returned by API. Successful creation clears password state.
+Effective self changes clear session and require explicit login; final-admin
+protection is server-side with a safe conflict message. No Account delete/reset,
+new dashboard, HR screen, Live control or additional functional roadmap.
+Browser/responsive/keyboard interaction is NOT VERIFIED in this session because
+the existing Windows sandbox helper blocks automation; no sandbox fix attempted.
+
+---
+## Historical version design
+
 # V2.1 current screen overlay
 
 No new portal/routes. TicketList adds assigned staff and All/My tickets/Unassigned

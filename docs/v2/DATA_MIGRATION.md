@@ -1,3 +1,38 @@
+# V2.2 schema reuse / no migration
+
+Revision remains **v2_0002**; historical0001/0002 migrations are unchanged.
+Existing users columns id/email_normalized/display_name/password_hash/role/
+is_active/version/created_at/updated_at already support account management.
+Existing auth_sessions.revoked_at handles complete session revocation. No DDL,
+Owner database migration, row deletion or new table/index is required.
+
+```mermaid
+erDiagram
+  USERS ||--o{ AUTH_SESSIONS : authenticates
+  AUTH_SESSIONS ||--o{ REFRESH_TOKENS : rotates
+  USERS ||--o{ TICKETS : owns
+  USERS o|--o{ TICKETS : assigned_reference
+  USERS ||--o{ TICKET_MESSAGES : immutable_sender
+  TICKETS ||--o{ TICKET_MESSAGES : contains
+  USERS {
+    integer id PK
+    string role
+    boolean is_active
+    integer version
+    string password_hash
+  }
+```
+
+Account update and session revocation commit/rollback together. Removing STAFF
+eligibility does not erase assignment/history; ADMIN may reassign. Reactivation
+does not resurrect sessions. Existing SQLite files need no schema upgrade from
+v2.1. Any operational use of Owner data remains outside this synthetic-only task.
+Application rollback to v2.1 uses the same schema; prior revoked sessions stay
+revoked. Existing fresh/upgrade and DDL rollback regression tests remain required.
+
+---
+## Historical version design
+
 # V2.1 ERD / synthetic-only migration overlay
 
 Revision v2_0002 adds nullable tickets.assignee_id -> users.id, index

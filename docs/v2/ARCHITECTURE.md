@@ -1,3 +1,31 @@
+# V2.2 implemented administration overlay
+
+Current scope now includes the final Portfolio core modules. C4 Context and
+Container boundaries/stack stay unchanged; ADMIN additionally manages accounts.
+No migration or new dependency. The existing dashboard and ticket pages are
+reused, not duplicated. New internal component edges:
+
+```mermaid
+flowchart LR
+  Admin[ADMIN /admin and /admin/accounts] --> UI[AccountsPage / AccountRow]
+  UI --> C[Account controller]
+  C --> S[Existing AuthService]
+  S --> R[Existing AuthRepository]
+  R --> DB[(Existing users / auth_sessions)]
+  Admin --> D[Existing Dashboard and Ticket pages]
+```
+
+Controller validates HTTP/DTO; AuthService owns ADMIN authorization, last-admin
+and session policies; repository owns filtered SELECT/count and CAS/session SQL.
+BEGIN IMMEDIATE serializes account and ticket writes across SQLite connections.
+The existing users(role,is_active) index supports role/state filtering; search
+uses escaped substring matching and may scan users (accepted small MVP scale).
+Pagination max100 and stable id ordering; no cache/framework/background worker.
+Historical descriptions of deferred account management below are superseded.
+
+---
+## Historical version design
+
 # V2.1 implemented component overlay
 
 Baseline v2.0.0/3-tier/stack retained. Ticket controller now exposes4 additive

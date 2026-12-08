@@ -1,3 +1,50 @@
+# V2.2 account class / sequence overlay
+
+```mermaid
+classDiagram
+  AccountController --> AuthService
+  AuthService --> AuthRepository
+  AuthRepository --> User
+  AuthRepository --> AuthSession
+  class AuthService {
+    require_admin(actor)
+    accounts(actor, filters)
+    create_staff(actor, Register)
+    update_account(actor, id, AccountPatch)
+  }
+  class AuthRepository {
+    accounts(filters)
+    active_admin_count()
+    update_account(id, version, changes, stamp, epoch)
+  }
+```
+
+```mermaid
+sequenceDiagram
+  participant UI as Accounts screen
+  participant C as AccountController
+  participant S as AuthService
+  participant DB as AuthRepository / SQLite
+  UI->>C: PATCH canonical ID + role/active + expected_version
+  C->>S: Validated DTO and authenticated actor
+  S->>DB: BEGIN IMMEDIATE; recheck ADMIN/session
+  S->>DB: Read target/version; count active ADMIN if removal
+  alt Allowed effective change
+    S->>DB: CAS user/version and revoke all target sessions
+    S->>DB: COMMIT together
+    C-->>UI: UserRead without secrets
+    Note over UI: Self change clears session; explicit login required
+  else Stale / final-admin / denied
+    S->>DB: ROLLBACK
+    C-->>UI: Safe401/403/404/409
+  end
+```
+No-op returns unchanged version without revocation. Creation reuses explicit
+Argon2id hashing outside lock, then rechecks ADMIN under lock and inserts STAFF.
+
+---
+## Historical version design
+
 # V2.1 implemented workflow sequences
 
 TicketService adds assign/messages/send_message/require_manager; TicketRepository

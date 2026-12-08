@@ -1,3 +1,24 @@
+# V2.2 accepted requirements overlay
+
+ADM-01 is now implemented (final core scope): ADMIN-only account list/search/
+role-active filters/pagination, create STAFF with explicit password, strict
+versioned role/state changes, concurrency-safe last-active-ADMIN preservation and
+all-session revocation on effective change. No-op does not revoke/increment;
+reactivation never restores revoked sessions. No schema/dependency change,
+hard-delete/default password/password reset. ADM-02 reuses existing dashboard;
+Ticket screens and ADM-03 deletion behavior remain. All prior AUTH/CUS/STF/AI/BUD
+requirements and regression cases retained. No future functional version proposed.
+
+INVEST: ADM-01 is split into small independently testable list, create, role/state,
+last-admin and revocation stories; each delivers bounded ADMIN workflow value
+using existing auth/schema. Acceptance: non-admin403/unauthenticated401; invalid
+DTO422; duplicate409; stale409; last-admin409 under race; immediate old access/
+refresh401; only explicit new login restores reactivated access; history unchanged.
+Evidence maps directly to tests/v2/test_accounts.py and frontend/accounts.test.mjs.
+
+---
+## Historical requirements and accepted core stories
+
 # V2.1 implemented INVEST acceptance overlay -2026-12-08
 
 Owner approval activates only Conversation and Assignment. All existing auth,
@@ -74,7 +95,7 @@ All acceptance cases also require no secrets/credentials in DTOs or logs.
 | STF-02 / S / STF-01 | Staff claims an unassigned request | Two concurrent claims with same version yield one success and one 409; staff can only claim self; admin can assign active STAFF or unassign; stale version 409 | Transaction race / RBAC |
 | STF-03 / S / STF-02 | Assigned staff replies and updates status | Assigned staff/admin can reply and move OPEN ↔ IN_PROGRESS ↔ RESOLVED including no-op; customers cannot mutate workflow; unassigned/other staff cannot mutate; 409 stale version | Workflow policy matrix |
 | STF-04 / S / STF-02 | Human corrects AI labels | Assigned staff/admin patch category/priority with expected version; source/time still identify original AI summary; title/description change by admin invalidates old summary/source/time | Provenance/regression tests |
-| ADM-01 / S / AUTH-04 | Admin manages accounts/staff | Admin lists/creates accounts, changes role/active state; registration never grants STAFF/ADMIN; deactivate revokes sessions; no hard delete; last active ADMIN cannot be removed/demoted | Admin/last-admin concurrency tests |
+| ADM-01 / S / AUTH-04 | Admin manages accounts/staff | Admin lists accounts/creates STAFF, changes role/active state; registration never grants STAFF/ADMIN; deactivate revokes sessions; no hard delete; last active ADMIN cannot be removed/demoted | Admin/last-admin concurrency tests |
 | ADM-02 / S / ADM-01 | Admin sees overall support KPIs | Total/open/in-progress/resolved, resolution rate and high-priority count agree with scoped DB snapshot; zero total gives 0%; charts by category/priority/status | Aggregate fixture tests/UI |
 | ADM-03 / S / CUS-01 | Admin removes a synthetic/demo ticket | Explicit confirmation and version required; admin only; messages cascade, budget records remain with nullable ticket reference; no reuse of deleted highest ID | Delete/ledger persistence tests |
 | AI-01 / S / STF-04 | Staff explicitly classifies a ticket in Mock mode | Returns category, priority, summary plus source/time; never changes status; EN/VI and all priorities supported; no external call; existing frozen datasets retained | Existing rules/eval + v2 integration |
@@ -99,7 +120,7 @@ creation; staff may correct these labels later.
 | AUTH-* | Login/Register/Access denied | `/auth/*` | User, AuthSession, RefreshToken, AuthService |
 | CUS-* | Customer list/new/detail | `/tickets`, `/tickets/{id}/messages` | Ticket.owner_id, TicketMessage, TicketService |
 | STF-* | Queue/detail | ticket patch, assignment, classify, messages | Ticket.version/assignee_id, AssignmentService |
-| ADM-* | Admin accounts/dashboard | `/admin/users*`, `/dashboard/stats`, ticket delete | UserService, DashboardService |
+| ADM-* | Admin accounts/dashboard | `/admin/users*`, `/dashboard/stats`, ticket delete | AuthService, AuthRepository, TicketService |
 | AI-*,BUD-* | Detail AI panel | `/tickets/{id}/classify` | Classifier, ClassificationService, BudgetGuard, AiOperation |
 | NFR-* | All | All | migration fixtures, contracts, CI |
 

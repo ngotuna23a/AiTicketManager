@@ -1,4 +1,4 @@
-"""Isolated v2.1 support metadata; no account-management API."""
+"""Isolated support metadata; v2.2 account management reuses the existing schema."""
 from datetime import datetime
 
 from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Index, String, Text, UniqueConstraint

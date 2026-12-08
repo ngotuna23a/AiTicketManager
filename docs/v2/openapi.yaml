@@ -1,10 +1,8 @@
 openapi: 3.0.3
 info:
   title: AI Customer Support System
-  version: 2.1.0
-  description: 'Secured v2.1 core workflow: customer-owned plain-text conversation,
-    assigned-STAFF processing and ADMIN assignment. Mock default; paid grants remain
-    separately gated. No Admin Portal/account management.'
+  version: 2.2.0
+  description: 'Secured v2.2: ADMIN account management, conversation and assignment. Mock default; Live separately gated.'
 servers:
 - url: /api/v2
   description: Future v2 composition root; no deployment performed
@@ -723,8 +721,177 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/MessageCreate'
+  /admin/users:
+    get:
+      operationId: listAccounts
+      summary: 'ADMIN only: search/filter/paginate accounts'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountPage'
+        '401': &admin001
+          $ref: '#/components/responses/SafeError'
+        '403': &admin002
+          $ref: '#/components/responses/SafeError'
+        '404': &admin003
+          $ref: '#/components/responses/SafeError'
+        '409': &admin004
+          $ref: '#/components/responses/SafeError'
+        '413': &admin005
+          $ref: '#/components/responses/SafeError'
+        '415': &admin006
+          $ref: '#/components/responses/SafeError'
+        '422': &admin007
+          $ref: '#/components/responses/SafeError'
+        '503': &admin008
+          $ref: '#/components/responses/SafeError'
+      parameters:
+      - name: search
+        in: query
+        schema:
+          type: string
+          maxLength: 200
+          pattern: "^[^\\x00]*$"
+          default: ''
+      - name: role
+        in: query
+        schema:
+          type: string
+          enum:
+          - CUSTOMER
+          - STAFF
+          - ADMIN
+      - name: active
+        in: query
+        schema:
+          type: string
+          enum:
+          - 'true'
+          - 'false'
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+          default: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+    post:
+      operationId: createStaff
+      summary: 'ADMIN only: create active STAFF with an explicit password'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401': *admin001
+        '403': *admin002
+        '404': *admin003
+        '409': *admin004
+        '413': *admin005
+        '415': *admin006
+        '422': *admin007
+        '503': *admin008
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+  /admin/users/{id}:
+    patch:
+      operationId: updateAccount
+      summary: 'ADMIN only: atomic role/active update; preserve final active ADMIN and
+        revoke all sessions'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401': *admin001
+        '403': *admin002
+        '404': *admin003
+        '409': *admin004
+        '413': *admin005
+        '415': *admin006
+        '422': *admin007
+        '503': *admin008
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountPatch'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
 components:
   schemas:
+    AccountPage:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - total
+      - page
+      - page_size
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        total:
+          type: integer
+          minimum: 0
+        page:
+          type: integer
+          minimum: 1
+        page_size:
+          type: integer
+          minimum: 1
+          maximum: 100
+    AccountPatch:
+      type: object
+      additionalProperties: false
+      required:
+      - expected_version
+      anyOf:
+      - required:
+        - role
+      - required:
+        - is_active
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        role:
+          type: string
+          enum:
+          - CUSTOMER
+          - STAFF
+          - ADMIN
+        is_active:
+          type: boolean
+      description: Non-null changed field required. No-op returns the same version without
+        revocation. Effective changes increment version and revoke every target session.
+        Reactivation cannot restore old sessions.
     Id:
       type: string
       pattern: ^[1-9][0-9]{0,18}$

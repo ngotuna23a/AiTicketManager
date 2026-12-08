@@ -1,3 +1,38 @@
+# V2.2 current administration policy
+
+| Operation | CUSTOMER | STAFF | ADMIN |
+|---|---|---|---|
+| List/search/filter accounts |403|403| Yes, bounded pages |
+| Create account over admin API |403|403| Active STAFF only; explicit password |
+| Change role / active state |403|403| expected_version and final-admin guard |
+| Delete user / reset password | No endpoint | No endpoint | No endpoint |
+| Issue paid grant through UI | No | No | No |
+
+All admin mutations recheck the current actor inside BEGIN IMMEDIATE. Under the
+same lock: read target/version, count active ADMINs before removing an active
+ADMIN, CAS update, increment safe version and revoke all unrevoked target
+AuthSessions. Concurrent demotion/deactivation cannot remove the final active
+ADMIN. Stale409; final-admin409; invalid/null/extra DTO422; missing404.
+No-op returns unchanged version, does not revoke. Reactivation never unrevokes;
+old access and refresh remain401. Explicit login required after effective changes,
+including self changes. Cross-tab/refresh identity protections remain intact.
+
+Public registration remains CUSTOMER-only. Admin creation reuses Argon2id and
+strict Register DTO, forces STAFF and creates no session. No default password,
+password/hash/token response, password edit or hard-delete API. Role/active
+changes preserve owner/assignee/message/ledger FKs. Inactive users fail auth;
+non-STAFF assignees cannot act as assigned STAFF after new login. Only active
+STAFF is selectable for reassignment; ADMIN can reassign/unassign preserved
+references. Frontend guards are supplementary to server authorization.
+
+Tests use only synthetic identities/databases and fake transports. No Live key,
+Owner configuration/database or paid request is read/modified. Browser smoke and
+production security remain NOT VERIFIED; existing historical evidence is labeled.
+The policies below remain historical where their earlier version scope differs.
+
+---
+## Historical version design
+
 # V2.1 effective authorization overlay
 
 | Operation | CUSTOMER | STAFF | ADMIN |

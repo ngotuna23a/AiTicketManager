@@ -1,3 +1,85 @@
+# V2.2 Git delivery approval checkpoint - 2026-12-08
+
+Owner approved the exact29-file union for feature/v2.2-administration. Reviewed
+baseline a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25 and all prior file hashes
+match; verified GitHub noreply identity. Source/tests frozen; migrations and
+dependencies unchanged. Owner template excluded/unread and metadata preserved.
+No Live/key/Owner DB operations. Main/v1.0.0/v2.0.0/v2.1.0 refs protected.
+
+Local366 backend +44 frontend,94.68% coverage and two-round review PASS. Whitelist,
+staged diff, secret/path and blob hashes must pass before each commit. Normal
+feature push only; offline existing workflow_dispatch is needed because push
+filter excludes feature/**. Hosted verification is pending, not yet claimed.
+After exact-HEAD CI PASS, record delivery receipt here and in review evidence.
+Stop on mismatch/conflict/CI FAIL/security finding. No merge/tag/release/deploy.
+Target gate: **V2.2 EXTERNAL REVIEW GATE**.
+
+---
+## Historical local implementation checkpoints
+
+# V2.2 FINAL REVIEW GATE - 2026-12-08
+
+**STOP AT V2.2 FINAL REVIEW GATE.** Final core scope implemented locally on
+`feature/v2.2-administration`; baseline/unchanged HEAD:
+`a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25` (main and v2.1.0 verified).
+
+Admin Portal reuses Dashboard/Tickets; one Account Management screen lists/
+searches/filters accounts, creates STAFF and changes role/active state. Backend
+ADMIN-only, strict DTO/canonical IDs, Argon2id, atomic version/last-active-ADMIN
+guard and all-session revocation; no session resurrection on reactivation.
+Ticket/message/assignee/ledger references preserved. No schema/dependency change.
+
+**366 backend +44 frontend =410 tests PASS;94.68% combined coverage**
+(statements1904/1975;arcs339/394), up from94.40%. All314 backend baseline IDs and36
+frontend tests retained.52+8 new cases. Ruff, TypeScript, build, pip compatibility,
+OpenAPI3.0.3/19-operation alignment and known-pattern secret/path scan PASS.
+Fresh/upgrade synthetic migration/rollback/RBAC/ownership regressions retained.
+Two independent review rounds PASS, no open P0/P1/P2. Initial local test harness/
+YAML failures fixed and disclosed; final full run116.68s PASS.
+
+[Review +29-file list](V2_2_REVIEW_REPORT.md), [test evidence / hashes / coverage
+gaps](V2_2_TEST_EVIDENCE.json), [security audit](V2_SECURITY_AUDIT.md).
+Browser UI NOT VERIFIED (historical sandbox blocker; no new attempt), hosted v2.2
+CI/clean clone, fresh dependency advisory audit, Live and production NOT VERIFIED.
+Screenshots remain historical; actual JSX tests are not browser E2E.
+
+Owner .env not read/modified; Owner .env.example contents not read/diffed/hashed/
+modified and metadata preserved; Owner DB untouched. Existing migration/lockfiles
+unchanged. No dependency install, Live/key/grant, server stop, staging/commit/
+push/merge/tag/release. Working tree intentionally contains29 in-scope paths plus
+the preexisting Owner template change. No further functional version proposed.
+Await Owner review; do not publish or start new implementation automatically.
+
+---
+## Historical phase checkpoints
+
+# V2.2 Implementation / Testing checkpoint - 2026-12-08
+
+Baseline314 backend +36 frontend PASS. Implemented ADMIN-only account APIs and
+one Accounts screen; reused dashboard/tickets, AuthService/Argon2id and existing
+schema. Atomic version/last-admin guard and all-session revocation implemented;
+reactivation preserves revoked sessions and ticket/message references.
+Frontend44 tests, TypeScript and build PASS. Focused backend/security tests and
+Independent Review round1 in progress. No migration or dependency changes.
+Owner configuration preserved; no Live/key access or Git publication.
+Target: **V2.2 FINAL REVIEW GATE**. Final verification evidence pending.
+
+---
+# V2.2 Research / Minimal Design - 2026-12-08
+
+Baseline main/tag v2.1.0 verified locally and remotely:
+`a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25`.
+Branch `feature/v2.2-administration`; Owner template preserved (metadata only).
+GO WITH CONDITIONS: existing users schema supports this scope without migration.
+Design: [V2_2_REVIEW_REPORT.md](V2_2_REVIEW_REPORT.md). Implement ADMIN-only
+account list/create STAFF/role/activation with atomic version/last-admin guard
+and all-session revocation. Reuse dashboard/ticket UI, no new dependencies.
+Baseline regression running. No Git publication, Live or Owner DB/config access.
+Target gate: **V2.2 FINAL REVIEW GATE**.
+
+---
+## Historical checkpoints
+
 # V2.1.0 release package checkpoint -2026-12-08
 
 **Final stop: V2.1 RELEASE COMPLETED - OWNER REVIEW GATE.** Owner approved
