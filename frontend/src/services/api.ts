@@ -1,7 +1,9 @@
 import type { Mode, Stats, Ticket, TicketCreate, TicketPage, TicketPatch } from '../types/ticket';
 import { parseTicketJSON, ticketId } from './ticketId';
+import { canonicalId } from './authSession';
+import { apiBase, isV2, session } from './session';
 
-const base = (import.meta as ImportMeta & { env: Record<string, string> }).env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+const base = apiBase;
 
 export class ApiError extends Error {
   constructor(message: string, public status?: number) { super(message); }
@@ -34,10 +36,31 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return (await requestResponse<T>(path, options)).data;
 }
 
+function record(data: Ticket): Ticket {
+  canonicalId(data.id); canonicalId(data.owner_id);
+  if (!Number.isSafeInteger(data.version) || data.version! < 1) throw new ApiError('Invalid ticket version received.', 502);
+  return data;
+}
+function version(value?: number) {
+  if (!Number.isSafeInteger(value) || value! < 1) throw new ApiError('Reload the ticket before making changes.', 409);
+  return value;
+}
+function scopedQuery(query: string) {
+  const values = new URLSearchParams(query);
+  if (values.has('q')) { values.set('search', values.get('q')!); values.delete('q'); }
+  return values.toString();
+}
+interface V2Page { items: Ticket[]; total: number; page: number; page_size: number }
+const v2 = <T,>(path: string, options?: RequestInit) => session.request<T>('/api/v2' + path, options);
+
 export const api = {
-  stats: (signal?: AbortSignal) => request<Stats>('/dashboard/stats', { signal }),
-  list: (query = '') => request<Ticket[]>(`/tickets${query}`),
+  stats: (signal?: AbortSignal) => isV2 ? v2<Stats>('/dashboard/stats', { signal }) : request<Stats>('/dashboard/stats', { signal }),
+  list: async (query = '') => isV2 ? (await v2<V2Page>(`/tickets?${scopedQuery(query)}`)).items.map(record) : request<Ticket[]>(`/tickets${query}`),
   browse: async (query: string, signal?: AbortSignal): Promise<TicketPage> => {
+    if (isV2) {
+      const data = await v2<V2Page>(`/tickets?${scopedQuery(query)}`, { signal });
+      return { tickets: data.items.map(record), total: data.total, page: data.page, pageSize: data.page_size };
+    }
     const { data, response } = await requestResponse<Ticket[]>(`/tickets?${query}`, { signal });
     const headers = ['X-Total-Count', 'X-Page', 'X-Page-Size'].map(name => response.headers.get(name));
     if (headers.some(value => value === null)) throw new ApiError('Pagination metadata unavailable. Restart the backend with the latest code.');
@@ -45,14 +68,14 @@ export const api = {
     if (![total, page, pageSize].every(Number.isSafeInteger) || total < 0 || page < 1 || pageSize < 1) throw new ApiError('Invalid pagination metadata. Please retry.');
     return { tickets: data, total, page, pageSize };
   },
-  get: (id: string, signal?: AbortSignal) => request<Ticket>(`/tickets/${ticketId(id)}`, { signal }),
-  create: (data: TicketCreate) => request<Ticket>('/tickets', { method: 'POST', body: JSON.stringify(data) }),
-  update: (id: string, data: TicketPatch) => request<Ticket>(`/tickets/${ticketId(id)}`, { method: 'PATCH', body: JSON.stringify(data) }),
-  remove: (id: string) => request<void>(`/tickets/${ticketId(id)}`, { method: 'DELETE' }),
-  classify: (id: string) => request<Ticket>(`/tickets/${ticketId(id)}/classify`, { method: 'POST' }),
+  get: async (id: string, signal?: AbortSignal) => isV2 ? record(await v2<Ticket>(`/tickets/${canonicalId(id)}`, { signal })) : request<Ticket>(`/tickets/${ticketId(id)}`, { signal }),
+  create: async (data: TicketCreate) => isV2 ? record(await v2<Ticket>('/tickets', { method: 'POST', body: JSON.stringify(data) })) : request<Ticket>('/tickets', { method: 'POST', body: JSON.stringify(data) }),
+  update: async (id: string, data: TicketPatch, expectedVersion?: number) => isV2 ? record(await v2<Ticket>(`/tickets/${canonicalId(id)}`, { method: 'PATCH', body: JSON.stringify({ ...data, expected_version: version(expectedVersion) }) })) : request<Ticket>(`/tickets/${ticketId(id)}`, { method: 'PATCH', body: JSON.stringify(data) }),
+  remove: (id: string, expectedVersion?: number) => isV2 ? v2<void>(`/tickets/${canonicalId(id)}?expected_version=${version(expectedVersion)}`, { method: 'DELETE' }) : request<void>(`/tickets/${ticketId(id)}`, { method: 'DELETE' }),
+  classify: async (id: string, expectedVersion?: number) => isV2 ? record(await v2<Ticket>(`/tickets/${canonicalId(id)}/classify`, { method: 'POST', headers: { 'Idempotency-Key': crypto.randomUUID() }, body: JSON.stringify({ expected_version: version(expectedVersion) }) })) : request<Ticket>(`/tickets/${ticketId(id)}/classify`, { method: 'POST' }),
   mode: async (signal?: AbortSignal): Promise<Mode> => {
     const spec = await request<{ 'x-ai-mode': string }>('/openapi.json', { signal });
-    return spec['x-ai-mode'] === 'MOCK' || spec['x-ai-mode'] === 'GEMINI' ? spec['x-ai-mode'] : 'UNAVAILABLE';
+    return ['MOCK', 'GEMINI', 'CLAUDE'].includes(spec['x-ai-mode']) ? spec['x-ai-mode'] as Mode : 'UNAVAILABLE';
   },
 };
 export const message = (error: unknown) => error instanceof Error ? error.message : 'Request failed. Please retry.';
