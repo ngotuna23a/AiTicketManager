@@ -1,0 +1,130 @@
+# Claude Live Verification Plan — NOT AUTHORIZED / NOT EXECUTED
+
+Preparation checkpoint2026-12-08: proposed budget is exactly **one** provider
+request, not permission to execute. Reviewed source is the local frozen v2 tree;
+the remapped v1 baseline is26d650634441e91869551ad0a3845cab8bf63f91 (historical
+8d938195124659a2d8973aa86c96fce7abdf4925 has identical tree). After future Git
+publication, bind execution to the exact externally reviewed v2 feature SHA,
+not just this v1 baseline. [Review packet](V2_FINAL_REVIEW_PACKET.md) records
+source hashes, test evidence and security-critical gaps.
+
+## Preparation completed without execution
+
+Official model/structured-output/pricing documentation was rechecked on2026-12-08:
+[model ID](https://platform.claude.com/docs/en/models/haiku-5-5/overview),
+[output configuration](https://platform.claude.com/docs/en/build-with-claude/structured-outputs),
+[pricing](https://platform.claude.com/docs/en/about-claude/pricing). The model ID
+is claude-haiku-5-5. The static ledger uses conservative0.50/2.50 USD per MTok;
+the pricing page distinguishes short/long-prompt tiers. This documentary check
+does not verify account entitlement, actual schema acceptance, invoice cost or
+the app's token-bound assumption. Recheck all of those before granting Live.
+
+Owner reported an existing key/config in backend/.env. Presence/value was not
+inspected here. Future separately approved backend launch runtime may privately
+resolve only the needed CLAUDE_API_KEY and allowed model setting from that existing
+configuration. V2Settings itself intentionally does not load dotenv. Do not pass
+the key through CLI text, print shell env, dump all settings, copy env files or
+ask Owner to reenter/send it. An isolated launch wrapper must keep any secret
+loading in the backend process boundary; no browser/frontend/log/report access.
+Other CLAUDE_* variables cannot override fixed model/request/cost gates silently.
+
+Before dispatch, verify in the synthetic DB: request_limit=1, consumed=0, grant
+unexpired/nonrevoked, provider=CLAUDE, model exact, rates_verified/bounds_verified,
+reservation>=50,000 microUSD, cost_limit=50,000 microUSD ($0.05) unless separately
+approved otherwise, account enabled and spent+reserved+reservation<=usable.
+Then assert the runtime approval and that same grant ID. No paid preflight:
+no /models, /count_tokens, warmup, evaluation dataset or second request. The
+application's retry0/fixed-endpoint hook and budget tests are offline evidence;
+the still-uncovered second-send/cache/invalid-key branches are not claimed PASS.
+Any additional preflight must use fake transport only and stop if a gate fails.
+
+Safe future evidence fields: reviewed SHA, source/mode, grant request count,
+one application intent/physical-send count, safe HTTP status/error class,
+input_tokens/output_tokens, reserved/actual estimated microUSD, ledger state,
+synthetic ticket category/priority/summary/source/time/status/version and cleanup.
+No authorization/cookie/token/key/header/raw provider body capture. When trusted
+usage I/O is present, ledger estimate is ceil((I+5*O)/2) microUSD, converted to USD
+by dividing by1,000,000. Report measured token counts and this conservative
+estimate separately from actual invoice charge (NOT VERIFIED). Never populate
+unknown usage/cost as zero or release a dispatched reservation on assumption.
+The30s configured SDK/HTTP timeout is not evidence of a hard total wall-clock
+deadline. Record observed elapsed time safely; timeout still ends this one-shot
+verification without a retry, probe, new key/grant or provider fallback.
+
+All preflight checks that would create a DB/grant, load a key or start a Live
+runtime remain pending separate Owner approval. **No Live request executed.**
+
+---
+## Detailed proposed procedure
+
+Current implementation uses Mock by default; all Claude evidence is synthetic
+MockTransport. Authentication, account/model access, billing bounds, Live output,
+latency, quality and full Live E2E are **NOT VERIFIED**. Gemini's earlier504 result
+remains unchanged and gives no Claude quota permission.
+
+## Required new Owner approval
+
+Propose exactly **1 synthetic Claude request**, exact `claude-haiku-5-5`, no retry,
+no fallback, output<=1024, finite30-second timeout, one new test DB/free ports,
+cleanup, and safe metadata only. Owner must explicitly approve that request and
+reconfirm current pricing/billable overhead/bounds before execution. Never use
+Sonnet/Opus. If pricing/bounds cannot be verified, keep Live disabled.
+
+The existing private backend/.env contains Owner configuration; **do not request
+the key again, cat/print/hash/copy/rewrite the file or pass key values in CLI**.
+Only after separate Live approval may backend runtime privately load it and use
+the guarded key resolver. Report missing/configured booleans or setting names,
+never values. SDK2.18 takes explicit API key and fixed HTTPS base; no credential
+discovery, debug HTTP logs or raw provider errors. Frontend uses envDir:false and
+only public VITE API origin/version; no inherited private provider/JWT settings.
+
+## Preparation after approval only
+
+1. Reverify exact reviewed source/branch and uncommitted whitelist, no application
+   or schema drift. Preserve Owner config/DB/servers. Pick new synthetic paths
+   and free API/UI/browser ports; no server termination except owned test processes.
+2. Bootstrap NEW test DB with prompted/generated temporary synthetic identities;
+   create one synthetic customer request via UI. Keep passwords/tokens private
+   in memory, not reports or command arguments. No real customer data.
+3. Revalidate official [model](https://platform.claude.com/docs/en/models/haiku-5-5/overview),
+   [structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+   and [pricing](https://platform.claude.com/docs/en/about-claude/pricing). Current
+   app's static conservative card uses0.50/2.50 USD per million input/output;
+   any incompatible pricing needs review, not an env override. Inspect all
+   billable units and verify the bounded-input/output assumption. `.env` budget
+   variables do not enforce spend; a vendor invoice cap is not guaranteed.
+4. Create a local Owner grant on that test DB only: requests1, cost cap50,000
+   microUSD ($0.05) or a separately approved larger conservative reservation,
+   expiry<=24h, explicit approval reference and verified rates/bounds. The global
+   app account cap stays<=5,000,000 microUSD with4,000,000 usable. Do not treat
+   this proposal as an already-created grant. No such Live grant was executed
+   against an Owner database during implementation.
+5. Select AI_MODE=claude, V2_LIVE_APPROVED=true and that grant ID only in the
+   isolated runtime after approval. Use the unchanged existing private key;
+   never send it to browser or enable HTTP tracing. Attempt count1 and SDK
+   retries0 are enforced in code; redirects/other endpoints blocked. Offline
+   fake preflight must first prove second-send denial without any real request.
+
+## Single request and acceptance
+
+STAFF signs in, opens that ticket and selects Classify **once**. No automatic
+retry if timeout/error. Record only app intent/physical-send counters, status,
+safe token usage/cost and synthetic ticket fields. A successful case must show:
+
+- Provider authentication accepted and valid structured category/priority/summary.
+- Source CLAUDE and UTC classified_at; status unchanged; version incremented.
+- API → SQLite → UI agree. Reload UI and restart only the test backend with the
+  same DB/JWT configuration; saved classification/session behavior persists.
+- Human category/priority edit works without another classification request;
+  source/summary provenance remains. Text edit by ADMIN clears stale summary.
+- Grant requests consumed<=1, no fallback, reserved/actual ledger agrees with
+  trusted usage; no secret in captures or artifacts. All owned servers stop.
+
+If failure: record safe status/class only and stop; authentication cannot be
+inferred from timeout. Dispatched or unknown billing stays reserved; no automatic
+refund/reconciliation/new grant or request. New approval is needed for any retry.
+Even a successful single case proves only limited E2E, not general Claude accuracy.
+No24-case evaluation or holdout run is authorized by a one-request approval.
+
+Deliver a separate Claude E2E report and sanitized evidence, then return to Owner
+review. No commit/push/migration/publication is implied. **Currently0 Live calls.**

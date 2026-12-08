@@ -1,4 +1,128 @@
-﻿# Desk — AI Ticket Management
+# AI Customer Support System — v2.0 local implementation
+
+Auth/RBAC and a Customer Portal extend the existing support workspace, retaining
+React/TypeScript/Vite, FastAPI, SQLAlchemy/SQLite and backend three-tier design.
+This working tree is **local/unpublished**, awaiting **V2.0 Final Implementation
+Review Gate**. Published v1.0.0 remains the accepted Offline MVP archived below.
+
+![Shared Staff dashboard, synthetic data](docs/screenshots/v2-staff-dashboard.png)
+
+- CUSTOMER registers, creates requests and tracks only their own tickets.
+- STAFF uses the shared queue, filters/pagination, workflow and explicit Mock/
+  human AI review. ADMIN uses the same UI, additionally editing text/deleting.
+  Backend ownership/authorization remain mandatory regardless of UI visibility.
+- Argon2id, short JWTs checked against DB sessions/current roles, rotating hashed
+  refresh tokens, CSRF/Origin checks and persisted login throttles. Browser access
+  tokens stay in memory, never localStorage/sessionStorage/URLs.
+- Haiku-only ClaudeClassifier with strict schema, timeout, one-attempt guard and
+  durable Owner grants/cost reservations/idempotency. **Mock default; no Live call
+  or real provider-key lookup during implementation.**
+- No Conversation, Assignment, Admin Portal or general Account Management in
+  v2.0. Initial privileged identities use prompted first-run setup; public signup
+  can never choose STAFF/ADMIN. Later features belong to v2.1/v2.2.
+
+## v2 local Quickstart — Mock, no provider key
+
+Use the approved local `feature/v2.0-customer-support` checkout. It is not pushed;
+a GitHub clone currently supplies v1, not these local changes. Python3.13 and
+Node24+ remain prerequisites. Install pinned dependencies locally, then bootstrap
+a **NEW** database:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
+Set-Location frontend
+npm ci
+Set-Location ..\backend
+..\.venv\Scripts\python.exe -m app.v2_bootstrap --database support-v2-demo.db
+```
+
+Choose initial ADMIN/STAFF email, display name and hidden password when prompted.
+No default account/password and no password CLI arguments. Existing files are
+refused: choose another NEW filename, never delete/reset an Owner/v1 DB.
+
+Backend terminal, from backend/:
+
+```powershell
+$env:V2_DATABASE_URL = 'sqlite:///./support-v2-demo.db'
+$env:V2_JWT_SECRET = (& ..\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))")
+$env:V2_COOKIE_SECURE = 'false'
+$env:FRONTEND_ORIGIN = 'http://127.0.0.1:5173'
+$env:AI_MODE = 'mock'
+$env:V2_LIVE_APPROVED = 'false'
+..\.venv\Scripts\python.exe -m uvicorn app.v2_main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+```
+
+Keep the same separate JWT signing secret and DB path across restarts. Do not
+print/commit it or reuse a provider key. Insecure cookies require explicit
+loopback HTTP development; deployment requires TLS/Secure cookies and approval.
+These commands do **not** load backend/.env. Owner's existing Claude configuration
+stays private for a separately approved Live runtime; no key reentry is needed.
+[Safe template](backend/v2.env.example); do not overwrite actual `.env` or the
+Owner-modified `.env.example`.
+
+Frontend terminal, from frontend/:
+
+```powershell
+$env:VITE_API_BASE_URL = 'http://127.0.0.1:8000'
+$env:VITE_APP_VERSION = 'v2'
+npm run dev
+```
+
+Use127.0.0.1 consistently. Register a CUSTOMER, create a synthetic request, sign
+out, then sign in with the prompted STAFF/ADMIN identity. If ports are occupied,
+leave existing servers alone; use free ports/new DB and matching origin settings.
+VITE_API_BASE_URL is an origin without `/api/v2`. Vite ignores env files and
+exposes only the two public configuration prefixes; no browser key-entry field.
+
+## v2 contract, verification and limits
+
+API `/api/v2`, [canonical OpenAPI3.0.3](docs/v2/openapi.yaml),12 operations;
+Swagger `/docs`, spec `/openapi.json`. String signed64 IDs; expected-version
+mutations. V2 never mounts auth-free v1 routes. Explicit VITE_APP_VERSION=v1 plus
+app.main:app retains the compatibility lane with a separate DB/process.
+
+```powershell
+.\.venv\Scripts\python.exe -m ruff check .
+Set-Location backend
+..\.venv\Scripts\python.exe -m coverage run --rcfile=../pyproject.toml -m pytest -q
+..\.venv\Scripts\python.exe -m coverage report --rcfile=../pyproject.toml --fail-under=80
+Set-Location ..\frontend
+npm test
+npm run typecheck
+npm run build
+```
+
+The119 original backend/5 frontend tests remain; additional auth/ownership/
+provider/budget tests use synthetic DBs/fake transports. Current implementation,
+test/security reports and handoff record actual results, missed branches and
+review fixes. No v2 hosted-CI or real Claude auth/accuracy claim before verification.
+
+Local result: **228 backend +14 frontend tests PASS**, Ruff/typecheck/build PASS;
+coverage combined93.00%, statements95.28%, branches80.94%. Actual Chrome smoke:
+16 v2 +16 legacy groups PASS, no JavaScript exceptions or Live requests.
+Independent review Round2 PASS after fixing two P2 findings.
+[Implementation report](docs/V2_IMPLEMENTATION_REPORT.md),
+[test evidence and uncovered branches](docs/V2_TEST_EVIDENCE.json),
+[security audit](docs/V2_SECURITY_AUDIT.md),
+[review/fixes](docs/V2_INDEPENDENT_REVIEW.md).
+
+Design: [scope](docs/v2/V2_0_SCOPE.md), [architecture](docs/v2/ARCHITECTURE.md),
+[ERD/migration](docs/v2/DATA_MIGRATION.md), [security](docs/v2/SECURITY_MODEL.md),
+[UML](docs/v2/UML.md), [UI/UX](docs/v2/UI_UX.md), [testing](docs/v2/TEST_STRATEGY.md).
+[Claude Live plan](docs/CLAUDE_LIVE_VERIFICATION_PLAN.md) requires new explicit
+Owner approval and bounded quota; it has not been executed. Gemini stays unchanged
+in v1; v2 Gemini admission fails closed pending billing verification. No paid
+fallback. Budget env variables are not enforcement or a vendor invoice guarantee.
+
+Single-node portfolio MVP; no production hosting, MFA/email verification/recovery
+or penetration-test claim. No Owner database migration/import has been performed.
+
+---
+## Archived v1.0.0 release reference — Desk / AI Ticket Management
+
+The following section documents the immutable published v1 tag, not this v2
+working tree. Clone that tag before following its single-user commands.
 
 A local, single-user portfolio MVP with three modules: Ticket Management, AI Classification and Dashboard. React + TypeScript + Vite, FastAPI, SQLAlchemy and SQLite. No authentication or production hosting is included.
 

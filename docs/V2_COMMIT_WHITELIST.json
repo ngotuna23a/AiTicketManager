@@ -1,0 +1,139 @@
+{
+  "status": "PROPOSED_ONLY_NOT_STAGED_OR_APPROVED_FOR_PUBLICATION",
+  "date": "2026-12-08",
+  "gate": "V2.0 Git Approval Gate",
+  "historical_baseline": "8d938195124659a2d8973aa86c96fce7abdf4925",
+  "current_equivalent_baseline": "26d650634441e91869551ad0a3845cab8bf63f91",
+  "branch": "feature/v2.0-customer-support",
+  "file_count": 80,
+  "commit_count": 3,
+  "groups": [
+    {
+      "order": 1,
+      "subject": "feat(backend): add v2 auth ownership and guarded Claude classification",
+      "files": [
+        "backend/app/controllers/v2_auth.py",
+        "backend/app/controllers/v2_dependencies.py",
+        "backend/app/controllers/v2_tickets.py",
+        "backend/app/models/v2_entities.py",
+        "backend/app/repositories/v2_auth.py",
+        "backend/app/repositories/v2_budget.py",
+        "backend/app/repositories/v2_tickets.py",
+        "backend/app/schemas/v2.py",
+        "backend/app/security/__init__.py",
+        "backend/app/security/auth.py",
+        "backend/app/security/http.py",
+        "backend/app/services/ai/claude.py",
+        "backend/app/services/v2/__init__.py",
+        "backend/app/services/v2/auth.py",
+        "backend/app/services/v2/bootstrap.py",
+        "backend/app/services/v2/budget.py",
+        "backend/app/services/v2/tickets.py",
+        "backend/app/v2_bootstrap.py",
+        "backend/app/v2_config.py",
+        "backend/app/v2_database.py",
+        "backend/app/v2_grant.py",
+        "backend/app/v2_main.py",
+        "backend/migrations/v2/env.py",
+        "backend/migrations/v2/versions/0001_initial.py",
+        "backend/requirements-dev.txt",
+        "backend/requirements-v2.lock.txt",
+        "backend/tests/v2/__init__.py",
+        "backend/tests/v2/conftest.py",
+        "backend/tests/v2/test_auth.py",
+        "backend/tests/v2/test_budget.py",
+        "backend/tests/v2/test_claude.py",
+        "backend/tests/v2/test_cli.py",
+        "backend/tests/v2/test_database.py",
+        "backend/tests/v2/test_tickets.py",
+        "backend/v2.env.example",
+        "docs/v2/openapi.yaml"
+      ]
+    },
+    {
+      "order": 2,
+      "subject": "feat(frontend): add customer portal and role-based support workspace",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/V2App.tsx",
+        "frontend/src/components/layout/Layout.tsx",
+        "frontend/src/components/tickets/TicketForm.tsx",
+        "frontend/src/features/auth/AuthContext.tsx",
+        "frontend/src/features/auth/AuthPage.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/TicketDetailPage.tsx",
+        "frontend/src/pages/TicketListPage.tsx",
+        "frontend/src/services/api.ts",
+        "frontend/src/services/authSession.ts",
+        "frontend/src/services/session.ts",
+        "frontend/src/styles/app.css",
+        "frontend/src/types/ticket.ts",
+        "frontend/src/vite-env.d.ts",
+        "frontend/tests/authSession.test.mjs",
+        "frontend/vite.config.ts"
+      ]
+    },
+    {
+      "order": 3,
+      "subject": "docs: prepare v2 external review design and verification packet",
+      "files": [
+        "README.md",
+        "docs/CLAUDE_LIVE_VERIFICATION_PLAN.md",
+        "docs/GIT_IDENTITY_MIGRATION.md",
+        "docs/HANDOFF.md",
+        "docs/PROGRESS.md",
+        "docs/TEST_REPORT.md",
+        "docs/V2_COMMIT_WHITELIST.json",
+        "docs/V2_FEASIBILITY_REPORT.md",
+        "docs/V2_FINAL_REVIEW_PACKET.md",
+        "docs/V2_IMPLEMENTATION_PLAN.md",
+        "docs/V2_IMPLEMENTATION_REPORT.md",
+        "docs/V2_INDEPENDENT_REVIEW.md",
+        "docs/V2_REVIEW_PREPARATION_EVIDENCE.json",
+        "docs/V2_SECURITY_AUDIT.md",
+        "docs/V2_TEST_EVIDENCE.json",
+        "docs/screenshots/v2-customer-tickets-mobile.png",
+        "docs/screenshots/v2-customer-tickets.png",
+        "docs/screenshots/v2-staff-dashboard.png",
+        "docs/screenshots/v2-ticket-review.png",
+        "docs/v2/ARCHITECTURE.md",
+        "docs/v2/DATA_MIGRATION.md",
+        "docs/v2/REQUIREMENTS.md",
+        "docs/v2/SECURITY_MODEL.md",
+        "docs/v2/TEST_STRATEGY.md",
+        "docs/v2/UI_UX.md",
+        "docs/v2/UML.md",
+        "docs/v2/V2_0_SCOPE.md"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "path": "backend/.env.example",
+      "reason": "Owner private local modification; contents not inspected"
+    },
+    {
+      "path": "backend/.env",
+      "reason": "ignored/untracked; not inspected or loaded"
+    },
+    {
+      "path": "artifacts/**",
+      "reason": "runtime databases/logs/profiles/bundles/local raw evidence, ignored"
+    },
+    {
+      "path": ".venv/**, frontend/node_modules/**, frontend/dist/**",
+      "reason": "generated dependencies/build artifacts, ignored"
+    }
+  ],
+  "identity": {
+    "name": "ngotuna23a",
+    "email": "235090213+ngotuna23a@users.noreply.github.com"
+  },
+  "publication": "Normal push of feature branch only after explicit approval; workflow_dispatch needed because push filter excludes feature/**.",
+  "constraints": [
+    "No git add . or globs",
+    "Recheck exact per-group cached diff/secret scan before each commit",
+    "Stop on any unexpected file, source drift, remote branch drift or secret finding",
+    "No main merge, force push, migration, Live API, tag or release"
+  ]
+}

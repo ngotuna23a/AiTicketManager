@@ -1,4 +1,54 @@
-# v1 release verification — 2026-12-08
+# v2.0 final local verification — 2026-12-08
+
+**PASS for approved offline scope; stop at V2.0 Final Implementation Review Gate.**
+Branch feature/v2.0-customer-support, unchanged baseline HEAD8d938195124659a2d8973aa86c96fce7abdf4925.
+Full final backend run:228 PASS,0 errors/failures/skips,80.143s (119 unchanged
+v1 +109 v2). Frontend14 PASS (5 unchanged+9 new), Ruff/pip check/TypeScript/build
+PASS. Independent reviewer Round2 also ran228 backend49.39s+14 frontend PASS.
+
+Backend app coverage:1614/1694 statements (95.28%),259/320 branches (80.94%),
+combined1873/2014 (93.00%).80 missed statements/61 missing branch arcs are not
+hidden or excluded;4 pre-existing excluded lines remain unchanged. Source scope
+is app only; migrations/scripts/frontend not measured by this backend coverage.
+Per-file exact missing lines/arcs: [V2_TEST_EVIDENCE.json](V2_TEST_EVIDENCE.json).
+
+| Measured app subset | Statements | Branches | Combined |
+|---|---:|---:|---:|
+| Unchanged v1 app |528/547 (96.53%) |69/76 (90.79%) |95.83% |
+| Added v2 app |1086/1147 (94.68%) |190/244 (77.87%) |91.73% |
+| Both |1614/1694 (95.28%) |259/320 (80.94%) |93.00% |
+
+The original v1 coverage is preserved; the broader total includes added code.
+
+Remaining gaps include optional v2 status/priority/category filter branches and
+repository CAS guards, malformed token/CSRF defensive branches, chunk/disconnect
+body paths, invalid runtime/DB settings, refresh expiry/race/absent-token paths,
+budget duplicate/state/invalid-usage guards, Claude request-bound/invalid-key/
+cache-usage checks and standalone classify wrapper. Direct default Mock service
+branch is exercised by UI smoke rather than instrumented pytest; fake transport
+is used by service tests. CLI module __main__ guards and some internal500/503
+handlers are also uncovered. Coverage does not prove all security paths or Live.
+
+Chrome:16 v2 groups PASS (3 roles/own vs foreign/Mock human review/mobile360/
+KPI/confirmation/session+API+SQLite persistence after restart) and16 legacy groups
+PASS (10 UI+6 bilingual Mock).0 JS exceptions/Live requests. Fresh synthetic DBs,
+env files not loaded, provider-key lookup forbidden in wrapper, owned listeners
+stopped. Safe screenshots in docs/screenshots/v2-*.png.
+
+OpenAPI3.0.3 runtime equality PASS9 paths/12 operations; legacy119 tests/source/
+contract and both frozen datasets unchanged. OSV69 packages0 advisories/npm0
+vulnerabilities. Secret scan PASS with Owner template explicitly excluded/unread.
+Round1 two P2 findings fixed with regressions; Round2 PASS. Reports:
+[implementation](V2_IMPLEMENTATION_REPORT.md), [security](V2_SECURITY_AUDIT.md),
+[independent review](V2_INDEPENDENT_REVIEW.md).
+
+NOT VERIFIED: hosted v2 CI, real Claude authentication/availability/accuracy/
+prices/billing, fresh external install, production TLS/pentest/load/formal WCAG,
+Owner DB import. Historical Gemini FAIL504 remains accepted. No unresolved
+blocking FAIL in verified offline scope; no Git delivery or Live call performed.
+
+---
+## Archived v1 release verification — 2026-12-08
 
 Owner accepts Offline MVP PASS and Gemini Live E2E FAIL HTTP504. Live Gemini
 authentication/output/persistence/edit remain NOT VERIFIED; no new Live requests.

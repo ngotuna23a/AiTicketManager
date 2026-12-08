@@ -1,0 +1,98 @@
+# v2.0 executed verification scope
+
+Released baseline8d938195124659a2d8973aa86c96fce7abdf4925;119 original backend and
+5 frontend tests unchanged. tests/v2 is a distinct namespace after fixing an
+initial pytest basename collision, not weakening legacy tests.
+
+New tests cover passwords/JWT typed claims, expiry/revocation/replay/CSRF/Origin/
+throttle, role/owner matrix/list counts, all9 status pairs, signed64/nonreuse,
+stale classification and privilege changes in flight, Claude structured/refusal/
+timeout/status/no redirect fake transport, budget atomicity/idempotency/uncertain
+restart/debt/pre-dispatch cancel, CLI setup/refusal and concrete runtime/canonical
+12-operation equality. JSON body-size/media-type guards have regressions.
+
+Frontend retains5 ID cases and adds in-memory session/single-flight refresh/no
+mutation retry/stale refresh plus3 account-epoch races (POST401/GET401/GET200).
+Actual browser smoke covers3 roles, Customer BOLA, mobile360, EN/VI Mock, human
+review, KPI changes, delete confirmation and API/SQLite/UI/session persistence
+after actual backend restart. Legacy16-group smoke remains a separate v1 lane.
+All test DBs/profiles/ports new; owned processes stop; provider-key lookup blocked.
+
+Final counts, statement/branch coverage and missed lines are recorded in current
+implementation/test evidence, not inferred from baseline95.83%. Two read-only
+review rounds maximum; findings need fixes/regressions and final reviewer result.
+Hosted v2 CI, real Claude auth/quality/cost and production security are NOT VERIFIED.
+
+---
+## Archived full-upgrade test backlog — v2.1/v2.2 cases deferred
+
+# v2 Testing and Regression Strategy
+
+Design only. No v2 implementation exists and no new Live request is authorized.
+
+## Baseline and test lanes
+
+Freeze reviewed SHA `735e3cf59a9c93a77e0f94984d969ed7a4bab204`. Recorded results:
+119 backend + 5 frontend PASS, combined backend coverage95.83%; preserve tests,
+fixtures and both original24-case evaluation datasets. Do not weaken old tests
+to accommodate v2 or re-label them as proof of auth. Existing v1 exact-OpenAPI
+checks still target v1, while new v2 checks target its separate canonical spec.
+
+1. Legacy regression: original factory/ORM/DB and119 unchanged tests; original
+   five frontend tests remain. Auth-free legacy endpoint fixtures never share a
+   DB/process with v2 or appear on its URL space.
+2. v2 unit: password/JWT validation, policies/scopes, DTOs, transition/assignment,
+   refresh/token accounting, cost arithmetic/rounding/state machine, classifier
+   error mapping. Use fake clocks and deterministic transports, no network.
+3. v2 API+SQLite integration: real isolated temp-file DB per test, migrations,
+   auth cookie headers/Origin/CSRF, scoped CRUD/messages/users/dashboard and
+   ledger transactions. Include real concurrent connections for races.
+4. Frontend: retain existing tests, add session single-flight/logout, role routes,
+   guarded controls, string ID round trips,409/401/504 handling and no duplicate
+   mutation. Full typecheck/build; role-based actual browser smoke with Mock.
+5. Migration rehearsal: synthetic legacy DB fixtures only, counts/field digests,
+   deleted high-water IDs, FK/integrity and rollback. Never use Owner DB.
+
+## Required security/adversarial matrix
+
+| Area | Required cases |
+|---|---|
+| Authentication | Wrong/inactive credentials; password limits; JWT tamper/none/wrong alg/issuer/audience/type/expiry; session revoke; current DB role |
+| Refresh / browser | Rotating replay revokes family; expiry; concurrent refresh; exact Origin; absent/bad CSRF; matching cookie clear; no token storage/log leakage |
+| Authorization | Every endpoint × anonymous/CUSTOMER own/CUSTOMER foreign/STAFF unassigned/self/other/ADMIN; collection counts and child IDs do not leak |
+| Assignment / admin | Concurrent claims; last-admin demotion/deactivation race; inactive/non-staff assignee; mass assignment; admin cannot mint paid grants via HTTP |
+| Tickets/messages | All9 status pairs authorized; version conflicts; resolved reply409; author spoofing422; XSS text; max lengths; literal wildcard/injection search; pagination stable |
+| Identifiers / DB | String IDs through signed64 maximum; noncanonical/overflow invalid; new v2 IDs never reused; FK checks; ledger survives ticket deletion |
+| Claude adapter | Exact Haiku ID only; strict schema/enums/length; refusals/truncation/empty;429/5xx/timeout; one physical SDK attempt; no redirects, extra provider or paid fallback |
+| Budget | No grant/expiry/revocation; missing pricing/bound; concurrent admission; repeated key/payload mismatch; predispatch cancel; crash after dispatch; uncertain spend held; debt disables further calls |
+| AI race / privacy | Edit/delete/assignment/session change in flight; no stale write; spend retained; only minimal ticket text sent; no secrets/tools/history in prompt |
+| Dashboard | All status counts, high priority, resolution rate at zero/mixed data; cache invalidation after mutations |
+
+Test live modes with fake provider transport; prohibit outbound sockets in automated
+suites where practical. A successful fake response proves adapter behavior, not
+Claude authentication or accuracy. Live/evaluation requires a future separate
+Owner-approved synthetic run with explicit request count and spend cap.
+
+## Quality/evaluation and exit evidence
+
+- Report Category, Priority and Joint accuracy with raw correct/total counts and
+  wrong-case IDs; preserve known baseline/holdout metrics and honest limitations.
+  New v2 quality cases must be frozen before any algorithm change. No algorithm
+  work is authorized by this design task.
+- Run full legacy+v2 backend tests, frontend tests, Ruff, measured statement and
+  branch coverage, TypeScript and build. Proposed v2 coverage floor80% combined,
+  with critical auth/budget branches explicitly tested; percentage alone is not
+  security evidence. Record excluded/missed lines and partial branches honestly.
+- UI smoke: customer signup/login/create/own scope/reply/logout/reload; staff
+  claim/reply/classifyMock/manual edit/status; admin account/assignment/dashboard;
+  mobile/keyboard/error/empty/loading; no paid requests.
+- CI remains offline/least privilege with pinned actions/locked dependencies.
+  Extend existing workflow lanes later; no key, grant, Owner DB or paid endpoint.
+- At most two authorized Independent Review & Fix rounds at final implementation;
+  review exact diff/test evidence and prioritize security correctness. Current
+  task performs a documentation consistency check, not an independent agent review.
+
+Statuses: PASS requires actual evidence; FAIL an observed failed criterion;
+BLOCKED an identified dependency/approval preventing execution; NOT VERIFIED an
+unexecuted claim. v2 auth/CRUD/budget/Live and performance are NOT VERIFIED until
+implemented/tested. Retain v1 Gemini E2E FAIL and its spent request limit.
