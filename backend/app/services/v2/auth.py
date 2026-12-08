@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from app.errors import AppError
 from app.models.v2_entities import AuthSession, RefreshToken, User
 from app.repositories.v2_auth import now, user_dto, write_transaction
-from app.schemas.v2 import Access
+from app.schemas.v2 import Access, identifier
 from app.security.auth import HASHER, csrf_token, decode_access, digest, dummy_hash, issue_access, unauthenticated, verify_csrf, verify_password
 
 
@@ -30,6 +30,57 @@ class AuthService:
 
     def recheck(self, actor):
         return self.repo.actor(actor.user_id, actor.session_id, int(self.clock()))
+
+    def require_admin(self, actor):
+        current = self.recheck(actor)
+        if current.role != 'ADMIN':
+            raise AppError(403, 'FORBIDDEN', 'Administrator access required.')
+        return current
+
+    def accounts(self, actor, search='', role=None, active=None, page=1, page_size=25):
+        self.require_admin(actor)
+        return self.repo.accounts(search, role, active, page, page_size)
+
+    def create_staff(self, actor, data):
+        self.require_admin(actor)
+        encoded = HASHER.hash(data.password.get_secret_value())
+        try:
+            with write_transaction(self.repo.session):
+                self.require_admin(actor)
+                stamp = now()
+                user = User(email_normalized=data.email, display_name=data.display_name, password_hash=encoded,
+                    role='STAFF', is_active=True, version=1, created_at=stamp, updated_at=stamp)
+                self.repo.session.add(user)
+                self.repo.session.flush()
+                output = user_dto(user)
+            return output
+        except IntegrityError:
+            raise AppError(409, 'ACCOUNT_CONFLICT', 'An account with this email already exists.') from None
+
+    def update_account(self, actor, id, data):
+        try:
+            uid = identifier(id)
+        except ValueError:
+            raise AppError(422, 'VALIDATION_ERROR', 'Invalid account identifier.') from None
+        with write_transaction(self.repo.session):
+            self.require_admin(actor)
+            user = self.repo.user(uid)
+            if not user:
+                raise AppError(404, 'NOT_FOUND', 'Account not found.')
+            if user.version != data.expected_version:
+                raise AppError(409, 'VERSION_CONFLICT', 'Account changed. Reload before saving.')
+            changes = {key: getattr(data, key) for key in data.model_fields_set - {'expected_version'}
+                       if getattr(data, key) != getattr(user, key)}
+            if changes:
+                if (user.role == 'ADMIN' and user.is_active and
+                        (changes.get('role', user.role) != 'ADMIN' or not changes.get('is_active', user.is_active))
+                        and self.repo.active_admin_count() <= 1):
+                    raise AppError(409, 'LAST_ACTIVE_ADMIN', 'At least one active administrator is required.')
+                if user.version >= 9007199254740991 or not self.repo.update_account(uid, data.expected_version,
+                        changes, now(), int(self.clock())):
+                    raise AppError(409, 'VERSION_CONFLICT', 'Account changed. Reload before saving.')
+            output = user_dto(self.repo.user(uid))
+        return output
 
     def register(self, data, ip):
         if self.repo.throttle('register', data.email, ip, int(self.clock()), account_limit=5, ip_limit=20):

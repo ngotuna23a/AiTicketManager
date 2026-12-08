@@ -80,6 +80,26 @@ class Access(StrictModel):
     user: UserRead
 
 
+class AccountPage(StrictModel):
+    items: list[UserRead]
+    total: int
+    page: int
+    page_size: int
+
+
+class AccountPatch(StrictModel):
+    expected_version: Version
+    role: Role | None = None
+    is_active: bool | None = Field(default=None, strict=True)
+
+    @model_validator(mode='after')
+    def valid_changes(self):
+        fields = self.model_fields_set - {'expected_version'}
+        if not fields or any(getattr(self, key) is None for key in fields):
+            raise ValueError('Supply a non-null role or active state.')
+        return self
+
+
 class V2TicketPatch(TicketPatch):
     expected_version: Version
 

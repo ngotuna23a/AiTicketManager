@@ -1,3 +1,49 @@
+# V2.2 hosted Git delivery verification
+
+Source `89e71bd1ef5f5b8b47a43c1b1f5f0952951738a8` passed [offline hosted CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48059444825):366 backend tests66.53s,
+44 frontend tests,94.68% combined coverage; Ruff, secret scan, TypeScript and
+build PASS. All account authorization/last-admin concurrency/revocation/
+reactivation/assignment and existing migration regressions run in that suite.
+No source, schema, dependency or provider-policy change in publication. Source
+hashes and exact29-file diff verified; private Owner template excluded/unread,
+.env untracked/ignored, no sensitive artifact committed. Live requests0.
+
+Final documentation HEAD receives separate offline CI verification in the Owner
+handoff. Browser UI, fresh advisory audit, Live and production NOT VERIFIED.
+Historical local and earlier release results below remain labeled snapshots.
+Gate: **V2.2 EXTERNAL REVIEW GATE**; no merge/tag/release/deploy.
+
+---
+## Historical verification checkpoints
+
+# V2.2 final local verification - 2026-12-08
+
+**366 backend +44 frontend =410 tests PASS**, all314 backend case IDs and36
+original frontend tests retained.52 new backend +8 frontend cases. Backend
+combined coverage **94.68%** (up from94.40%); statements1904/1975=96.41%,
+branch arcs339/394=86.04%. Full backend run116.68s. Ruff, TypeScript, build,
+pip compatibility, OpenAPI3.0.3/19 runtime operations and known-pattern secret/path
+scan PASS (Owner .env.example explicitly excluded/unread). No dependency/schema
+changes. Fresh/upgrade synthetic migration, rollback, RBAC/ownership/concurrency,
+AI fake-transport regressions all retained in full suite.
+
+Account tests cover ADMIN-only APIs, strict DTO/IDs/filter validation, Argon2id,
+duplicates and sensitive output exclusion, stale/version ceiling/no-op, final
+ADMIN concurrency, all-session revocation/refresh denial/reactivation, atomic
+rollback and assignment/history/restart. Frontend uses actual JSX escaping and
+fake account/session transports, not browser automation. Independent rounds1/2
+PASS, no open P0/P1/P2. Initial test harness/contract failures and the first
+full365PASS/1FAIL YAML indentation run are disclosed in the report; final366
+full PASS is after fixes with stable source/contract.
+
+[Review](V2_2_REVIEW_REPORT.md), [evidence and all measured gaps](V2_2_TEST_EVIDENCE.json).
+Browser UI, hosted v2.2 CI, Live and production NOT VERIFIED. No new browser
+attempt, sandbox investigation, provider/key access or Owner DB/config change.
+Target **V2.2 FINAL REVIEW GATE**; no Git publication authorized.
+
+---
+## Historical verification
+
 # V2.1 hosted Git delivery verification
 
 Source delivery `135d2265402c081908f157567686afec03eda641` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333):314 backend,36 frontend,94.40% combined coverage; Ruff, TypeScript, build and secret scan PASS. All fresh/upgrade synthetic migration, RBAC/ownership/concurrent claim and SQLite rollback regressions are included. Final documentation HEAD is rechecked after publication and supplied in the Owner handoff.

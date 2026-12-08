@@ -1,3 +1,144 @@
+# V2.2.0 final release checkpoint - 2026-12-08
+
+**Functional Core Module development complete.** Owner approved v2.2.0 -
+Complete Portfolio MVP after final offline External Review PASS at
+`c0629a6b9626552bb9a36e2954cd243d4e20c015`; main baseline
+`a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25`. This release whitelist is only4 docs:
+README, V2_2_RELEASE_NOTES, PROGRESS and HANDOFF. Source/tests/schema/dependencies
+and migration history frozen; Owner private template excluded/unread, .env and
+Owner DB untouched. Verified GitHub noreply identity. No Live/key/grant/deployment.
+
+Reviewed exact-HEAD [hosted CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48060088686)
+PASS:366 backend +44 frontend =410 tests,94.68% combined coverage; Ruff, TypeScript,
+build and secret scan PASS. Last-admin concurrency, RBAC/privilege escalation,
+all-session revocation/reactivation/assignment compatibility and existing synthetic
+fresh/upgrade/rollback regressions retained. Two-round Independent Review PASS;
+no open P0/P1/P2. Browser UI, Claude Live, fresh advisory audit and production
+NOT VERIFIED; screenshots historical;0 Live requests; Mock is deterministic.
+
+This is a pre-publication checkpoint: normal feature docs commit/push -> exact
+feature CI PASS -> PR CI PASS -> merge commit only (stop for conflicts/failures)
+-> exact merged-main CI PASS -> annotated v2.2.0 and GitHub Release. Preserve old
+v1.0.0/v2.0.0/v2.1.0 tags/history. Final exact main/tag/PR/CI receipt will appear
+at [Release](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.2.0)
+and the Owner handoff, avoiding self-referential commit IDs. No new functional
+version or automatic development follows. [Release notes/CV](V2_2_RELEASE_NOTES.md).
+**Final stop: PROJECT COMPLETED - FINAL OWNER REVIEW GATE.**
+
+---
+## Historical delivery and implementation checkpoints
+
+# V2.2 Git delivery / hosted source verification - 2026-12-08
+
+**STOP AT V2.2 EXTERNAL REVIEW GATE.** Owner-approved source commit
+`89e71bd1ef5f5b8b47a43c1b1f5f0952951738a8` is pushed to [feature/v2.2-administration](https://github.com/ngotuna23a/AiTicketManager/tree/feature/v2.2-administration).
+Exact29-file diff vs baseline `a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25`
+verified; GitHub noreply identity and staged raw/blob hashes PASS. Main and
+annotated/peeled tags v1.0.0/v2.0.0/v2.1.0 unchanged; local source HEAD equals
+remote. Source/tests/dependencies/migrations frozen. Owner template excluded,
+unread and metadata preserved; real .env/Owner DB untouched; no Live requests.
+
+[Hosted source CI PASS](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48059444825): **366 backend +44 frontend tests**, **94.68%**
+combined coverage, Ruff/secret scan/TypeScript/build PASS. Backend66.53s; local
+baseline-retention/last-admin/RBAC/revocation/reactivation/assignment/migration
+regressions are included in the full hosted suite. Existing workflow dispatched
+with Mock/fakes, contents:read, no provider secrets/context or Live call.
+Two independent review rounds PASS; no open P0/P1/P2. Browser UI, Live, fresh
+advisory audit and production remain NOT VERIFIED; no sandbox investigation.
+
+Only approved documentation is updated after this source receipt. Final docs
+HEAD must pass offline hosted CI too; its exact SHA/run and synchronization
+receipt are supplied in the Owner handoff after publication (no self-referential
+SHA in committed files).29-file union remains fixed. Only preexisting private
+.env.example change may remain in the worktree. No merge/tag/release/deploy or
+new implementation. See [review](V2_2_REVIEW_REPORT.md) and
+[evidence](V2_2_TEST_EVIDENCE.json) for the full29-file list and measured gaps.
+
+---
+## Historical local checkpoints (superseded publication status)
+
+# V2.2 Git delivery approval checkpoint - 2026-12-08
+
+Owner approved the exact29-file union for feature/v2.2-administration. Reviewed
+baseline a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25 and all prior file hashes
+match; verified GitHub noreply identity. Source/tests frozen; migrations and
+dependencies unchanged. Owner template excluded/unread and metadata preserved.
+No Live/key/Owner DB operations. Main/v1.0.0/v2.0.0/v2.1.0 refs protected.
+
+Local366 backend +44 frontend,94.68% coverage and two-round review PASS. Whitelist,
+staged diff, secret/path and blob hashes must pass before each commit. Normal
+feature push only; offline existing workflow_dispatch is needed because push
+filter excludes feature/**. Hosted verification is pending, not yet claimed.
+After exact-HEAD CI PASS, record delivery receipt here and in review evidence.
+Stop on mismatch/conflict/CI FAIL/security finding. No merge/tag/release/deploy.
+Target gate: **V2.2 EXTERNAL REVIEW GATE**.
+
+---
+## Historical local implementation checkpoints
+
+# V2.2 FINAL REVIEW GATE - 2026-12-08
+
+**STOP AT V2.2 FINAL REVIEW GATE.** Final core scope implemented locally on
+`feature/v2.2-administration`; baseline/unchanged HEAD:
+`a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25` (main and v2.1.0 verified).
+
+Admin Portal reuses Dashboard/Tickets; one Account Management screen lists/
+searches/filters accounts, creates STAFF and changes role/active state. Backend
+ADMIN-only, strict DTO/canonical IDs, Argon2id, atomic version/last-active-ADMIN
+guard and all-session revocation; no session resurrection on reactivation.
+Ticket/message/assignee/ledger references preserved. No schema/dependency change.
+
+**366 backend +44 frontend =410 tests PASS;94.68% combined coverage**
+(statements1904/1975;arcs339/394), up from94.40%. All314 backend baseline IDs and36
+frontend tests retained.52+8 new cases. Ruff, TypeScript, build, pip compatibility,
+OpenAPI3.0.3/19-operation alignment and known-pattern secret/path scan PASS.
+Fresh/upgrade synthetic migration/rollback/RBAC/ownership regressions retained.
+Two independent review rounds PASS, no open P0/P1/P2. Initial local test harness/
+YAML failures fixed and disclosed; final full run116.68s PASS.
+
+[Review +29-file list](V2_2_REVIEW_REPORT.md), [test evidence / hashes / coverage
+gaps](V2_2_TEST_EVIDENCE.json), [security audit](V2_SECURITY_AUDIT.md).
+Browser UI NOT VERIFIED (historical sandbox blocker; no new attempt), hosted v2.2
+CI/clean clone, fresh dependency advisory audit, Live and production NOT VERIFIED.
+Screenshots remain historical; actual JSX tests are not browser E2E.
+
+Owner .env not read/modified; Owner .env.example contents not read/diffed/hashed/
+modified and metadata preserved; Owner DB untouched. Existing migration/lockfiles
+unchanged. No dependency install, Live/key/grant, server stop, staging/commit/
+push/merge/tag/release. Working tree intentionally contains29 in-scope paths plus
+the preexisting Owner template change. No further functional version proposed.
+Await Owner review; do not publish or start new implementation automatically.
+
+---
+## Historical phase checkpoints
+
+# V2.2 Implementation / Testing checkpoint - 2026-12-08
+
+Baseline314 backend +36 frontend PASS. Implemented ADMIN-only account APIs and
+one Accounts screen; reused dashboard/tickets, AuthService/Argon2id and existing
+schema. Atomic version/last-admin guard and all-session revocation implemented;
+reactivation preserves revoked sessions and ticket/message references.
+Frontend44 tests, TypeScript and build PASS. Focused backend/security tests and
+Independent Review round1 in progress. No migration or dependency changes.
+Owner configuration preserved; no Live/key access or Git publication.
+Target: **V2.2 FINAL REVIEW GATE**. Final verification evidence pending.
+
+---
+# V2.2 Research / Minimal Design - 2026-12-08
+
+Baseline main/tag v2.1.0 verified locally and remotely:
+`a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25`.
+Branch `feature/v2.2-administration`; Owner template preserved (metadata only).
+GO WITH CONDITIONS: existing users schema supports this scope without migration.
+Design: [V2_2_REVIEW_REPORT.md](V2_2_REVIEW_REPORT.md). Implement ADMIN-only
+account list/create STAFF/role/activation with atomic version/last-admin guard
+and all-session revocation. Reuse dashboard/ticket UI, no new dependencies.
+Baseline regression running. No Git publication, Live or Owner DB/config access.
+Target gate: **V2.2 FINAL REVIEW GATE**.
+
+---
+## Historical checkpoints
+
 # V2.1.0 release package checkpoint -2026-12-08
 
 **Final stop: V2.1 RELEASE COMPLETED - OWNER REVIEW GATE.** Owner approved

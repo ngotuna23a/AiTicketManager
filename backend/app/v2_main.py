@@ -11,7 +11,7 @@ from sqlalchemy.exc import OperationalError
 from starlette.exceptions import HTTPException
 import yaml
 
-from app.controllers import v2_auth, v2_tickets
+from app.controllers import v2_accounts, v2_auth, v2_tickets
 from app.controllers.v2_dependencies import clear_cookies
 from app.errors import AppError
 from app.security.http import BodyLimitMiddleware
@@ -34,7 +34,7 @@ def create_app(settings=None, *, clock=time.time, key_loader=provider_key, provi
         finally:
             engine.dispose()
 
-    app = FastAPI(title='AI Customer Support System', version='2.1.0', lifespan=lifespan, redoc_url=None)
+    app = FastAPI(title='AI Customer Support System', version='2.2.0', lifespan=lifespan, redoc_url=None)
     app.state.settings, app.state.engine, app.state.sessions = settings, engine, sessions
     app.state.clock, app.state.key_loader, app.state.provider_factory = clock, key_loader, provider_factory
     app.add_middleware(BodyLimitMiddleware)
@@ -72,6 +72,7 @@ def create_app(settings=None, *, clock=time.time, key_loader=provider_key, provi
         return safe_error(request, 500, 'INTERNAL_ERROR', 'An internal error occurred.')
 
     app.include_router(v2_auth.router)
+    app.include_router(v2_accounts.router)
     app.include_router(v2_tickets.router)
 
     def canonical_openapi():

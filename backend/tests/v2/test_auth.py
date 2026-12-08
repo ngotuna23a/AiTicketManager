@@ -123,8 +123,9 @@ def test_ip_rejection_does_not_allocate_unique_account_buckets(v2client,v2app,pa
 
 
 def test_no_legacy_or_future_routes_and_body_limit(v2client):
-    for path in ['/tickets','/dashboard/stats','/api/v2/admin/users']:
+    for path in ['/tickets','/dashboard/stats']:
         assert v2client.get(path).status_code==404
+    assert v2client.get('/api/v2/admin/users').status_code==401
     assert v2client.get('/api/v2/tickets/1/messages').status_code==401
     assert v2client.put('/api/v2/tickets/1/assignment',json={'expected_version':1,'assignee_id':None}).status_code==401
     assert v2client.get(PREFIX+'/me').status_code==401
@@ -156,4 +157,4 @@ def test_json_media_type_and_runtime_contract(v2client,v2app):
     # Framework generator expands included routers; canonical serving remains3.0.3.
     runtime=FastAPI.openapi(v2app)
     actual={(path.removeprefix('/api/v2'),method,op['operationId']) for path,item in runtime['paths'].items() for method,op in item.items() if method in {'get','post','put','patch','delete'}}
-    assert len(expected)==16 and actual==expected
+    assert len(expected)==19 and actual==expected

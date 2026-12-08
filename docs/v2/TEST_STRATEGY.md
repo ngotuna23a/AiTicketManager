@@ -1,3 +1,21 @@
+# V2.2 verification overlay
+
+Retain314 backend and36 frontend baseline case IDs. Add focused ADMIN-only,
+strict creation/patch/canonical-ID/filter validation, sensitive-response exclusion,
+Argon2id/duplicate-email/no-automatic-session, safe-version/no-op/stale conflict,
+last-admin concurrent demotion/deactivation and same-target concurrent CAS tests.
+Verify effective role/active changes revoke every access/refresh session,
+reactivation cannot restore them, self changes require explicit login, and
+injected post-update failure rolls back user and sessions together. Assignment
+history/restart and eligibility tests preserve tickets/messages and existing
+v2.1 migration/ledger regressions. UI tests use actual JSX escaping/disabled
+controls and fake account transports; browser interaction is NOT VERIFIED.
+No dependency, Owner DB/config, paid provider or Git publication operation.
+Final counts/coverage/review findings: V2_2_REVIEW_REPORT / V2_2_TEST_EVIDENCE.
+
+---
+## Historical version design
+
 # V2.1 verification overlay
 
 Retain all265 backend/29 frontend baseline case IDs. Legacy staff-workflow/budget

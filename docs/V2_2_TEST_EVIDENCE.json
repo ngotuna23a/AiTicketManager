@@ -1,0 +1,869 @@
+{
+  "version": "v2.2 feature review delivery",
+  "date": "2026-12-08",
+  "gate": "V2.2 EXTERNAL REVIEW GATE",
+  "overall": "PASS within offline automated scope; browser/Live/production NOT VERIFIED",
+  "baseline_sha": "a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25",
+  "branch": "feature/v2.2-administration",
+  "git_publication": "Source committed/pushed to approved feature branch; documentation receipt and its exact-HEAD CI verified separately in final Owner handoff.",
+  "backend": {
+    "status": "PASS",
+    "tests": 366,
+    "failures": 0,
+    "baseline_retained": 314,
+    "added": 52,
+    "elapsed_seconds": 116.68,
+    "case_identity_comparison": "All314 (classname,name) pairs retained; two old route/contract assertions updated for approved ADMIN APIs, no test removed."
+  },
+  "frontend": {
+    "status": "PASS",
+    "tests": 44,
+    "baseline_retained": 36,
+    "added": 8,
+    "failures": 0,
+    "original_test_sources_unchanged": true,
+    "scope": "Node tests; real JSX server rendering and fake transports, not a browser"
+  },
+  "coverage": {
+    "status": "PASS",
+    "scope": "coverage.py branch=True source=app; legacy and v2 application modules together; not frontend or migration-script coverage",
+    "totals": {
+      "covered_lines": 1904,
+      "num_statements": 1975,
+      "percent_covered": 94.6813001266357,
+      "percent_covered_display": "94.68",
+      "missing_lines": 71,
+      "excluded_lines": 4,
+      "percent_statements_covered": 96.40506329113924,
+      "percent_statements_covered_display": "96.41",
+      "num_branches": 394,
+      "num_partial_branches": 53,
+      "covered_branches": 339,
+      "missing_branches": 55,
+      "percent_branches_covered": 86.04060913705584,
+      "percent_branches_covered_display": "86.04"
+    },
+    "prior_combined_percent": 94.4,
+    "increase_percentage_points": 0.2813,
+    "critical_paths": {
+      "app/controllers/v2_accounts.py": {
+        "summary": {
+          "covered_lines": 20,
+          "num_statements": 20,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 2,
+          "num_partial_branches": 0,
+          "covered_branches": 2,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branch_arcs": []
+      },
+      "app/repositories/v2_auth.py": {
+        "summary": {
+          "covered_lines": 70,
+          "num_statements": 71,
+          "percent_covered": 97.75280898876404,
+          "percent_covered_display": "97.75",
+          "missing_lines": 1,
+          "excluded_lines": 0,
+          "percent_statements_covered": 98.59154929577464,
+          "percent_statements_covered_display": "98.59",
+          "num_branches": 18,
+          "num_partial_branches": 1,
+          "covered_branches": 17,
+          "missing_branches": 1,
+          "percent_branches_covered": 94.44444444444444,
+          "percent_branches_covered_display": "94.44"
+        },
+        "missing_lines": [
+          96
+        ],
+        "missing_branch_arcs": [
+          [
+            95,
+            96
+          ]
+        ]
+      },
+      "app/security/auth.py": {
+        "summary": {
+          "covered_lines": 57,
+          "num_statements": 64,
+          "percent_covered": 87.17948717948718,
+          "percent_covered_display": "87.18",
+          "missing_lines": 7,
+          "excluded_lines": 0,
+          "percent_statements_covered": 89.0625,
+          "percent_statements_covered_display": "89.06",
+          "num_branches": 14,
+          "num_partial_branches": 3,
+          "covered_branches": 11,
+          "missing_branches": 3,
+          "percent_branches_covered": 78.57142857142857,
+          "percent_branches_covered_display": "78.57"
+        },
+        "missing_lines": [
+          38,
+          39,
+          59,
+          68,
+          90,
+          91,
+          92
+        ],
+        "missing_branch_arcs": [
+          [
+            58,
+            59
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            89,
+            90
+          ]
+        ]
+      },
+      "app/services/v2/auth.py": {
+        "summary": {
+          "covered_lines": 131,
+          "num_statements": 137,
+          "percent_covered": 92.0,
+          "percent_covered_display": "92.00",
+          "missing_lines": 6,
+          "excluded_lines": 0,
+          "percent_statements_covered": 95.62043795620438,
+          "percent_statements_covered_display": "95.62",
+          "num_branches": 38,
+          "num_partial_branches": 8,
+          "covered_branches": 30,
+          "missing_branches": 8,
+          "percent_branches_covered": 78.94736842105263,
+          "percent_branches_covered_display": "78.95"
+        },
+        "missing_lines": [
+          87,
+          122,
+          132,
+          146,
+          147,
+          157
+        ],
+        "missing_branch_arcs": [
+          [
+            86,
+            87
+          ],
+          [
+            121,
+            122
+          ],
+          [
+            131,
+            132
+          ],
+          [
+            136,
+            138
+          ],
+          [
+            145,
+            146
+          ],
+          [
+            156,
+            157
+          ],
+          [
+            160,
+            -155
+          ],
+          [
+            162,
+            -155
+          ]
+        ]
+      },
+      "app/services/v2/budget.py": {
+        "summary": {
+          "covered_lines": 100,
+          "num_statements": 105,
+          "percent_covered": 91.97080291970804,
+          "percent_covered_display": "91.97",
+          "missing_lines": 5,
+          "excluded_lines": 0,
+          "percent_statements_covered": 95.23809523809524,
+          "percent_statements_covered_display": "95.24",
+          "num_branches": 32,
+          "num_partial_branches": 6,
+          "covered_branches": 26,
+          "missing_branches": 6,
+          "percent_branches_covered": 81.25,
+          "percent_branches_covered_display": "81.25"
+        },
+        "missing_lines": [
+          46,
+          57,
+          82,
+          91,
+          113
+        ],
+        "missing_branch_arcs": [
+          [
+            45,
+            46
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            81,
+            82
+          ],
+          [
+            90,
+            91
+          ],
+          [
+            102,
+            -99
+          ],
+          [
+            112,
+            113
+          ]
+        ]
+      }
+    },
+    "all_measured_gaps": {
+      "app/database.py": {
+        "missing_lines": [
+          11
+        ],
+        "missing_branch_arcs": [
+          [
+            10,
+            11
+          ]
+        ],
+        "combined_percent": 90.9090909090909
+      },
+      "app/main.py": {
+        "missing_lines": [
+          49
+        ],
+        "missing_branch_arcs": [],
+        "combined_percent": 98.0
+      },
+      "app/repositories/tickets.py": {
+        "missing_lines": [
+          68,
+          69,
+          70,
+          78,
+          87,
+          88,
+          89,
+          96,
+          97,
+          98
+        ],
+        "missing_branch_arcs": [
+          [
+            77,
+            78
+          ]
+        ],
+        "combined_percent": 90.17857142857143
+      },
+      "app/repositories/v2_auth.py": {
+        "missing_lines": [
+          96
+        ],
+        "missing_branch_arcs": [
+          [
+            95,
+            96
+          ]
+        ],
+        "combined_percent": 97.75280898876404
+      },
+      "app/repositories/v2_tickets.py": {
+        "missing_lines": [
+          42,
+          44,
+          46,
+          70,
+          83
+        ],
+        "missing_branch_arcs": [
+          [
+            41,
+            42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            45,
+            46
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            82,
+            83
+          ]
+        ],
+        "combined_percent": 90.74074074074075
+      },
+      "app/schemas/tickets.py": {
+        "missing_lines": [],
+        "missing_branch_arcs": [
+          [
+            58,
+            63
+          ]
+        ],
+        "combined_percent": 99.0
+      },
+      "app/schemas/v2.py": {
+        "missing_lines": [
+          109
+        ],
+        "missing_branch_arcs": [
+          [
+            58,
+            62
+          ],
+          [
+            108,
+            109
+          ]
+        ],
+        "combined_percent": 98.26589595375722
+      },
+      "app/security/auth.py": {
+        "missing_lines": [
+          38,
+          39,
+          59,
+          68,
+          90,
+          91,
+          92
+        ],
+        "missing_branch_arcs": [
+          [
+            58,
+            59
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            89,
+            90
+          ]
+        ],
+        "combined_percent": 87.17948717948718
+      },
+      "app/security/http.py": {
+        "missing_lines": [
+          26,
+          43
+        ],
+        "missing_branch_arcs": [
+          [
+            25,
+            26
+          ],
+          [
+            31,
+            23
+          ],
+          [
+            40,
+            43
+          ]
+        ],
+        "combined_percent": 90.0
+      },
+      "app/services/ai/classifiers.py": {
+        "missing_lines": [
+          217,
+          222,
+          228,
+          229,
+          243
+        ],
+        "missing_branch_arcs": [
+          [
+            221,
+            222
+          ],
+          [
+            242,
+            243
+          ]
+        ],
+        "combined_percent": 96.02272727272727
+      },
+      "app/services/ai/claude.py": {
+        "missing_lines": [
+          34,
+          82,
+          83,
+          84,
+          85
+        ],
+        "missing_branch_arcs": [
+          [
+            33,
+            34
+          ],
+          [
+            83,
+            84
+          ],
+          [
+            83,
+            85
+          ]
+        ],
+        "combined_percent": 89.33333333333333
+      },
+      "app/services/tickets.py": {
+        "missing_lines": [
+          38,
+          52
+        ],
+        "missing_branch_arcs": [
+          [
+            37,
+            38
+          ],
+          [
+            51,
+            52
+          ]
+        ],
+        "combined_percent": 93.33333333333333
+      },
+      "app/services/v2/auth.py": {
+        "missing_lines": [
+          87,
+          122,
+          132,
+          146,
+          147,
+          157
+        ],
+        "missing_branch_arcs": [
+          [
+            86,
+            87
+          ],
+          [
+            121,
+            122
+          ],
+          [
+            131,
+            132
+          ],
+          [
+            136,
+            138
+          ],
+          [
+            145,
+            146
+          ],
+          [
+            156,
+            157
+          ],
+          [
+            160,
+            -155
+          ],
+          [
+            162,
+            -155
+          ]
+        ],
+        "combined_percent": 92.0
+      },
+      "app/services/v2/bootstrap.py": {
+        "missing_lines": [
+          18,
+          25
+        ],
+        "missing_branch_arcs": [
+          [
+            17,
+            18
+          ],
+          [
+            24,
+            25
+          ]
+        ],
+        "combined_percent": 87.09677419354838
+      },
+      "app/services/v2/budget.py": {
+        "missing_lines": [
+          46,
+          57,
+          82,
+          91,
+          113
+        ],
+        "missing_branch_arcs": [
+          [
+            45,
+            46
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            81,
+            82
+          ],
+          [
+            90,
+            91
+          ],
+          [
+            102,
+            -99
+          ],
+          [
+            112,
+            113
+          ]
+        ],
+        "combined_percent": 91.97080291970804
+      },
+      "app/services/v2/tickets.py": {
+        "missing_lines": [
+          166,
+          174,
+          181,
+          182
+        ],
+        "missing_branch_arcs": [
+          [
+            163,
+            166
+          ],
+          [
+            168,
+            170
+          ],
+          [
+            172,
+            174
+          ]
+        ],
+        "combined_percent": 97.00854700854701
+      },
+      "app/v2_bootstrap.py": {
+        "missing_lines": [
+          34
+        ],
+        "missing_branch_arcs": [
+          [
+            33,
+            34
+          ]
+        ],
+        "combined_percent": 93.75
+      },
+      "app/v2_config.py": {
+        "missing_lines": [
+          29,
+          35,
+          37,
+          39,
+          47
+        ],
+        "missing_branch_arcs": [
+          [
+            27,
+            29
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            46,
+            47
+          ]
+        ],
+        "combined_percent": 84.12698412698413
+      },
+      "app/v2_database.py": {
+        "missing_lines": [
+          17,
+          20,
+          33
+        ],
+        "missing_branch_arcs": [
+          [
+            16,
+            17
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            32,
+            33
+          ]
+        ],
+        "combined_percent": 88.0
+      },
+      "app/v2_grant.py": {
+        "missing_lines": [
+          41
+        ],
+        "missing_branch_arcs": [
+          [
+            40,
+            41
+          ]
+        ],
+        "combined_percent": 94.28571428571429
+      },
+      "app/v2_main.py": {
+        "missing_lines": [
+          68,
+          72
+        ],
+        "missing_branch_arcs": [],
+        "combined_percent": 97.22222222222223
+      },
+      "app/v2_migrate.py": {
+        "missing_lines": [
+          35,
+          53
+        ],
+        "missing_branch_arcs": [
+          [
+            34,
+            35
+          ],
+          [
+            52,
+            53
+          ]
+        ],
+        "combined_percent": 91.83673469387755
+      }
+    }
+  },
+  "checks": {
+    "ruff": "PASS",
+    "typescript": "PASS",
+    "frontend_build": "PASS",
+    "pip_check": "PASS",
+    "openapi_3_0_3": "PASS;19 runtime-aligned operations",
+    "secret_path_scan": "PASS; known patterns, Owner template excluded/unread",
+    "fresh_upgrade_and_sqlite_rollback_regressions": "PASS in full suite",
+    "owner_template_metadata_unchanged": "PASS",
+    "migration_and_dependency_sources_unchanged": "PASS",
+    "browser_ui_smoke": "NOT VERIFIED; known Windows sandbox blocker, no fresh attempt or investigation",
+    "hosted_v2_2_ci": "PASS at source delivery89e71bd1ef5f5b8b47a43c1b1f5f0952951738a8; final docs HEAD CI checked separately in Owner handoff.",
+    "provider_live": "NOT VERIFIED;0 requests;no key access",
+    "production": "NOT VERIFIED",
+    "fresh_dependency_advisory_audit": "NOT VERIFIED; no dependency changes, existing audits historical"
+  },
+  "security_tests": [
+    "ADMIN-only GET/POST/PATCH incl anonymous/CUSTOMER/STAFF",
+    "Strict/null/extra DTOs;canonical string IDs;bounded filters",
+    "Explicit Argon2id STAFF creation;duplicate email409;no session/token/hash/password response",
+    "Safe-version ceiling;no-op and stale version;concurrent same-target CAS",
+    "Concurrent self-demotion and deactivation preserve >=1 active ADMIN",
+    "All target sessions revoked;old access/refresh401;reactivation requires new login",
+    "Injected post-update failure rolls back user update and session revocation together",
+    "Demoted/inactive assigned STAFF blocked;history survives restart and ADMIN reassign/unassign",
+    "Existing IDOR/BOLA/budget/physical-send/migration/rollback regression cases retained"
+  ],
+  "independent_review": {
+    "round1": {
+      "status": "PASS",
+      "open_P0_P1_P2": 0,
+      "backend_account_tests": 52,
+      "frontend_account_tests": 8,
+      "runtime_contract": "PASS19"
+    },
+    "round2": {
+      "status": "PASS",
+      "open_P0_P1_P2": 0,
+      "backend_account_and_contract_tests": 53,
+      "frontend_account_tests": 8
+    },
+    "reviewer": "One existing read-only independent agent; two rounds total; no edits"
+  },
+  "resolved_local_verification_failures": [
+    "Initial new classify-denial test omitted required Idempotency-Key; supplied synthetic header to exercise authorization.",
+    "Initial new OpenAPI blocks reused YAML anchor IDs; assigned distinct admin anchors.",
+    "New frontend SSR test harness virtual entry was unresolved; compile actual accounts service with a test-only export transform.",
+    "First full run365 passed/1 failed after a later OpenAPI pattern indentation edit; fixed indentation, validated contract, then stable full366 PASS."
+  ],
+  "residual_limits": [
+    "No browser interaction/responsive/accessibility smoke this session; JSX escaping is not browser E2E.",
+    "SQLite single-node serialized writes; account substring search may scan users;page max100.",
+    "Assignments retain ineligible historical assignee references until ADMIN reassigns; only active STAFF selectable.",
+    "Account email/name/password editing,recovery/MFA/hard-delete excluded.",
+    "Coverage is below100%;new repository zero-row CAS fallback and prior security guards have uncovered branches;see measured gaps.",
+    "Live and production remain NOT VERIFIED;Budget Guard remains an application estimate, not provider invoice hard cap."
+  ],
+  "protected_resources": {
+    "owner_env": "Not read/modified",
+    "owner_template": "Not read/diffed/hashed/modified;metadata preserved",
+    "owner_database": "Not opened/modified/migrated",
+    "synthetic_only": true,
+    "new_dependencies": 0,
+    "provider_requests": 0,
+    "git_operations": "Owner-approved normal feature commits/push and offline workflow_dispatch only; no merge/force/history rewrite/tag/release/deploy."
+  },
+  "local_artifacts": {
+    "backend_junit": "artifacts/v2_2-20261208-owner1/backend-final-junit.xml",
+    "frontend_junit": "artifacts/v2_2-20261208-owner1/frontend-final-junit.xml",
+    "coverage": "artifacts/v2_2-20261208-owner1/coverage-final.json",
+    "preservation": "artifacts/v2_2-20261208-owner1/preservation.json"
+  },
+  "changed_files": [
+    "README.md",
+    "backend/app/controllers/v2_accounts.py",
+    "backend/app/models/v2_entities.py",
+    "backend/app/repositories/v2_auth.py",
+    "backend/app/schemas/v2.py",
+    "backend/app/services/v2/auth.py",
+    "backend/app/v2_main.py",
+    "backend/tests/v2/test_accounts.py",
+    "backend/tests/v2/test_auth.py",
+    "docs/HANDOFF.md",
+    "docs/PROGRESS.md",
+    "docs/TEST_REPORT.md",
+    "docs/V2_2_REVIEW_REPORT.md",
+    "docs/V2_2_TEST_EVIDENCE.json",
+    "docs/V2_SECURITY_AUDIT.md",
+    "docs/v2/ARCHITECTURE.md",
+    "docs/v2/DATA_MIGRATION.md",
+    "docs/v2/REQUIREMENTS.md",
+    "docs/v2/SECURITY_MODEL.md",
+    "docs/v2/TEST_STRATEGY.md",
+    "docs/v2/UI_UX.md",
+    "docs/v2/UML.md",
+    "docs/v2/openapi.yaml",
+    "frontend/src/V2App.tsx",
+    "frontend/src/components/accounts/AccountRow.tsx",
+    "frontend/src/components/layout/Layout.tsx",
+    "frontend/src/pages/AccountsPage.tsx",
+    "frontend/src/services/accounts.ts",
+    "frontend/tests/accounts.test.mjs"
+  ],
+  "source_and_test_sha256": {
+    "backend/app/controllers/v2_accounts.py": "b2d35e81e500428cdb802ff114ba1256c025c85b28b947fef8e5cb237a290df6",
+    "backend/app/models/v2_entities.py": "48122e2000a4dae7335d515538cd332918de49dcb47905a37a6f491e69c19837",
+    "backend/app/repositories/v2_auth.py": "ae0907e36194a59890aeb29066490ae1461ba7eca53270287a67b2e958d830e9",
+    "backend/app/schemas/v2.py": "9fec395a59a2f15d7dc795320bc5dc2c5401be6c3674122d19fcc50b53ce0b87",
+    "backend/app/services/v2/auth.py": "ea67a5910e7dd5afb78e8cb562db18980ff3cf8c4c05d452ee2ec7521cb2e1a0",
+    "backend/app/v2_main.py": "91af2ecc6c7bdbd1bdfa73db6cc204068a80f10400f25a6dc61ac9e62264f579",
+    "backend/tests/v2/test_accounts.py": "0ef62b3a1b13840f34170b2adbd352ee6befe018858b204271e52e995c9b4378",
+    "backend/tests/v2/test_auth.py": "1c1029a95ea97d664a56fbc5f5b6dc02e9b99d68d93833421f1615e3cd239f9c",
+    "frontend/src/V2App.tsx": "74256dd1e5cf0d9b725d1c4d3c0b7c3e205a11855953309dece94f5e043966d4",
+    "frontend/src/components/accounts/AccountRow.tsx": "a6b7a91d20b3db0d7781d5beb1d757d003c2c0c1cf604d4d539a1e7412fe2177",
+    "frontend/src/components/layout/Layout.tsx": "cbc7841cbcb16919d7ae477b2f4a45e9c2922bc0ee02c7b35de730e9036e4160",
+    "frontend/src/pages/AccountsPage.tsx": "e52d0d223ac433056bf085629d2604bf38030e71831e3219beb546d2be6832ca",
+    "frontend/src/services/accounts.ts": "a3515d5dbc2af0ff62a203e345358504fd17afc71ab4b52ae5dde1101d045663",
+    "frontend/tests/accounts.test.mjs": "7a92b3cde88fb807b27df05f509595c5cb0c6ff9fa08786c32da8dca690b8ac9"
+  },
+  "changed_file_count": 29,
+  "final_secret_scan": {
+    "status": "PASS",
+    "git_visible_files_checked": 207,
+    "findings": [],
+    "owner_template_excluded_unread": true,
+    "scope": "Known patterns and sensitive paths; ignored runtime credentials not read; not exhaustive."
+  },
+  "historical_local_publication_status": {
+    "version": "v2.2 local implementation",
+    "git_publication": "NOT AUTHORIZED / NOT PERFORMED; HEAD unchanged",
+    "prepublication_verification": {
+      "source_and_test_hashes_match": true,
+      "changed_file_manifest_matches": true,
+      "staged_paths": 0,
+      "head_main_v2_1_tag_unchanged": true,
+      "owner_template_metadata_preserved": true,
+      "changed_files_excluding_owner_template": 29
+    },
+    "git_operations": "Local branch creation only;no staging/commit/push/merge/tag/release"
+  },
+  "hosted_source_ci": {
+    "status": "PASS",
+    "source_sha": "89e71bd1ef5f5b8b47a43c1b1f5f0952951738a8",
+    "run_id": 48059444825,
+    "run_url": "https://github.com/ngotuna23a/AiTicketManager/actions/runs/48059444825",
+    "backend": {
+      "backend_tests": 366,
+      "logs_verified": true,
+      "combined_coverage_percent": 94.68,
+      "coverage_verified": true,
+      "ruff": true,
+      "secret_scan": true,
+      "elapsed_seconds": 66.53
+    },
+    "frontend": {
+      "tests": 44,
+      "logs_verified": true,
+      "typecheck": true,
+      "build": true
+    },
+    "offline_only": true,
+    "physical_live_requests": 0,
+    "source_of_metrics": "GitHub connector job steps and decoded logs; exact SHA checkout verified"
+  },
+  "git_delivery": {
+    "source_sha": "89e71bd1ef5f5b8b47a43c1b1f5f0952951738a8",
+    "baseline_sha": "a7bc4fc454a8b0d449bd7d3d0d07e5dc8cb92a25",
+    "branch_url": "https://github.com/ngotuna23a/AiTicketManager/tree/feature/v2.2-administration",
+    "whitelist_count": 29,
+    "source_and_test_hashes_unchanged": true,
+    "schema_dependency_diff_empty": true,
+    "protected_main_and_tag_refs_unchanged": true,
+    "owner_template_excluded_unread": true,
+    "final_documentation_receipt": "Exact final HEAD and CI URL supplied in Owner handoff after final verification."
+  }
+}

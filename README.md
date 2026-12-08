@@ -1,21 +1,28 @@
-# AI Customer Support System - v2.1.0
+# AI Customer Support System - v2.2.0
 
-**v2.1.0 - Core Support Workflow** | React / TypeScript / FastAPI / SQLite
+**v2.2.0 - Complete Portfolio MVP** | React / TypeScript / Vite / FastAPI / SQLAlchemy / SQLite
 
-Conversation and Assignment are complete. External Review PASS within offline
-scope at `0fc3d7f59c2cd133fb1885118ea9fbbca7da7559`; this release preparation
-changes documentation only. **350 automated tests PASS** (314 backend +36
-frontend), backend combined coverage **94.40%**. Browser UI smoke, Claude Live
-and production readiness remain **NOT VERIFIED**. No automatic Owner DB migration.
+All approved Core Modules are complete: Authentication/RBAC, Customer Portal,
+Staff workflow, Conversation, Assignment, Admin Portal and Account Management.
+**410 automated tests PASS** (366 backend +44 frontend), with **94.68% combined
+backend coverage**. Final External Review PASS within offline scope at
+`c0629a6b9626552bb9a36e2954cd243d4e20c015`; release preparation changes docs only.
 
-[Release / final main-tag-CI receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.1.0) |
-[Release notes](docs/V2_1_RELEASE_NOTES.md) |
-[Reviewed implementation/evidence](docs/V2_1_REVIEW_REPORT.md).
+[Release / final main-tag-PR-CI receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.2.0) |
+[Release notes and CV summary](docs/V2_2_RELEASE_NOTES.md) |
+[Reviewed implementation](docs/V2_2_REVIEW_REPORT.md) |
+[Test evidence and coverage gaps](docs/V2_2_TEST_EVIDENCE.json).
 
 A portfolio support application with customer-owned tickets, a shared staff
 workspace, authentication and backend authorization. The default classifier is
 **deterministic rule-based Mock**, not an LLM. Offline development and tests need
 **no provider API key**.
+
+Customers submit and track their own requests. Staff claim unassigned tickets
+or receive an ADMIN assignment, exchange plain-text messages, review Mock labels
+and resolve the request. ADMIN oversees the shared dashboard, ticket workflow
+and account permissions. Backend ownership, roles, versions and active sessions
+authorize each operation; hiding a control in the UI is not the security boundary.
 
 ![CI](https://github.com/ngotuna23a/AiTicketManager/actions/workflows/ci.yml/badge.svg?branch=main)
 
@@ -39,11 +46,14 @@ permission for this release. **Production readiness is NOT VERIFIED.**
 - ADMIN assigns/reassigns/unassigns active STAFF; STAFF claims unassigned tickets.
   Assigned STAFF only can process/classify/reply; shared queue/dashboard remain.
 - Ticket list includes assignee and All/My tickets/Unassigned filters.
+- ADMIN account search/role-state filters/pagination, STAFF creation and versioned
+  role/activation changes. Concurrency-safe last-active-ADMIN guard and immediate
+  all-session revocation; reactivation requires a fresh login.
 - Persistent SQLite data; shared UI components with responsive layouts.
 
 | Action | CUSTOMER | STAFF | ADMIN |
 |---|---|---|---|
-| Register publicly | CUSTOMER role only | Bootstrap only | Bootstrap only |
+| Register publicly | CUSTOMER role only | ADMIN-created or bootstrap | ADMIN promotion or bootstrap |
 | Create tickets | Own tickets | No | No |
 | List/read tickets | Own tickets only | Shared queue | Shared queue |
 | Change status/category/priority; classify | No | Assigned tickets only | Any ticket |
@@ -52,31 +62,33 @@ permission for this release. **Production readiness is NOT VERIFIED.**
 | Edit ticket title/description | No | No | Yes |
 | Delete ticket | No | No | Yes |
 | View shared dashboard | No | Yes | Yes |
+| List accounts / create STAFF / change role-state | No | No | Yes |
 
-ADMIN uses the shared staff workspace; there is no dedicated Admin Portal or
-general account-management UI in v2.0. Authorization and ticket ownership are
-enforced by backend services, including direct API access.
+ADMIN navigation opens `/admin` (the existing Dashboard), `/admin/accounts`
+(Account Management), and existing shared Ticket screens. Backend services enforce
+ADMIN-only operations and ticket ownership independently of UI visibility.
 
-## Clean-clone v2.1.0 Quickstart - Offline Mock
+## v2.2.0 Quickstart - Offline Mock (no API key)
 
 Prerequisites: **Python 3.13**, **Node.js 24+**, npm and Git. The following
 PowerShell commands use a NEW synthetic database; no existing database is reset.
-Clone the released tag below. Setup uses the existing pinned dependencies, with no new
-packages; do not reinstall when your existing environment already has them.
+Clone the released tag below. Setup uses the existing pinned dependencies; do
+not reinstall when your existing environment already has them.
 
 ```powershell
 git clone https://github.com/ngotuna23a/AiTicketManager.git
 Set-Location AiTicketManager
-git checkout v2.1.0
+git checkout v2.2.0
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
 Set-Location frontend
 npm ci
 Set-Location ..\backend
-..\.venv\Scripts\python.exe -m app.v2_bootstrap --database support-v2-1-demo.db
+..\.venv\Scripts\python.exe -m app.v2_bootstrap --database support-v2-2-demo.db
 ```
 
-Bootstrap prompts for separate ADMIN and STAFF email, display name and hidden
+For an existing v2.2.0 checkout, skip clone/checkout and run the same bootstrap/start
+commands below. Bootstrap prompts for separate ADMIN and STAFF email, display name and hidden
 passwords (15-128 characters). Use synthetic identities such as
 `admin@synthetic.invalid` and `staff@synthetic.invalid`; choose your own passwords.
 No credentials are hardcoded or accepted as password CLI arguments. Existing
@@ -87,7 +99,7 @@ not the authenticated v2 schema.
 Start backend from `backend/` in the same terminal:
 
 ```powershell
-$env:V2_DATABASE_URL = 'sqlite:///./support-v2-1-demo.db'
+$env:V2_DATABASE_URL = 'sqlite:///./support-v2-2-demo.db'
 $env:V2_JWT_SECRET = (& ..\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))")
 $env:V2_COOKIE_SECURE = 'false'
 $env:FRONTEND_ORIGIN = 'http://127.0.0.1:5173'
@@ -125,7 +137,11 @@ exposes only the public API-origin/app-version prefixes; no API key goes to UI.
    claim it first (or have ADMIN assign it), send a plain-text reply, then
    select Classify in Mock mode, review category/priority/summary, then edit
    allowed fields and advance its status.
-4. Log in as ADMIN to demonstrate title/description edits or confirmed deletion.
+4. Log in as ADMIN to demonstrate assignment, title/description edits and the
+   reused Dashboard. Open Accounts, create another
+   STAFF using an explicit password, filter accounts, change a role/active state
+   and verify that prior sessions require a new login. Final active ADMIN cannot
+   be demoted/deactivated; stale edits require reload. No user deletion/reset.
 5. CUSTOMER and support messages persist after reload/restart. RESOLVED tickets
    reject messages until assigned support/ADMIN reopens them. Sent messages cannot
    be edited or deleted independently (ADMIN ticket deletion cascades its thread).
@@ -138,8 +154,9 @@ exposes only the public API-origin/app-version prefixes; no API key goes to UI.
 
 ![Shared staff dashboard - historical synthetic UI evidence](docs/screenshots/v2-staff-dashboard.png)
 
-Screenshots and prior 39 UI smoke groups are **historical evidence**. UI smoke was
-not rerun for this release; the current automation environment could not start.
+Screenshots and prior 39 UI smoke groups are **historical evidence** from earlier
+synthetic runs. Browser UI smoke was not rerun for v2.2.0 and remains
+**NOT VERIFIED**. No sandbox investigation belongs to this release.
 
 ## Architecture and API
 
@@ -149,7 +166,7 @@ No stack or three-tier architecture change in this release.
 
 ```mermaid
 flowchart LR
-  UI[React SPA: Customer / shared Staff-Admin] --> C[FastAPI controllers]
+  UI[React SPA: Customer / Staff / Admin] --> C[FastAPI controllers]
   C --> S[Services: Auth / Tickets / BudgetGuard]
   S --> R[Repositories]
   R --> DB[(SQLite v2)]
@@ -159,7 +176,7 @@ flowchart LR
 
 - [C4 Context/Container/Component](docs/v2/ARCHITECTURE.md)
 - [ERD and initialization/migration rules](docs/v2/DATA_MIGRATION.md)
-- [Canonical OpenAPI 3.0.3](docs/v2/openapi.yaml): 16 operations under `/api/v2`;
+- [Canonical OpenAPI 3.0.3](docs/v2/openapi.yaml): 19 operations under `/api/v2`;
   running Swagger `/docs`, spec `/openapi.json`.
 - [INVEST requirements](docs/v2/REQUIREMENTS.md), [UML](docs/v2/UML.md),
   [UI/UX](docs/v2/UI_UX.md), [testing strategy](docs/v2/TEST_STRATEGY.md).
@@ -169,7 +186,7 @@ flowchart LR
 
 V2 uses its own versioned database and does not mount the auth-free legacy API.
 Existing0001/unknown/v1 schemas are refused without automatic migration. Fresh
-v2.1 databases use0002; the explicit migration CLI accepts synthetic lab files
+v2.1/v2.2 databases use0002 (no v2.2 migration); the explicit migration CLI accepts synthetic lab files
 only. See the migration guide for backup/rollback and the historical metadata
 dependency; do not migrate or copy/hardlink an Owner DB for this task. Canonical signed64
 IDs travel as strings; mutations require expected versions. Revert an application
@@ -183,8 +200,12 @@ Argon2id password hashing; short-lived JWT access tokens (15 minutes) validated
 against active DB sessions/current roles; rotating hashed refresh tokens
 (default 7 days). Logout revokes the server session and clears browser state.
 Origin/CSRF checks protect refresh/logout, and persisted throttles bound login
-attempts. Public registration fixes CUSTOMER; privilege creation is local first-run
-bootstrap only. No plaintext passwords or hardcoded privileged accounts.
+attempts. Public registration fixes CUSTOMER. First-run bootstrap creates the initial
+ADMIN/STAFF; authenticated ADMIN can create STAFF and change roles/states via
+strict versioned APIs. Last active ADMIN is protected within a serialized SQLite
+transaction; effective changes revoke every target session atomically. No-op
+patches do not revoke/increment. Reactivation does not revive old sessions.
+No plaintext passwords, hardcoded privileged accounts, password reset or user deletion.
 
 Browser access tokens stay in memory. A nonsecret per-tab identity pin/sign-in
 barrier handles cross-tab refresh races and requires explicit login on mismatch.
@@ -234,18 +255,18 @@ npm run typecheck
 npm run build
 ```
 
-V2.1 local verification: **314 backend +36 frontend tests PASS**, retaining all
-265 backend case IDs and29 unchanged frontend tests. Ruff/typecheck/build/pip
-check PASS. Combined backend coverage **94.40%**, increased from93.69%; statements
-1807/1878 (96.22%), branches315/370 (85.14%).
-[V2.1 test evidence/gaps](docs/V2_1_TEST_EVIDENCE.json) and
-[review report](docs/V2_1_REVIEW_REPORT.md) record49 added backend/7 frontend cases,
-synthetic migration fault rollback and the two Independent Review rounds. Round1
-found1 P2 SQLite DDL rollback issue; Round2 PASS after fix. Browser smoke remains
-NOT VERIFIED because the Windows sandbox helper still cannot initialize.
-Hosted source-delivery CI PASS: https://github.com/ngotuna23a/AiTicketManager/actions/runs/48045331333.
-The final documentation HEAD is additionally checked in the Owner handoff. V2.0 release/CI evidence is
-historical and linked separately above. No production or Live certification.
+V2.2 final local results, baseline retention, measured coverage and gaps are in
+[V2_2_TEST_EVIDENCE.json](docs/V2_2_TEST_EVIDENCE.json) and the
+[review report](docs/V2_2_REVIEW_REPORT.md). New tests cover ADMIN/RBAC, final-admin
+and stale-version concurrency, rollback, all-session revocation/refresh denial,
+reactivation, assignment compatibility, explicit Argon2id credentials and JSX
+escaping. [Reviewed exact-HEAD hosted CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48060088686)
+passed366 backend/44 frontend at94.68% coverage. Final feature, PR and merged-main
+CI must all pass before publication; their exact SHAs/run URLs appear in the
+[Release execution receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.2.0).
+Ruff, TypeScript, build and secret scan PASS. Combined coverage measures legacy
+and v2 backend app modules, not frontend/migration-script coverage. Browser UI
+smoke remains NOT VERIFIED; JSX server-render tests are not browser E2E.
 
 [Full test history](docs/TEST_REPORT.md) includes earlier failures/fixes;
 [external remediation](docs/V2_EXTERNAL_REMEDIATION_REPORT.md) covers cross-tab
@@ -254,7 +275,7 @@ historical evidence; this release reruns pip compatibility/secret scans, not a n
 advisory-database audit. No secrets, databases, browser profiles or runtime artifacts
 are distributed in the release.
 
-## Known limitations and roadmap
+## Known limitations
 
 - Claude Live authentication/output/usage/persistence/geography and actual invoice:
   **NOT VERIFIED**,0 requests. No key/adapter defect was established. Prior Live
@@ -264,9 +285,12 @@ are distributed in the release.
 - SQLite single-node limits, refresh-race re-login and token/throttle maintenance
   remain operational concerns. App caps are local controls; Mock needs human review.
 - No automatic import/migration of existing Owner/v1 data. Fresh v2 setup only.
-- v2.1 delivered: Ticket Conversation and Assignment.
-  Admin lookup shows the first100 active STAFF entries only; no account CRUD.
-- Remaining roadmap: v2.2 dedicated Admin Portal and Account Management only.
-  These v2.2 features remain unimplemented.
+- v2.1 delivered Conversation/Assignment; the assignment selector still returns
+  the first100 active STAFF. Account Management has separate paginated search.
+- v2.2.0 completes the final approved Portfolio functional scope, including
+  Admin Portal and Account Management. Core Module development is complete.
+- Account email/name/password changes, recovery/MFA and hard-delete are outside
+  scope. Account changes preserve historical assignment references; ADMIN can reassign.
 
-MIT licensed. See [LICENSE](LICENSE). Stop at **V2.1 RELEASE COMPLETED - OWNER REVIEW GATE**; no automatic rollout or roadmap implementation.
+MIT licensed. See [LICENSE](LICENSE). Functional development is complete.
+This release includes no deployment, additional modules or Live verification.

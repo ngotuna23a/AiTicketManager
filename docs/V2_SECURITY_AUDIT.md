@@ -1,3 +1,51 @@
+# V2.2 hosted Git delivery verification
+
+Source `89e71bd1ef5f5b8b47a43c1b1f5f0952951738a8` passed [offline hosted CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48059444825):366 backend tests66.53s,
+44 frontend tests,94.68% combined coverage; Ruff, secret scan, TypeScript and
+build PASS. All account authorization/last-admin concurrency/revocation/
+reactivation/assignment and existing migration regressions run in that suite.
+No source, schema, dependency or provider-policy change in publication. Source
+hashes and exact29-file diff verified; private Owner template excluded/unread,
+.env untracked/ignored, no sensitive artifact committed. Live requests0.
+
+Final documentation HEAD receives separate offline CI verification in the Owner
+handoff. Browser UI, fresh advisory audit, Live and production NOT VERIFIED.
+Historical local and earlier release results below remain labeled snapshots.
+Gate: **V2.2 EXTERNAL REVIEW GATE**; no merge/tag/release/deploy.
+
+---
+## Historical verification checkpoints
+
+# V2.2 offline security review - 2026-12-08
+
+PASS within tested local scope; no open P0/P1/P2 after two independent rounds.
+ADMIN-only account endpoints, strict DTOs/canonical IDs, Argon2id STAFF creation,
+no default/password/hash/token response or user delete. BEGIN IMMEDIATE covers
+current ADMIN recheck, expected_version, final-active-ADMIN count, CAS update
+and all-target-session revocation as one transaction. Concurrency, rollback,
+old access/refresh denial and no resurrection on reactivation are tested.
+Public registration remains CUSTOMER-only. Account changes preserve ownership,
+assignment/message history/ledger; non-STAFF/inactive actors lose processing
+rights and ADMIN can reassign. Self update clears browser identity; historical
+cross-tab protections retained. No changes to budget/provider admission.
+
+366 backend/44 frontend PASS;94.68% combined coverage. New repository zero-row
+CAS fallback and prior password verifier/JWT/CSRF/auth/budget defensive branches
+are not all covered; exact gaps in V2_2_TEST_EVIDENCE.json. This is not100%
+security-path coverage or a formal penetration test. No dependency changes;
+pip check PASS, fresh vulnerability-advisory scan NOT VERIFIED (old advisory
+reports below remain historical). Known-pattern secret/path scan PASS over Git-
+visible public files; Owner template excluded/unread, .env ignored/untracked.
+Ignored runtime data is not scanned/read; no claim of exhaustive secret absence.
+
+No Owner DB, private env/template contents, provider endpoint/key, Live grant or
+new dependency operation. Browser UI and production readiness NOT VERIFIED.
+SQLite single-node/search scaling and absence of MFA/recovery remain accepted
+MVP limitations. No commit/push/release. Gate: V2.2 FINAL REVIEW GATE.
+
+---
+## Historical verification
+
 # v2.0.0 Offline MVP release security checkpoint - 2026-12-08
 
 Frozen source/lockfiles retained;265 backend/29 frontend, Ruff/typecheck/build,

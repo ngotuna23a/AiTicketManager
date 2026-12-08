@@ -1,10 +1,10 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
-from sqlalchemy import delete, select, text
+from sqlalchemy import delete, func, or_, select, text, update
 
 from app.models.v2_entities import AuthSession, RefreshToken, ThrottleBucket, User
-from app.schemas.v2 import UserRead
+from app.schemas.v2 import AccountPage, UserRead
 from app.security.auth import Actor, digest, unauthenticated
 
 
@@ -70,3 +70,30 @@ class AuthRepository:
 
     def refresh(self, token):
         return self.session.get(RefreshToken, digest(token), populate_existing=True)
+
+    def accounts(self, search, role, active, page, page_size):
+        predicates = []
+        if search:
+            predicates.append(or_(User.email_normalized.icontains(search, autoescape=True),
+                                  User.display_name.icontains(search, autoescape=True)))
+        if role is not None:
+            predicates.append(User.role == role)
+        if active is not None:
+            predicates.append(User.is_active == active)
+        total = self.session.scalar(select(func.count()).select_from(User).where(*predicates))
+        rows = self.session.scalars(select(User).where(*predicates).order_by(User.id)
+            .offset((page-1)*page_size).limit(page_size))
+        return AccountPage(items=[user_dto(user) for user in rows], total=total, page=page, page_size=page_size)
+
+    def active_admin_count(self):
+        return self.session.scalar(select(func.count()).select_from(User)
+            .where(User.role == 'ADMIN', User.is_active.is_(True)))
+
+    def update_account(self, uid, expected_version, changes, stamp, epoch):
+        result = self.session.execute(update(User).where(User.id == uid, User.version == expected_version)
+            .values(**changes, version=expected_version+1, updated_at=stamp))
+        if result.rowcount != 1:
+            return False
+        self.session.execute(update(AuthSession).where(AuthSession.user_id == uid, AuthSession.revoked_at.is_(None))
+            .values(revoked_at=epoch))
+        return True
