@@ -1,0 +1,526 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Bangkok",
+  "version": "v2.0.0",
+  "scope": "Offline MVP",
+  "reviewed_source_sha": "15f40270bd96c55b096baf589bdbec647fd16ff8",
+  "application_source_dependency_changes": false,
+  "owner_live_authorization": "REVOKED for this release",
+  "claude_live": "NOT VERIFIED",
+  "actual_claude_live_requests": 0,
+  "ui_environment": "Windows sandbox helper startup failure; no inference of key/adapter defect",
+  "external_review": "Owner reports PASS within conditional offline scope",
+  "local_release_checks": {
+    "backend": {
+      "passed": 265,
+      "failures": 0,
+      "seconds": 66.41
+    },
+    "frontend": {
+      "passed": 29,
+      "failures": 0,
+      "typecheck": "PASS",
+      "build": "PASS"
+    },
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "coverage": {
+      "covered_lines": 1632,
+      "num_statements": 1704,
+      "percent_covered": 93.69458128078817,
+      "percent_covered_display": "93.69",
+      "missing_lines": 72,
+      "excluded_lines": 4,
+      "percent_statements_covered": 95.77464788732394,
+      "percent_statements_covered_display": "95.77",
+      "num_branches": 326,
+      "num_partial_branches": 54,
+      "covered_branches": 270,
+      "missing_branches": 56,
+      "percent_branches_covered": 82.82208588957056,
+      "percent_branches_covered_display": "82.82"
+    },
+    "coverage_gaps": {
+      "app\\database.py": {
+        "missing_lines": [
+          11
+        ],
+        "missing_branches": [
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      "app\\main.py": {
+        "missing_lines": [
+          49
+        ],
+        "missing_branches": []
+      },
+      "app\\repositories\\tickets.py": {
+        "missing_lines": [
+          68,
+          69,
+          70,
+          78,
+          87,
+          88,
+          89,
+          96,
+          97,
+          98
+        ],
+        "missing_branches": [
+          [
+            77,
+            78
+          ]
+        ]
+      },
+      "app\\repositories\\v2_tickets.py": {
+        "missing_lines": [
+          35,
+          37,
+          39,
+          63,
+          70,
+          76
+        ],
+        "missing_branches": [
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            62,
+            63
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            75,
+            76
+          ]
+        ]
+      },
+      "app\\schemas\\tickets.py": {
+        "missing_lines": [],
+        "missing_branches": [
+          [
+            58,
+            63
+          ]
+        ]
+      },
+      "app\\schemas\\v2.py": {
+        "missing_lines": [
+          89
+        ],
+        "missing_branches": [
+          [
+            58,
+            62
+          ],
+          [
+            88,
+            89
+          ]
+        ]
+      },
+      "app\\security\\auth.py": {
+        "missing_lines": [
+          38,
+          39,
+          59,
+          68,
+          90,
+          91,
+          92
+        ],
+        "missing_branches": [
+          [
+            58,
+            59
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            89,
+            90
+          ]
+        ]
+      },
+      "app\\security\\http.py": {
+        "missing_lines": [
+          26,
+          43
+        ],
+        "missing_branches": [
+          [
+            25,
+            26
+          ],
+          [
+            31,
+            23
+          ],
+          [
+            40,
+            43
+          ]
+        ]
+      },
+      "app\\services\\ai\\classifiers.py": {
+        "missing_lines": [
+          217,
+          222,
+          228,
+          229,
+          243
+        ],
+        "missing_branches": [
+          [
+            221,
+            222
+          ],
+          [
+            242,
+            243
+          ]
+        ]
+      },
+      "app\\services\\ai\\claude.py": {
+        "missing_lines": [
+          34,
+          82,
+          83,
+          84,
+          85
+        ],
+        "missing_branches": [
+          [
+            33,
+            34
+          ],
+          [
+            83,
+            84
+          ],
+          [
+            83,
+            85
+          ]
+        ]
+      },
+      "app\\services\\tickets.py": {
+        "missing_lines": [
+          38,
+          52
+        ],
+        "missing_branches": [
+          [
+            37,
+            38
+          ],
+          [
+            51,
+            52
+          ]
+        ]
+      },
+      "app\\services\\v2\\auth.py": {
+        "missing_lines": [
+          36,
+          71,
+          81,
+          88,
+          95,
+          96,
+          106
+        ],
+        "missing_branches": [
+          [
+            35,
+            36
+          ],
+          [
+            70,
+            71
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            85,
+            87
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            94,
+            95
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            109,
+            -104
+          ],
+          [
+            111,
+            -104
+          ]
+        ]
+      },
+      "app\\services\\v2\\bootstrap.py": {
+        "missing_lines": [
+          18,
+          25
+        ],
+        "missing_branches": [
+          [
+            17,
+            18
+          ],
+          [
+            24,
+            25
+          ]
+        ]
+      },
+      "app\\services\\v2\\budget.py": {
+        "missing_lines": [
+          46,
+          57,
+          82,
+          91,
+          113
+        ],
+        "missing_branches": [
+          [
+            45,
+            46
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            81,
+            82
+          ],
+          [
+            90,
+            91
+          ],
+          [
+            102,
+            -99
+          ],
+          [
+            112,
+            113
+          ]
+        ]
+      },
+      "app\\services\\v2\\tickets.py": {
+        "missing_lines": [
+          82,
+          116,
+          124,
+          131,
+          132
+        ],
+        "missing_branches": [
+          [
+            81,
+            82
+          ],
+          [
+            113,
+            116
+          ],
+          [
+            118,
+            120
+          ],
+          [
+            122,
+            124
+          ]
+        ]
+      },
+      "app\\v2_bootstrap.py": {
+        "missing_lines": [
+          34
+        ],
+        "missing_branches": [
+          [
+            33,
+            34
+          ]
+        ]
+      },
+      "app\\v2_config.py": {
+        "missing_lines": [
+          29,
+          35,
+          37,
+          39,
+          47
+        ],
+        "missing_branches": [
+          [
+            27,
+            29
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            46,
+            47
+          ]
+        ]
+      },
+      "app\\v2_database.py": {
+        "missing_lines": [
+          17,
+          20,
+          33,
+          48
+        ],
+        "missing_branches": [
+          [
+            16,
+            17
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            47,
+            48
+          ]
+        ]
+      },
+      "app\\v2_grant.py": {
+        "missing_lines": [
+          41
+        ],
+        "missing_branches": [
+          [
+            40,
+            41
+          ]
+        ]
+      },
+      "app\\v2_main.py": {
+        "missing_lines": [
+          68,
+          72
+        ],
+        "missing_branches": []
+      }
+    },
+    "ui_smoke": "NOT RERUN - historical39 groups only",
+    "fresh_clean_clone_install": "NOT VERIFIED - no dependencies installed/changed; pinned setup documented, current environment regression verified",
+    "fresh_advisory_database_audit": "NOT RUN - historical OSV/npm results remain scoped to their original audit"
+  },
+  "publication": {
+    "approved": true,
+    "feature_branch": "feature/v2.0-customer-support",
+    "status": "PENDING exact-feature CI, PR merge, exact-main CI, annotated tag and release",
+    "v1_tag_target": "26d650634441e91869551ad0a3845cab8bf63f91",
+    "v1_annotated_tag_object": "709fb051672dc79ca7388f87026961d8bbb09a0e",
+    "final_receipt_url": "https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.0.0",
+    "self_reference_note": "This committed evidence is a pre-publication checkpoint; final merge/tag SHAs and hosted run URLs are recorded in the GitHub Release body and final Owner handoff.",
+    "whitelist": [
+      "README.md",
+      "docs/CLAUDE_E2E_EVIDENCE.json",
+      "docs/CLAUDE_E2E_REPORT.md",
+      "docs/HANDOFF.md",
+      "docs/PROGRESS.md",
+      "docs/TEST_REPORT.md",
+      "docs/V2_RELEASE_EVIDENCE.json",
+      "docs/V2_RELEASE_NOTES.md",
+      "docs/V2_SECURITY_AUDIT.md"
+    ]
+  },
+  "security": {
+    "private_env": "unread/unmodified",
+    "owner_template": "content unread; metadata preserved",
+    "owner_db": "not read/migrated/modified",
+    "real_provider_key_loaded": false,
+    "live_grants_created": 0,
+    "provider_admin_or_probe_requests": 0,
+    "secrets_scan": {
+      "status": "PASS",
+      "candidate_tree_files": 188,
+      "changed_docs": 9,
+      "findings": [],
+      "scope": "Prospective release tree:9 working-doc overrides plus public HEAD blobs; Owner private template/env never opened"
+    },
+    "limits": "Known-pattern/path scanning is not proof that every possible secret is absent; no invoice hard cap or production certification."
+  },
+  "PASS": [
+    "265 backend",
+    "29 frontend",
+    "Ruff",
+    "TypeScript/build",
+    "93.69% combined coverage",
+    "Frozen application source/dependencies",
+    "Offline scope accepted by Owner"
+  ],
+  "FAIL": [],
+  "NOT VERIFIED": [
+    "Claude Live all acceptance criteria and actual invoice",
+    "Production readiness",
+    "Rerun UI smoke",
+    "Fresh clean-clone installation/advisory database scan"
+  ],
+  "roadmap": {
+    "v2.1": [
+      "Conversation",
+      "Assignment"
+    ],
+    "v2.2": [
+      "Admin Portal",
+      "Account Management",
+      "Employee Management"
+    ]
+  },
+  "gate": "V2.0 RELEASE COMPLETED - OWNER REVIEW GATE"
+}

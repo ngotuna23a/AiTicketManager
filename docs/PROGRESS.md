@@ -1,3 +1,431 @@
+# v2.0.0 Offline MVP release package - 2026-12-08
+
+**Final gate: V2.0 RELEASE COMPLETED - OWNER REVIEW GATE.** Owner approved
+publication/PR merge/annotated tag/GitHub Release after exact-HEAD CI PASS.
+Reviewed source15f40270bd96c55b096baf589bdbec647fd16ff8, source/dependencies
+frozen; seven prior doc hashes matched. Whitelist is9 documentation files:
+those7 plus V2_RELEASE_NOTES.md and V2_RELEASE_EVIDENCE.json. No Owner private
+template/config/DB changes.
+
+Local full265 backend PASS66.41s,29 frontend/Ruff/pip check/typecheck/build PASS;
+combined coverage93.69%. README rewritten in English for clean-clone Offline
+Mock/bootstrap/permissions/architecture/security/testing/screenshots/known limits.
+[Release notes](V2_RELEASE_NOTES.md) and [evidence](V2_RELEASE_EVIDENCE.json)
+record actual checks and coverage gaps. UI smoke not rerun;39 historical groups
+remain historical. Production and Claude Live NOT VERIFIED; Live requests0.
+Owner revoked Live permission; no further sandbox investigation/retry/grant.
+
+This is the pre-publication documentation checkpoint. Execution order is normal
+feature push -> exact-feature CI -> PR/merge (no conflict, no history rewrite) ->
+exact-main CI -> annotated v2.0.0 -> publish release. Stop on any conflict/CI FAIL/
+security finding/out-of-scope change. Preserve v1.0.0 tag and Owner template.
+Final main/tag SHAs, PR and hosted CI results are published in the authoritative
+[GitHub Release receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.0.0)
+and final Owner handoff; they cannot be embedded self-referentially in this commit.
+No v2.1/v2.2 work or automatic deployment follows the final gate.
+
+---
+## Historical checkpoints
+
+# Approved Claude E2E stopped at UI preflight - 2026-12-08
+
+**STOP at V2.0 FINAL RELEASE APPROVAL GATE.** Exact approved HEAD
+15f40270bd96c55b096baf589bdbec647fd16ff8, frozen source/dependencies unchanged.
+Official model/rates/context/format billing rechecked; current dated Owner Global
+Console evidence accepted without duplicate screenshot/Admin API.67 focused
+safety tests PASS12.18s (synthetic DB/fake transport, explicit550000/request1).
+
+Preflight FAIL at UI environment: computer-use and cua kernels both exit during
+Windows sandbox helper setup, before a surface/customer/ticket/staff workflow.
+Stopped before real env/key, Live DB/runtime/ports/grant or SDK/provider request.
+App intents0, physical sends0, clicks0; HTTP/elapsed/usage/geography/cost/ledger/
+Live output/reload/restart/edit all NOT VERIFIED. No provider failure inferred.
+No retry, fallback, probe, budget expansion or another remediation cycle.
+
+Updated7 requested docs; historical preflight and Git delivery records preserved
+in report/evidence. Offline fixtures closed; no owned Live server to stop and
+no Owner DB/server/private config change. Owner template content unread;
+metadata verified at seal. No source/dependency/commit/push/merge/tag/release.
+Recommend v2.0 Offline MVP with Claude Live NOT VERIFIED. Future execution needs
+available UI environment and explicit Owner direction after this gate.
+
+---
+## Historical checkpoints
+
+# Final budget Git delivery - 2026-12-08
+
+**STOP at FINAL BUDGET EXTERNAL REVIEW GATE.** Owner approved commit/push only
+on feature/v2.0-customer-support from1c3ec1272d69c2f6a107c7a95f4f17c5aa327864;
+main/tag26d650634441e91869551ad0a3845cab8bf63f91 must remain unchanged.
+Prior sealed14-file hashes match. No implementation change in delivery.
+
+Workspace Global PASS from Owner Console evidence: storageUS, inferenceGlobal
+by default/any geo allowed; no Admin API or credential inspection. Budget Guard
+PASS offline (265/29,93.69%); Claude Live NOT VERIFIED and actual requests0.
+Approved550,000 reservation is not a provider invoice cap; global5m unchanged.
+
+Source-delivery commit `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260):265 backend,29 frontend,93.69% combined coverage, Ruff, TypeScript, build and secret scan. This documentation handoff changes no source/tests/dependencies. Final documentation HEAD is rechecked after publication; exact final SHA/run are supplied in the Owner handoff.
+Exact14-file whitelist/hashes/staged secret scan PASS; normal push verified local=remote,
+main/tag unchanged, only Owner private template remains dirty. Final docs-only receipt
+publishes these results, then exact final HEAD offline CI is checked again. No Live grant, key load, Owner DB/server
+operation, dependencies, merge/tag/release or v2.1/v2.2. Private template changes
+preserved outside whitelist; .env ignored/untracked and not read.
+
+---
+## Historical checkpoints - earlier gates/statuses retained below
+
+# Claude budget-bound resolution - 2026-12-08
+
+**STOP at Owner Final Budget & Live Approval Gate.** Baseline HEAD remains
+1c3ec1272d69c2f6a107c7a95f4f17c5aa327864 on feature/v2.0-customer-support.
+Public official context/pricing/structured-output evidence supports the full1M
+input bound under the unchanged uncached/global one-Messages request contract.
+Conservative cost502,560 microUSD; proposed future explicit reservation/cap
+550,000, request1. Global5,000,000/usable4,000,000 unchanged. This is conditional
+application admission, never an unconditional provider invoice hard cap.
+Independent Review caught workspace geography inheritance: effective global
+default must be verified separately before any Live grant/key load. Owner
+workspace is currently NOT VERIFIED; unknown/US stops before dispatch.
+
+Implementation is limited to INPUT_BOUND and ledger-version constants; API,
+schema, adapter, credentials and dependencies unchanged. New tests first
+reproduced old-bound deficiencies (5 FAIL/2 PASS). Final265 backend tests PASS
+56.75s, retaining258 existing cases;29 frontend tests, Ruff, pip check,
+TypeScript/build PASS. Combined coverage93.69%. Wire assertions exclude paid
+cache/tool/geo modifiers. Independent Review and scan evidence are in
+[resolution report](CLAUDE_BUDGET_BOUND_RESOLUTION.md) and
+[evidence](CLAUDE_BUDGET_BOUND_EVIDENCE.json).
+Targeted Independent Review PASS after one P2 documentation fix (workspace
+default requirement); independent67 focused tests PASS12.79s. Changed delivery
+files passed known-pattern secret/path scan; no open offline review finding.
+
+No real env/key read, Live grant, provider request, Owner DB/server change,
+commit/push/merge/tag/release. Prior blocked E2E report is preserved as historical.
+Live requests remain0/1; actual auth/output/usage/API-DB-UI are NOT VERIFIED.
+Owner template is excluded/unread and preserved. No UI change or new browser
+smoke; historical39 groups are not represented as rerun. Await exact-source
+budget/Live approval; do not proceed automatically.
+
+---
+# Claude Live E2E — PREFLIGHT BLOCKED /0 REQUESTS (2026-12-08)
+
+**STOP at V2.0 Final Release Approval Gate.** Owner approved at most1 Haiku5.5
+request/$0.05 only after mandatory source/rate/bounds/guard preflight. Exact
+HEAD1c3ec1272d69c2f6a107c7a95f4f17c5aa327864/source unchanged. Documentary
+model/pricing/schema/output controls checked;60 offline safety tests PASS8.82s
+and separate synthetic one-request50,000 grant test PASS, second dispatch409.
+
+Mandatory full billed input bound remains NOT VERIFIED: inspected structured-
+output docs add billed format instructions without a numeric cap; ticket bytes
+and hardcoded32768 are not verification of the whole provider prompt. No count-
+tokens/model-list/warmup probe. Applied Owner stop-before-Live condition, did not
+load .env/key, create Live grant or start Live API/UI runtime. Physical provider
+requests0, clicks0, no HTTP/elapsed/usage/cost measured, Live auth/output/API→DB→UI/
+restart/edit all NOT VERIFIED. No observed provider authentication/HTTP failure.
+
+[Claude E2E report](CLAUDE_E2E_REPORT.md) and
+[evidence](CLAUDE_E2E_EVIDENCE.json) created;README/TEST_REPORT/HANDOFF updated.
+Offline synthetic cost175 microUSD belongs only to fake grant testing, not Live.
+No Owner DB/server/config change, source/dependency/Git operation or retry.
+Offline managed TestClient/engines closed; no owned E2E server to stop. Existing
+external offline PASS and hosted258/29/93.60% remain valid, not Live proof.
+
+---
+## Published remediation checkpoint
+
+# V2 R3/R4 Git delivery — PUBLISHED / CI PASS (2026-12-08)
+
+**STOP at V2.0 External Remediation Review Gate.** Owner approved the exact
+R3/R4 remediation scope. One20-file commit:
+`1c3ec1272d69c2f6a107c7a95f4f17c5aa327864`, parent reviewed22cf8fa, normally
+pushed to feature/v2.0-customer-support. All20 approved raw hashes/staged blobs/
+diff and known-pattern checks PASS; identity ngotuna23a/confirmed noreply.
+Owner backend/.env.example excluded/unread/metadata preserved; actual .env stays
+ignored/untracked/unread. No application change beyond the approved remediation.
+
+Hosted [CI48022684416](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48022684416)
+PASS at exact1c3ec12, one approved workflow_dispatch on feature ref. Log metrics:
+258 backend PASS39.76s,29 frontend PASS, coverage93.60% (1704 statements/73 misses,
+326 branches/55 partial). Ruff/typecheck/build/secret scan/explicit Mock evaluation
+and fresh dependency installs PASS. Keys were not added to CI; Mock/fake transports
+only, no Live operation. Logs parsed in memory without persisting raw logs/token.
+
+Local HEAD=remote/upstream; main remains26d650634441e91869551ad0a3845cab8bf63f91.
+Annotated v1.0.0 object709fb051672dc79ca7388f87026961d8bbb09a0e and peel remain
+unchanged. Five requested public review documents verified HTTP200/byte-identical
+at exact HEAD. Their statements describe the approved pre-delivery snapshot;
+the Actions run records post-push verification. This completion note and HANDOFF
+are local/uncommitted, not an additional commit or a changed delivery HEAD.
+
+FAIL:none in delivery verification. NOT VERIFIED:new external remediation
+acceptance, actual Claude Live/auth/quality/billing, Owner DB migration/import,
+production deployment/audits and separate egress capture. Prior39 fresh local UI
+groups remain evidence, not a new Git-delivery UI run. No main merge, force push,
+history rewrite, Live request, Owner DB operation, tag/release or new feature.
+Safe execution records:artifacts/v2-remediation-git-delivery-20261208-owner1/.
+
+---
+## Approved pre-delivery remediation snapshot (published in1c3ec12)
+
+# V2 R3/R4 remediation — LOCAL COMPLETE (2026-12-08)
+
+**STOP at V2.0 Remediation Git Approval Gate.** Reviewed baseline/current HEAD
+22cf8fa8a7030201084bfc3959e6a1775ebb2473; same feature branch/upstream. External
+review CONDITIONAL PASS supplied R3/R4. Both reproduced before minimal fixes
+using synthetic accounts/process vars/fake transports; no real env/key read.
+
+R3: refresh pins active and saved per-tab canonical user ID; mismatch/peer auth
+change requires explicit login, pending/delayed responses fenced. Nonsecret
+ID/barrier only in sessionStorage; no token/email/password. Same-ID reload and
+new unpinned tab restoration preserved. R4: lazy ANTHROPIC_API_KEY / legacy
+CLAUDE_API_KEY aliases, equal dual values allowed, conflict generic503, no SDK
+discovery. Model/request/price/bounds/persisted budget gates unchanged; legacy
+tuning/budget env names are not overrides. No API/schema/stack change.
+
+Fresh258 backend PASS56.87s (228 retained),29 frontend PASS (14 retained), Ruff/
+pip check/typecheck/build PASS. App coverage93.60% combined,95.72% statements,
+82.52% branches. Fresh39 UI groups PASS (23 v2 +16 legacy),0 JS errors/Live;
+synthetic DBs/ports only and owned listeners stopped. Initial smoke harness
+notification expectation corrected transparently, no app change to hide a fail.
+One existing reviewer/two remediation rounds:Round1 FAIL reload-gap P2; added
+saved-ID pin/fresh-instance regressions; Round2 PASS, independently29 frontend
+and60 focused backend verified. No third round or extra reviewer.
+
+[Findings](V2_EXTERNAL_REVIEW_FINDINGS.md),
+[remediation/config report](V2_EXTERNAL_REMEDIATION_REPORT.md),
+[current test evidence](V2_EXTERNAL_REMEDIATION_EVIDENCE.json), security audit,
+README/design/Live plan updated. All code/evidence remains local/uncommitted;
+Owner template preserved/excluded, private env ignored/untracked/unread.
+No install, stage/commit/push/merge/rewrite/tag/release, Owner DB migration or
+Live request. Prior hosted CI22cf8fa228/14 is historical; hosted remediation CI,
+new external acceptance and actual Claude Live remain NOT VERIFIED.
+
+---
+## Published pre-remediation delivery
+
+# V2 review delivery — PUBLISHED / CI PASS (2026-12-08)
+
+**STOP at V2.0 External Independent Review Gate.** Owner reconfirmed official
+baseline26d650634441e91869551ad0a3845cab8bf63f91; historical8d93819 is tree-equivalent.
+Exactly80 approved files committed in3 groups36/17/27 and normally pushed to
+[feature/v2.0-customer-support](https://github.com/ngotuna23a/AiTicketManager/tree/feature/v2.0-customer-support).
+Each group passed raw approved hashes, exact staged paths/blobs/diff and known
+secret-pattern checks; identity ngotuna23a/confirmed noreply. No implementation
+change, Owner template/private env access or additional file in any commit.
+
+| Commit | Exact SHA |
+|---|---|
+|Backend/API36 files |`dd5636a1ee56e6c355902ab524f021a0e6d2a96d` |
+|Frontend17 files |`aada83f43401078bd05bb5c111770bc9909809ce` |
+|Docs/evidence27 files / delivery HEAD |`22cf8fa8a7030201084bfc3959e6a1775ebb2473` |
+
+Local HEAD=remote feature HEAD; upstream synchronized. Main remains26d6506,
+annotated v1.0.0 object709fb051672dc79ca7388f87026961d8bbb09a0e still peels to
+the same main; existing fix ref unchanged. Owner template was the only dirty
+path immediately after push; index empty. This completion entry and HANDOFF
+are intentionally local/uncommitted, not an extra fourth commit or changed HEAD.
+
+Hosted [CI47994620657](https://github.com/ngotuna23a/AiTicketManager/actions/runs/47994620657)
+PASS at exact22cf8fa, triggered once via approved workflow_dispatch because push
+filter excludes feature/**. Authenticated actor verified ngotuna23a using existing
+Git helper; no credential file opened, token printed/stored or GitHub Secret added.
+Backend228 PASS25.84s; coverage93.00% (1694 statements,80 missed,320 branches,
+59 partial); frontend14 PASS, Ruff/typecheck/build/secret check/Mock evaluation
+steps PASS. Metrics read from hosted job logs in memory; raw logs not persisted.
+CI uses Mock/fake transports and no provider keys; no Live operation dispatched.
+No separate network-egress capture or Live model acceptance claim.
+
+Five requested review documents verified HTTP200/byte-identical at exact HEAD.
+Published packet/evidence intentionally retain their pre-delivery snapshot status;
+the Actions run and this local checkpoint record post-push PASS. External v2
+review and Claude Live remain NOT VERIFIED.32 UI groups remain carried evidence,
+not rerun during Git delivery. No merge/force push/rewrite/DB migration/Live/tag/
+release/v2.1/v2.2 action. Execution evidence stays ignored under
+artifacts/v2-git-delivery-20261208-owner1/.
+
+---
+## Approved preparation snapshot (published in delivery HEAD)
+
+# V2 external review preparation — READY (2026-12-08)
+
+**STOP at V2.0 Git Approval Gate.** Feature Freeze; no application/test/workflow
+change, dependency install, staging/commit/push/merge/tag/release, Owner DB access/
+migration or Live request during preparation. Current branch remains
+feature/v2.0-customer-support; HEAD/local main/remote main/tag peel match
+26d650634441e91869551ad0a3845cab8bf63f91. Historical requested baseline8d93819
+exists with the same tree4917e0e086a53dcd145642c48e2a75d3598abf72. No reset to
+the pre-identity-rewrite SHA. V2 remote branch absent; index empty.
+
+Fresh checks:228 backend PASS79.44s,14 frontend PASS,Ruff/pip check/TypeScript/
+build PASS; combined coverage93.00% (statements95.28%,branches80.94%).32 UI
+groups carried from identical frozen source hashes, explicitly not rerun here.
+OSV69 pinned packages0 known advisories and npm audit0 vulnerabilities. Both P2
+fixes/regressions and prior two-round review evidence retained; no third review.
+
+[Final review packet](V2_FINAL_REVIEW_PACKET.md),
+[exact80-file/3-commit whitelist](V2_COMMIT_WHITELIST.json),
+[preparation evidence](V2_REVIEW_PREPARATION_EVIDENCE.json) and
+[one-request Claude plan](CLAUDE_LIVE_VERIFICATION_PLAN.md) prepared. Private env
+unread/ignored/untracked; Owner .env.example excluded and metadata preserved.
+Known-pattern scans PASS80 candidates/177 safe Git-visible files/152 history
+blobs, with limits recorded in evidence.
+
+CI plan: existing workflow stays unchanged (push main/fix only); after explicit
+Git approval, use normal feature push then approved workflow_dispatch at exact
+feature ref. No auto-CI assumption for feature push. Hosted v2 CI, external review,
+Claude Live and Owner data migration remain NOT VERIFIED. Prior v1 hosted PASS
+does not verify uncommitted v2. No publication/Live action is authorized by this
+packet; await Owner Git approval.
+
+---
+## Completed Git identity migration
+
+# Git identity migration — COMPLETE (2026-12-08)
+
+Owner approved the prepared12-commit identity rewrite and atomic exact-lease
+publication. Author/committer/tagger now `ngotuna23a` with the confirmed GitHub
+noreply; repository config matches. Main/released v1 baseline remapped from
+`8d938195124659a2d8973aa86c96fce7abdf4925` to
+`26d650634441e91869551ad0a3845cab8bf63f91`. Feature tip is now
+`85ab3bacabc98202a34436449562c3303cd4d5a5`; annotated v1.0.0 tag object is
+`709fb051672dc79ca7388f87026961d8bbb09a0e`, peeling to new main. Trees/messages/
+dates/topology unchanged; original published objects backed up locally.
+
+Hosted CI PASS at exact new main [47989883986](https://github.com/ngotuna23a/AiTicketManager/actions/runs/47989883986)
+and feature [47989884396](https://github.com/ngotuna23a/AiTicketManager/actions/runs/47989884396).
+Current GitHub main list shows12 commits/current account only. Local main,
+feature/v2.0-customer-support, origin/main and release peel agree. Index and all76
+safe dirty v2 files were byte-identical across ref synchronization; Owner template
+metadata unchanged/unread. This completion note and the mapping report are the
+only subsequent documentation additions; no application change, new commit,
+v2 publication, key access, Live request or DB operation.
+
+[Full SHA mapping and verification](GIT_IDENTITY_MIGRATION.md). Earlier reports
+retain their historical SHA and test evidence; use the mapping to compare the
+same source. V2 still stops at **V2.0 Final Implementation Review Gate**. Current
+hosted CI verifies published v1 content, not the uncommitted v2 working tree.
+
+---
+## V2 final implementation evidence — pre-remap SHA retained
+
+# V2.0 local implementation — FINAL (2026-12-08)
+
+**STOP at V2.0 Final Implementation Review Gate.** Approved offline scope
+implemented; no v2.1/v2.2 features. Branch `feature/v2.0-customer-support`, HEAD
+`8d938195124659a2d8973aa86c96fce7abdf4925`; index empty. Changes intentionally
+uncommitted. No commit/push/merge/tag/release, real key lookup, Live request or
+Owner DB migration/import. Owner template preserved/excluded; private env unread.
+
+| Completed phase | Actual final checkpoint |
+|---|---|
+| Research/Design | Released baseline119+5 PASS; approved scope9 paths/12 operations; INVEST/IA/C4/ERD/OpenAPI/UML/security/test strategy synchronized |
+| Implementation | Auth/session/RBAC/ownership, Customer Portal, shared Staff/ADMIN shell, Claude fake-verified adapter and durable budget guard; separate fresh v2 DB |
+| Testing |228 backend PASS80.143s (119 original+109 new);14 frontend PASS; Ruff/pip check/TS/build PASS; coverage combined93.00%, statements95.28%, branches80.94% |
+| UI |16 v2 +16 legacy groups PASS,0 JS exceptions/Live calls; API/SQLite/UI/session persistence after restart; all owned listeners stopped |
+| Independent Review/Fix | Round1 two P2 FAIL findings; epoch-fenced stale-account requests and throttle allocation fixed with regressions; same reviewer Round2 PASS, independently228+14 tests PASS |
+| Security/handoff | OSV69 packages0 advisories/npm0 vulnerabilities; known-pattern current/history scan PASS; reports/evidence/Live plan completed |
+
+Reports: [implementation](V2_IMPLEMENTATION_REPORT.md),
+[test evidence with complete missed branches](V2_TEST_EVIDENCE.json),
+[security audit](V2_SECURITY_AUDIT.md), [review](V2_INDEPENDENT_REVIEW.md),
+[Claude Live plan](CLAUDE_LIVE_VERIFICATION_PLAN.md).
+NOT VERIFIED: real Claude auth/quality/billing, hosted v2 CI/fresh external
+installation, production deployment/formal audits and Owner DB import. V1
+Gemini HTTP504 remains accepted FAIL; no retry. Residual cross-tab refresh may
+require login; expired session/refresh-hash maintenance deferred. No known
+unresolved blocking FAIL within verified offline scope; Owner approval pending.
+
+---
+## Archived core checkpoint
+
+# V2.0 implementation — Core implementation checkpoint (2026-12-08)
+
+Backend auth34 tests PASS; ticket signed64 fixture fixed and targeted test PASS.
+Claude16 fake-transport cases PASS; budget14 cases PASS including concurrency,
+idempotency, timeout/restart holds, debt and pre-dispatch revocation/cancellation.
+SDK2.18 uses explicit Bearer auth and mutually-exclusive credential arguments;
+constructor fixed/verified offline, no actual key lookup or external request.
+New-DB-only bootstrap and bounded local grant CLI added (not executed on Owner DB).
+Frontend now has in-memory auth/CSRF refresh, role shell and Customer paths while
+reusing existing ticket/forms/dashboard; explicit VITE_APP_VERSION=v1 retains
+legacy UI.5 unchanged+6 new frontend tests PASS,TypeScript/build PASS. No v2.1/2.2
+feature added. Next: full suites/coverage, role-aware and legacy UI smoke,
+security audit, documentation sync and independent review/fix. Gate unchanged.
+
+---
+## Backend checkpoint
+
+# V2.0 implementation — Backend in progress (2026-12-08)
+
+Design PASS: concrete v2.0 OpenAPI3.0.3 validated9 paths/12 operations; narrowed
+scope recorded in docs/v2/V2_0_SCOPE.md. Dependency resolution/audit PASS69 pinned
+packages (OSV0 advisories);10 approved additions installed, pip check PASS, no v1
+pin upgraded. Initial model/schema, safe new-DB Alembic revision, auth/session,
+JWT/CSRF/throttle and scoped ticket/budget service code added. Auth34 tests PASS;
+ticket32/33 initially PASS, remaining signed64 fixture incorrectly used rowid
+UPDATE rather than INSERT and is being corrected (no production bug inferred).
+No provider credential resolved, Live request, Owner DB operation or Git write.
+Next: provider/budget adversarial tests, bootstrap, reused role-aware frontend,
+full verification and independent review. Final delivery not yet complete.
+
+---
+## Initialization / Research checkpoint
+
+# V2.0 implementation — Initialization / Research PASS (2026-12-08)
+
+Owner approved v2.0 implementation, required pinned dependencies and two review/
+fix rounds; no Git publication, Live request or Owner DB operation. Current local
+branch feature/v2.0-customer-support starts exactly at released baseline
+8d938195124659a2d8973aa86c96fce7abdf4925. Remote main/tag match; earlier feature
+tip d130a6c is preserved.12 local documents backed up under ignored
+artifacts/v2-implementation-owner1/initial-docs; Owner template metadata preserved,
+contents not read. Index empty and no commit/push/merge/tag/release performed.
+
+Baseline BEFORE implementation:119 backend PASS7.77s,5 frontend PASS,TypeScript/
+build PASS. Read all8 v2 blueprint artifacts and both staged plans; v2.0 subset
+is auth(5), ticket CRUD(5), classify(1), staff/admin dashboard(1). No message,
+assignment or general account-management endpoints/tables will ship in v2.0.
+Next: release-specific design, dependency audit, implementation and verification.
+Final gate: **V2.0 Final Implementation Review Gate**.
+
+---
+## Archived v1 release and v2 planning handoff
+
+# v1.0.0 released / v2 staged plan — current (2026-12-08)
+
+**V1 RELEASE COMPLETE. STOP at V2.0 Implementation Approval Gate.**
+Offline MVP PASS; Gemini Live E2E FAIL HTTP504 accepted, Live acceptance remains
+NOT VERIFIED. No new Live call, application change, dependency installation or
+Owner database access/migration occurred.
+
+- Seven-path docs/evidence commit `d130a6c533a66c7b26de1eda374ab5a7fabda23c`
+  pushed to feature branch; initial secret scan PASS114 index files/145 history
+  blobs, full staged diff and noreply identity verified.
+- Feature CI47974506867 and PR CI47974558483 PASS. PR#1 merged without conflict;
+  main/release SHA `8d938195124659a2d8973aa86c96fce7abdf4925`. Main CI47974979811
+  PASS at that exact SHA, both backend/frontend jobs with fresh hosted installs.
+- Clean-source merged verification PASS119 backend (12.06s)+5 frontend,
+  coverage95.83%,Ruff/TS/build,OpenAPI/links,24-ticket safe seed/refusal,16 UI/Mock
+  groups,114-file/152-history secret patterns and owned-process cleanup.
+  Local clone reused existing dependencies; hosted CI verified clean installation.
+- Annotated tag `v1.0.0` object `f59ecc33f023a89d4399d53c6a48c7d71c06c82d`
+  peels to exact main SHA. GitHub Release473176067 published (not draft/prerelease):
+  https://github.com/ngotuna23a/AiTicketManager/releases/tag/v1.0.0.
+- Owner .env.example excluded and preserved; actual .env ignored/untracked and
+  not read/rewritten. Original checkout remains feature `d130a6c`,remote feature
+  matches (0 ahead/0 behind); release/main and clean-source clone HEAD match8d93819.
+- Optimized v2 plan remains local: human-only48–68/16–24/12–20h; AI-assisted
+ 24–36/9–14/7–12h for v2.0/2.1/2.2. Security/ownership/key/budget tests preserved.
+
+This completion entry and the handoff were written after publication and remain
+local, alongside the10 local v2 design files and Owner template change. The
+immutable v1 tag contains the approved7-file pre-execution snapshot; the public
+GitHub Release is the final publication/CI record. No extra post-release commit,
+main update or tag movement is performed to insert a self-referential result.
+
+---
+## Archived approved execution snapshot (published in v1 tag)
+
 # v1 approved release / v2 staged optimization — current (2026-12-08)
 
 Owner approves7-file v1 documentation/evidence commit/push, offline CI, conflict-

@@ -1,4 +1,155 @@
-# v1 release verification — 2026-12-08
+# v2.0.0 release verification - 2026-12-08
+
+Frozen source15f40270bd96c55b096baf589bdbec647fd16ff8: full265 backend tests PASS
+66.41s,29 frontend tests PASS, Ruff/pip check/TypeScript/build PASS. Combined
+coverage93.69%: statements1632/1704, branches270/326. Current JUnit/coverage are
+in ignored artifacts/v2-release-20261208-owner1/; public summary/gaps in
+[V2_RELEASE_EVIDENCE.json](V2_RELEASE_EVIDENCE.json). Hosted feature/main CI
+verification follows at exact SHAs before release publication; final run links
+are attached to the GitHub Release receipt.
+
+No UI smoke rerun: prior39 groups/screenshots are historical only. Claude Live
+NOT VERIFIED,0 requests, permission revoked. No fresh dependency-advisory audit
+or clean-clone installation is represented as executed. No source/dependency
+changes. Historical failures/fixes remain below. Gate: V2.0 RELEASE COMPLETED -
+OWNER REVIEW GATE.
+
+---
+## Historical test checkpoints
+
+# Claude E2E UI preflight - 2026-12-08
+
+Exact source15f40270bd96c55b096baf589bdbec647fd16ff8 remains unchanged.
+67 focused budget/Claude/config tests PASS12.18s with synthetic fixtures/fake
+transports; no real env/key or network request. Hosted265/29/93.69% remains prior
+exact-source evidence, not a fresh full-suite/coverage run in this phase.
+UI preflight FAIL: native and browser kernels terminate during Windows sandbox
+setup. Overall Claude Live NOT VERIFIED; app intents0, physical sends0, clicks0.
+No Live DB/grant/runtime/ports, HTTP/elapsed/usage/cost/ledger/restart/edit data.
+Nulls in [current evidence](CLAUDE_E2E_EVIDENCE.json) mean unavailable, not zero
+observed usage. No provider failure inferred. Cleanup PASS; no Owner server/DB
+interaction. Recommend Offline MVP. Gate: V2.0 FINAL RELEASE APPROVAL GATE.
+
+---
+## Historical test checkpoints
+
+# Final budget Git delivery verification checkpoint - 2026-12-08
+
+Frozen application/test hashes match the sealed bound review. Local evidence:
+265 backend +29 frontend PASS, combined93.69%, Ruff/typecheck/build/pip check PASS.
+Source-delivery commit `69b7f4499ae414ba509b97a1146d5c1ea3dc3ec9` passed [hosted offline CI](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48032081260):265 backend,29 frontend,93.69% combined coverage, Ruff, TypeScript, build and secret scan. This documentation handoff changes no source/tests/dependencies. Final documentation HEAD is rechecked after publication; exact final SHA/run are supplied in the Owner handoff.
+No new local suite is represented as executed in this documentation-only delivery step.
+Workspace Global PASS is Owner Console evidence, not an API test. Budget Guard
+PASS is offline only; actual Claude Live requests0 and Live NOT VERIFIED.
+Gate: FINAL BUDGET EXTERNAL REVIEW GATE. Historical results retained below.
+
+---
+# Claude budget-bound resolution —2026-12-08
+
+Base HEAD1c3ec1272d69c2f6a107c7a95f4f17c5aa327864 plus the local minimal bound
+adjustment: **265 backend tests PASS56.75s**, including all258 existing cases
+and7 new cases. **29 frontend tests**, Ruff, pip check, TypeScript and production
+build PASS. Combined coverage **93.69%**: statements1632/1704 (95.77%), branches
+270/326 (82.82%). No new dependency or Live call. New wire assertions also
+preserve no-cache/global pricing assumptions. Browser UI smoke was not rerun
+for this backend-constant-only change; prior39 groups remain historical.
+
+The first new-tests-before-fix run was5 FAIL/2 PASS. The first post-fix focused
+run had2 test-only error-envelope assertion failures/65 PASS; those assertions
+were corrected and the full265 suite then passed. See
+[bound report](CLAUDE_BUDGET_BOUND_RESOLUTION.md) and
+[evidence](CLAUDE_BUDGET_BOUND_EVIDENCE.json), including remaining coverage gaps.
+Hosted CI on the uncommitted adjustment and all Claude Live behavior remain
+NOT VERIFIED. Stop at Owner Final Budget & Live Approval Gate.
+
+---
+# Historical Claude Live E2E preflight —2026-12-08
+
+Exact source1c3ec1272d69c2f6a107c7a95f4f17c5aa327864 unchanged. Overall
+**NOT VERIFIED**, stopped before Live because full billed input-token bound
+could not be established from inspected official documentation. Physical
+Messages requests0, UI classify clicks0; HTTP/elapsed/usage/cost and all Live
+API/DB/UI/persistence/edit observations N/A or NOT VERIFIED, not invented zeros.
+Offline preflight60 PASS8.82s plus synthetic one-request50,000 microUSD grant
+test PASS (second dispatch409, fake calls1). Synthetic settled175 microUSD is
+not actual usage. No key/env load, Live grant, E2E server or Owner DB operation.
+Managed offline resources closed; no retry/fallback/probe/source/dependency/Git
+change. Existing hosted258/29/93.60% evidence remains separate offline proof.
+[Report](CLAUDE_E2E_REPORT.md), [evidence](CLAUDE_E2E_EVIDENCE.json).
+Gate: **V2.0 Final Release Approval Gate**.
+
+---
+## Historical remediation verification
+
+# V2 external remediation verification —2026-12-08
+
+R3/R4 baseline22cf8fa; current local uncommitted fixes:258 backend PASS56.87s,
+29 frontend PASS, Ruff/pip check/TypeScript/build PASS. All228+14 prior regressions
+retained. Combined app coverage93.60%; per-file missing statements/arcs in
+[remediation evidence](V2_EXTERNAL_REMEDIATION_EVIDENCE.json). Fake transports
+cover second-send denial/cache usage/invalid keys and lazy primary/legacy aliases.
+Fresh39 UI groups PASS (23 v2 including cross-tab/reload/missed broadcast +16
+legacy),0 JS exceptions/Live; owned test listeners stopped. Initial harness-only
+notification expectation corrected and full v2 rerun PASS, no hidden app fix.
+One reviewer/two remediation rounds:Round1 FAIL reload-gap P2, pin fix/regressions,
+Round2 PASS. No new hosted run or actual Claude verification. See
+[remediation report](V2_EXTERNAL_REMEDIATION_REPORT.md).
+Gate: **V2.0 Remediation Git Approval Gate**.
+
+---
+## Historical pre-remediation evidence
+
+# v2.0 final local verification — 2026-12-08
+
+**PASS for approved offline scope; stop at V2.0 Final Implementation Review Gate.**
+Branch feature/v2.0-customer-support, unchanged baseline HEAD8d938195124659a2d8973aa86c96fce7abdf4925.
+Full final backend run:228 PASS,0 errors/failures/skips,80.143s (119 unchanged
+v1 +109 v2). Frontend14 PASS (5 unchanged+9 new), Ruff/pip check/TypeScript/build
+PASS. Independent reviewer Round2 also ran228 backend49.39s+14 frontend PASS.
+
+Backend app coverage:1614/1694 statements (95.28%),259/320 branches (80.94%),
+combined1873/2014 (93.00%).80 missed statements/61 missing branch arcs are not
+hidden or excluded;4 pre-existing excluded lines remain unchanged. Source scope
+is app only; migrations/scripts/frontend not measured by this backend coverage.
+Per-file exact missing lines/arcs: [V2_TEST_EVIDENCE.json](V2_TEST_EVIDENCE.json).
+
+| Measured app subset | Statements | Branches | Combined |
+|---|---:|---:|---:|
+| Unchanged v1 app |528/547 (96.53%) |69/76 (90.79%) |95.83% |
+| Added v2 app |1086/1147 (94.68%) |190/244 (77.87%) |91.73% |
+| Both |1614/1694 (95.28%) |259/320 (80.94%) |93.00% |
+
+The original v1 coverage is preserved; the broader total includes added code.
+
+Remaining gaps include optional v2 status/priority/category filter branches and
+repository CAS guards, malformed token/CSRF defensive branches, chunk/disconnect
+body paths, invalid runtime/DB settings, refresh expiry/race/absent-token paths,
+budget duplicate/state/invalid-usage guards, Claude request-bound/invalid-key/
+cache-usage checks and standalone classify wrapper. Direct default Mock service
+branch is exercised by UI smoke rather than instrumented pytest; fake transport
+is used by service tests. CLI module __main__ guards and some internal500/503
+handlers are also uncovered. Coverage does not prove all security paths or Live.
+
+Chrome:16 v2 groups PASS (3 roles/own vs foreign/Mock human review/mobile360/
+KPI/confirmation/session+API+SQLite persistence after restart) and16 legacy groups
+PASS (10 UI+6 bilingual Mock).0 JS exceptions/Live requests. Fresh synthetic DBs,
+env files not loaded, provider-key lookup forbidden in wrapper, owned listeners
+stopped. Safe screenshots in docs/screenshots/v2-*.png.
+
+OpenAPI3.0.3 runtime equality PASS9 paths/12 operations; legacy119 tests/source/
+contract and both frozen datasets unchanged. OSV69 packages0 advisories/npm0
+vulnerabilities. Secret scan PASS with Owner template explicitly excluded/unread.
+Round1 two P2 findings fixed with regressions; Round2 PASS. Reports:
+[implementation](V2_IMPLEMENTATION_REPORT.md), [security](V2_SECURITY_AUDIT.md),
+[independent review](V2_INDEPENDENT_REVIEW.md).
+
+NOT VERIFIED: hosted v2 CI, real Claude authentication/availability/accuracy/
+prices/billing, fresh external install, production TLS/pentest/load/formal WCAG,
+Owner DB import. Historical Gemini FAIL504 remains accepted. No unresolved
+blocking FAIL in verified offline scope; no Git delivery or Live call performed.
+
+---
+## Archived v1 release verification — 2026-12-08
 
 Owner accepts Offline MVP PASS and Gemini Live E2E FAIL HTTP504. Live Gemini
 authentication/output/persistence/edit remain NOT VERIFIED; no new Live requests.

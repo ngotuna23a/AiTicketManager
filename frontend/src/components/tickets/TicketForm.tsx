@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { api, message } from '../../services/api';
 import { categories, label, priorities, statuses, type Category, type Priority, type Status, type Ticket } from '../../types/ticket';
 
-export function TicketForm({ ticket, onSaved, onCancel }: { ticket?: Ticket; onSaved: (ticket: Ticket) => void; onCancel: () => void }) {
+export function TicketForm({ ticket, onSaved, onCancel, canEditText = true }: { ticket?: Ticket; onSaved: (ticket: Ticket) => void; onCancel: () => void; canEditText?: boolean }) {
   const [title, setTitle] = useState(ticket?.title || '');
   const [description, setDescription] = useState(ticket?.description || '');
   const [status, setStatus] = useState<Status>(ticket?.status || 'OPEN');
@@ -17,20 +17,20 @@ export function TicketForm({ ticket, onSaved, onCancel }: { ticket?: Ticket; onS
     setBusy(true); setError('');
     try {
       const data = { title: title.trim(), description: description.trim() };
-      const saved = ticket ? await api.update(ticket.id, { ...data, status, priority, category: category || null }) : await api.create(data);
+      const saved = ticket ? await api.update(ticket.id, { ...(canEditText ? data : {}), status, priority, category: category || null }, ticket.version) : await api.create(data);
       onSaved(saved);
     } catch (e) { setError(message(e)); }
     finally { setBusy(false); }
   }
   return <section className="card form-card" aria-label={ticket ? 'Edit ticket form' : 'Create ticket form'}>
     <h2>{ticket ? 'Edit ticket' : 'Create a ticket'}</h2>
-    <p className="muted">{ticket ? 'Changing the title or description clears the previous AI summary.' : 'Capture a request. You can classify it after saving.'}</p>
+    <p className="muted">{ticket ? canEditText ? 'Changing the title or description clears the previous AI summary.' : 'Review labels and move this request forward.' : 'Describe your request so the support team can help.'}</p>
     {error && <p role="alert" className="error">{error}</p>}
     <form onSubmit={submit}><fieldset disabled={busy}>
       <label htmlFor="title">Title <span className="hint">up to 120 characters</span></label>
-      <input id="title" name="title" value={title} onChange={e => setTitle(e.target.value)} required maxLength={120} autoFocus />
+      <input id="title" name="title" value={title} onChange={e => setTitle(e.target.value)} required maxLength={120} autoFocus readOnly={!canEditText} />
       <label htmlFor="description">Description <span className="hint">up to 2,000 characters</span></label>
-      <textarea id="description" name="description" value={description} onChange={e => setDescription(e.target.value)} required maxLength={2000} rows={5} />
+      <textarea id="description" name="description" value={description} onChange={e => setDescription(e.target.value)} required maxLength={2000} rows={5} readOnly={!canEditText} />
       {ticket && <div className="form-grid">
         <label>Status<select value={status} onChange={e => setStatus(e.target.value as Status)}>{statuses.map(s => <option key={s}>{s}</option>)}</select></label>
         <label>Priority<select value={priority} onChange={e => setPriority(e.target.value as Priority)}>{priorities.map(p => <option key={p}>{p}</option>)}</select></label>
