@@ -1,3 +1,51 @@
+# Final budget Git delivery verification checkpoint - 2026-12-08
+
+Frozen application/test hashes match the sealed bound review. Local evidence:
+265 backend +29 frontend PASS, combined93.69%, Ruff/typecheck/build/pip check PASS.
+Hosted offline exact-HEAD CI will be verified after publication; no new local
+suite is represented as executed in this documentation-only delivery step.
+Workspace Global PASS is Owner Console evidence, not an API test. Budget Guard
+PASS is offline only; actual Claude Live requests0 and Live NOT VERIFIED.
+Gate: FINAL BUDGET EXTERNAL REVIEW GATE. Historical results retained below.
+
+---
+# Claude budget-bound resolution —2026-12-08
+
+Base HEAD1c3ec1272d69c2f6a107c7a95f4f17c5aa327864 plus the local minimal bound
+adjustment: **265 backend tests PASS56.75s**, including all258 existing cases
+and7 new cases. **29 frontend tests**, Ruff, pip check, TypeScript and production
+build PASS. Combined coverage **93.69%**: statements1632/1704 (95.77%), branches
+270/326 (82.82%). No new dependency or Live call. New wire assertions also
+preserve no-cache/global pricing assumptions. Browser UI smoke was not rerun
+for this backend-constant-only change; prior39 groups remain historical.
+
+The first new-tests-before-fix run was5 FAIL/2 PASS. The first post-fix focused
+run had2 test-only error-envelope assertion failures/65 PASS; those assertions
+were corrected and the full265 suite then passed. See
+[bound report](CLAUDE_BUDGET_BOUND_RESOLUTION.md) and
+[evidence](CLAUDE_BUDGET_BOUND_EVIDENCE.json), including remaining coverage gaps.
+Hosted CI on the uncommitted adjustment and all Claude Live behavior remain
+NOT VERIFIED. Stop at Owner Final Budget & Live Approval Gate.
+
+---
+# Historical Claude Live E2E preflight —2026-12-08
+
+Exact source1c3ec1272d69c2f6a107c7a95f4f17c5aa327864 unchanged. Overall
+**NOT VERIFIED**, stopped before Live because full billed input-token bound
+could not be established from inspected official documentation. Physical
+Messages requests0, UI classify clicks0; HTTP/elapsed/usage/cost and all Live
+API/DB/UI/persistence/edit observations N/A or NOT VERIFIED, not invented zeros.
+Offline preflight60 PASS8.82s plus synthetic one-request50,000 microUSD grant
+test PASS (second dispatch409, fake calls1). Synthetic settled175 microUSD is
+not actual usage. No key/env load, Live grant, E2E server or Owner DB operation.
+Managed offline resources closed; no retry/fallback/probe/source/dependency/Git
+change. Existing hosted258/29/93.60% evidence remains separate offline proof.
+[Report](CLAUDE_E2E_REPORT.md), [evidence](CLAUDE_E2E_EVIDENCE.json).
+Gate: **V2.0 Final Release Approval Gate**.
+
+---
+## Historical remediation verification
+
 # V2 external remediation verification —2026-12-08
 
 R3/R4 baseline22cf8fa; current local uncommitted fixes:258 backend PASS56.87s,

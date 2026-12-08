@@ -1,9 +1,26 @@
 # AI Customer Support System — v2.0 local implementation
 
+Current budget-bound checkpoint: the local context-bound adjustment and offline
+regressions passed; the proposed single-request $0.55 reservation is conditional
+on the uncached request contract. Workspace Global is **PASS from Owner Console
+evidence** (storageUS and inferenceGlobal are distinct); no Admin API verification.
+Claude Live remains **NOT
+VERIFIED**,0 requests. See [bound resolution](docs/CLAUDE_BUDGET_BOUND_RESOLUTION.md)
+and [evidence](docs/CLAUDE_BUDGET_BOUND_EVIDENCE.json). Awaiting **FINAL BUDGET
+EXTERNAL REVIEW GATE**; no new Live execution is authorized here.
+
+Previous Claude E2E: **NOT VERIFIED — mandatory preflight blocked**,0 Live requests.
+Model/rates/output controls and offline safety tests passed; a conservative full
+billable input-token bound (including provider-added format instructions) was
+not verified. No key was read and no Live runtime/grant started. See
+[Claude E2E report](docs/CLAUDE_E2E_REPORT.md) and
+[sanitized evidence](docs/CLAUDE_E2E_EVIDENCE.json). Offline MVP remains verified.
+
 Auth/RBAC and a Customer Portal extend the existing support workspace, retaining
 React/TypeScript/Vite, FastAPI, SQLAlchemy/SQLite and backend three-tier design.
-This working tree is **local/unpublished**, awaiting **V2.0 Final Implementation
-Review Gate**. Published v1.0.0 remains the accepted Offline MVP archived below.
+The v2 implementation is published on `feature/v2.0-customer-support`; the current
+budget delivery awaits **FINAL BUDGET EXTERNAL REVIEW GATE**. Published v1.0.0
+remains the accepted Offline MVP archived below.
 
 ![Shared Staff dashboard, synthetic data](docs/screenshots/v2-staff-dashboard.png)
 

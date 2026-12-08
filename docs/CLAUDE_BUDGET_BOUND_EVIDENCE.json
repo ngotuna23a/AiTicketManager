@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Bangkok",
+  "gate": "FINAL BUDGET EXTERNAL REVIEW GATE",
+  "base_head": "1c3ec1272d69c2f6a107c7a95f4f17c5aa327864",
+  "branch": "feature/v2.0-customer-support",
+  "delivery": "Owner-approved Git publication preparation; final handoff follows hosted exact-HEAD CI",
+  "decision": "GO WITH CONDITIONS for offline bound adjustment; no Live authorization exercised",
+  "bounds": {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 1000000,
+    "output_tokens": 1024,
+    "rate_card": "claude-2026-12-08-ctx1m",
+    "input_usd_per_million": 0.5,
+    "output_usd_per_million": 2.5,
+    "calculated_micro_usd": 502560,
+    "proposed_grant_reservation_micro_usd": 550000,
+    "proposed_grant_cost_limit_micro_usd": 550000,
+    "proposed_request_limit": 1,
+    "global_cap_micro_usd": 5000000,
+    "usable_micro_usd": 4000000,
+    "invoice_hard_cap": false,
+    "workspace_default_geo": "PASS: Global by default, any geo allowed; Owner Console evidence",
+    "live_stop_condition": "Unknown or US workspace default; no rates/bounds assertion, grant creation, key load or dispatch without verified global default",
+    "budget_approval": "Owner accepted reservation550000/request1 and global5m; not Live execution approval"
+  },
+  "verification": {
+    "backend": {
+      "passed": 265,
+      "failures": 0,
+      "errors": 0,
+      "pytest_seconds": 56.75,
+      "original_258_cases_retained": true,
+      "new_cases": 7,
+      "removed_budget_test_functions": [],
+      "junit": "artifacts/claude-budget-bound-20261208-owner1/backend-junit.xml"
+    },
+    "frontend": {
+      "passed": 29,
+      "failures": 0
+    },
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "typescript": "PASS",
+    "frontend_build": "PASS",
+    "ui_smoke": "NOT RERUN: no UI change; prior39 groups historical",
+    "hosted_ci_for_adjustment": "NOT VERIFIED: no commit/push",
+    "new_tests_before_fix": {
+      "failed": 5,
+      "passed": 2
+    },
+    "first_postfix_focused": {
+      "failed": 2,
+      "passed": 65,
+      "cause": "test-only nested error envelope assertion; corrected to existing top-level code; superseded by full265 PASS"
+    },
+    "status_matrix": {
+      "PASS": [
+        "conditional documentary bound",
+        "265 backend /29 frontend",
+        "Ruff",
+        "pip check",
+        "TypeScript/build",
+        "one targeted Independent Review round",
+        "delivery secret/path scan",
+        "Workspace Global via Owner Console evidence"
+      ],
+      "FAIL": [],
+      "NOT VERIFIED": [
+        "Claude Live/auth/usage/invoice/E2E",
+        "hosted CI on local change",
+        "fresh vulnerability advisory database",
+        "rerun browser UI smoke"
+      ]
+    }
+  },
+  "coverage": {
+    "totals": {
+      "covered_lines": 1632,
+      "num_statements": 1704,
+      "percent_covered": 93.69458128078817,
+      "percent_covered_display": "93.69",
+      "missing_lines": 72,
+      "excluded_lines": 4,
+      "percent_statements_covered": 95.77464788732394,
+      "percent_statements_covered_display": "95.77",
+      "num_branches": 326,
+      "num_partial_branches": 54,
+      "covered_branches": 270,
+      "missing_branches": 56,
+      "percent_branches_covered": 82.82208588957056,
+      "percent_branches_covered_display": "82.82"
+    },
+    "budget": {
+      "summary": {
+        "covered_lines": 100,
+        "num_statements": 105,
+        "percent_covered": 91.97080291970804,
+        "percent_covered_display": "91.97",
+        "missing_lines": 5,
+        "excluded_lines": 0,
+        "percent_statements_covered": 95.23809523809524,
+        "percent_statements_covered_display": "95.24",
+        "num_branches": 32,
+        "num_partial_branches": 6,
+        "covered_branches": 26,
+        "missing_branches": 6,
+        "percent_branches_covered": 81.25,
+        "percent_branches_covered_display": "81.25"
+      },
+      "missing_lines": [
+        45,
+        56,
+        81,
+        90,
+        112
+      ],
+      "missing_branches": [
+        [
+          44,
+          45
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          89,
+          90
+        ],
+        [
+          101,
+          -98
+        ],
+        [
+          111,
+          112
+        ]
+      ]
+    },
+    "artifact": "artifacts/claude-budget-bound-20261208-owner1/coverage.json",
+    "limitations": "Existing uncovered branches documented; coverage is not evidence of real provider billing."
+  },
+  "independent_review": {
+    "reviewer": "v2_independent_review",
+    "rounds": 1,
+    "focused_tests_passed": 67,
+    "seconds": 12.79,
+    "finding": "P2: omitted inference_geo may inherit US workspace default",
+    "fix": "Mandatory verified-global workspace prerequisite; unknown/US STOP; no provider/API/settings probe",
+    "final_verdict": "PASS within conditional offline scope; P2 fixed and verified; no open P0/P1/P2"
+  },
+  "secret_scan": {
+    "status": "PASS",
+    "scope": "All changed/untracked Git-visible nonprivate delivery files; Owner backend/.env.example excluded without reading",
+    "files_checked": [
+      "README.md",
+      "backend/app/services/v2/budget.py",
+      "backend/tests/v2/test_budget.py",
+      "backend/tests/v2/test_claude.py",
+      "docs/CLAUDE_BUDGET_BOUND_EVIDENCE.json",
+      "docs/CLAUDE_BUDGET_BOUND_RESOLUTION.md",
+      "docs/CLAUDE_E2E_EVIDENCE.json",
+      "docs/CLAUDE_E2E_REPORT.md",
+      "docs/CLAUDE_LIVE_VERIFICATION_PLAN.md",
+      "docs/HANDOFF.md",
+      "docs/PROGRESS.md",
+      "docs/TEST_REPORT.md",
+      "docs/V2_SECURITY_AUDIT.md",
+      "docs/v2/SECURITY_MODEL.md"
+    ],
+    "findings": [],
+    "limitations": "Known patterns/path checks only; ignored .env, Owner template and private artifacts not read; no new history/advisory scan"
+  },
+  "preservation": {
+    "head_unchanged": true,
+    "main": "26d650634441e91869551ad0a3845cab8bf63f91",
+    "v1_tag_peeled": "26d650634441e91869551ad0a3845cab8bf63f91",
+    "staged_files": [],
+    "owner_template_metadata_unchanged": true,
+    "owner_template_read": false,
+    "real_env_read": false,
+    "real_key_loaded": false,
+    "owner_database_accessed": false,
+    "dependencies_changed": false,
+    "server_processes_created": 0
+  },
+  "live": {
+    "physical_provider_requests": 0,
+    "live_grants_created": 0,
+    "auth_output_usage_e2e": "NOT VERIFIED",
+    "actual_cost_micro_usd": null
+  },
+  "files": {
+    "current_nonprivate_changes": [
+      "README.md",
+      "backend/app/services/v2/budget.py",
+      "backend/tests/v2/test_budget.py",
+      "backend/tests/v2/test_claude.py",
+      "docs/CLAUDE_BUDGET_BOUND_EVIDENCE.json",
+      "docs/CLAUDE_BUDGET_BOUND_RESOLUTION.md",
+      "docs/CLAUDE_E2E_EVIDENCE.json",
+      "docs/CLAUDE_E2E_REPORT.md",
+      "docs/CLAUDE_LIVE_VERIFICATION_PLAN.md",
+      "docs/HANDOFF.md",
+      "docs/PROGRESS.md",
+      "docs/TEST_REPORT.md",
+      "docs/V2_SECURITY_AUDIT.md",
+      "docs/v2/SECURITY_MODEL.md"
+    ],
+    "production_changes": [
+      "backend/app/services/v2/budget.py"
+    ],
+    "hashes": {
+      "README.md": "706fc03ed02f8b80cfd2c8f9552969213f8b5e1864c8e2cc2223f9f6e7a148ee",
+      "backend/app/services/v2/budget.py": "0a4b4b39dd56b4df1749b107a2d8f90fb50d3e78916b0541aaba73c05e1846aa",
+      "backend/tests/v2/test_budget.py": "ea6d5745f2c778a291b7a43ef68141d712d32eb1059bf853d265fe5447a1dea9",
+      "backend/tests/v2/test_claude.py": "2f44e90afd2b0c78bcabf7454cc3b2763dfa4d8c7c98e0521b9d11bb7a72021f",
+      "docs/CLAUDE_BUDGET_BOUND_RESOLUTION.md": "a1b9588d94d1f48b1da9f309a447f42aa33175e93282bef4c61caeacbe1a1ca1",
+      "docs/CLAUDE_E2E_EVIDENCE.json": "8ed7e47e9bb800792ea0e247a53353c4519b3ed242fe9ab7466bba8def411798",
+      "docs/CLAUDE_E2E_REPORT.md": "789b9ef6a86d6c4a67e4d44e4fd1e85e56428cae78ff690f71c603988e1ecfb2",
+      "docs/CLAUDE_LIVE_VERIFICATION_PLAN.md": "a195ed50024ec0d3978e6826ed8dca3548ff4f0457d0c134f2940ad1e6658e53",
+      "docs/HANDOFF.md": "d36c0781a7b1a5af445f7ee7551fe471a2e598cc0679ce39e8e47b833ffa61db",
+      "docs/PROGRESS.md": "184ca960727bdc9cdd62ef309b0a8318a94249a48584d2efcb9a5722631fd4c8",
+      "docs/TEST_REPORT.md": "34037df7f59e8a1e1b11fa00a635dd7538a8911ef8f0de472eafe7b66ea15243",
+      "docs/V2_SECURITY_AUDIT.md": "d7c8a38cecc8cbc23641aefb26ab44e194886c52e3ca9ab85cf187688e9ec6e8",
+      "docs/v2/SECURITY_MODEL.md": "e71eb1beba13ad9ae98cc0b5fdc410698d2fb8b9cccb108997300f49f41baee5"
+    }
+  },
+  "sources": [
+    "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "https://platform.claude.com/docs/en/api/http/organization/workspaces",
+    "https://platform.claude.com/docs/en/manage-claude/data-residency",
+    "https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/haiku-5-5"
+  ],
+  "historical_checkpoint": {
+    "gate": "Owner Final Budget & Live Approval Gate",
+    "delivery": "local uncommitted adjustment; no Git publication",
+    "workspace_default_geo": "NOT VERIFIED",
+    "verification_status_matrix": {
+      "PASS": [
+        "conditional documentary bound",
+        "265 backend /29 frontend",
+        "Ruff",
+        "pip check",
+        "TypeScript/build",
+        "one targeted Independent Review round",
+        "delivery secret/path scan",
+        "Workspace Global via Owner Console evidence"
+      ],
+      "FAIL": [],
+      "NOT VERIFIED": [
+        "Claude Live/auth/usage/invoice/E2E",
+        "hosted CI on local change",
+        "fresh vulnerability advisory database",
+        "rerun browser UI smoke"
+      ]
+    },
+    "git_preservation": {
+      "head_unchanged": true,
+      "main": "26d650634441e91869551ad0a3845cab8bf63f91",
+      "v1_tag_peeled": "26d650634441e91869551ad0a3845cab8bf63f91",
+      "staged_files": [],
+      "owner_template_metadata_unchanged": true,
+      "owner_template_read": false,
+      "real_env_read": false,
+      "real_key_loaded": false,
+      "owner_database_accessed": false,
+      "dependencies_changed": false,
+      "server_processes_created": 0
+    }
+  },
+  "workspace_console_evidence": {
+    "status": "PASS",
+    "evidence_type": "Owner Console evidence / Owner-provided attestation",
+    "date": "2026-12-08",
+    "workspace_geo": "United States (storage; distinct from inference geography)",
+    "inference_geo": "Global by default, any geo allowed",
+    "admin_api_verification": false,
+    "independently_reobserved_in_this_git_delivery": false,
+    "raw_console_images_committed": false,
+    "workspace_id_committed": false,
+    "credentials_read": false,
+    "scope": "Workspace setting accepted from Owner report of Console image reviewed by Owner and ChatGPT; not proof of runtime authentication or immutable future configuration"
+  },
+  "git_delivery": {
+    "baseline": "1c3ec1272d69c2f6a107c7a95f4f17c5aa327864",
+    "main_and_v1_tag": "26d650634441e91869551ad0a3845cab8bf63f91",
+    "identity": "Owner-confirmed current GitHub noreply",
+    "whitelist_count": 14,
+    "hosted_ci": "PENDING exact-HEAD verification",
+    "no_live_authorization": true
+  }
+}

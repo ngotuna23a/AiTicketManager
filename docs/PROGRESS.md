@@ -1,3 +1,117 @@
+# Final budget Git delivery - 2026-12-08
+
+**STOP at FINAL BUDGET EXTERNAL REVIEW GATE.** Owner approved commit/push only
+on feature/v2.0-customer-support from1c3ec1272d69c2f6a107c7a95f4f17c5aa327864;
+main/tag26d650634441e91869551ad0a3845cab8bf63f91 must remain unchanged.
+Prior sealed14-file hashes match. No implementation change in delivery.
+
+Workspace Global PASS from Owner Console evidence: storageUS, inferenceGlobal
+by default/any geo allowed; no Admin API or credential inspection. Budget Guard
+PASS offline (265/29,93.69%); Claude Live NOT VERIFIED and actual requests0.
+Approved550,000 reservation is not a provider invoice cap; global5m unchanged.
+
+Prepared exact14-file whitelist, staged-diff/hash/secret review and Git delivery.
+Hosted CI remains pending at this checkpoint and is checked after push. Next
+handoff records source SHA/run result. No Live grant, key load, Owner DB/server
+operation, dependencies, merge/tag/release or v2.1/v2.2. Private template changes
+preserved outside whitelist; .env ignored/untracked and not read.
+
+---
+## Historical checkpoints - earlier gates/statuses retained below
+
+# Claude budget-bound resolution - 2026-12-08
+
+**STOP at Owner Final Budget & Live Approval Gate.** Baseline HEAD remains
+1c3ec1272d69c2f6a107c7a95f4f17c5aa327864 on feature/v2.0-customer-support.
+Public official context/pricing/structured-output evidence supports the full1M
+input bound under the unchanged uncached/global one-Messages request contract.
+Conservative cost502,560 microUSD; proposed future explicit reservation/cap
+550,000, request1. Global5,000,000/usable4,000,000 unchanged. This is conditional
+application admission, never an unconditional provider invoice hard cap.
+Independent Review caught workspace geography inheritance: effective global
+default must be verified separately before any Live grant/key load. Owner
+workspace is currently NOT VERIFIED; unknown/US stops before dispatch.
+
+Implementation is limited to INPUT_BOUND and ledger-version constants; API,
+schema, adapter, credentials and dependencies unchanged. New tests first
+reproduced old-bound deficiencies (5 FAIL/2 PASS). Final265 backend tests PASS
+56.75s, retaining258 existing cases;29 frontend tests, Ruff, pip check,
+TypeScript/build PASS. Combined coverage93.69%. Wire assertions exclude paid
+cache/tool/geo modifiers. Independent Review and scan evidence are in
+[resolution report](CLAUDE_BUDGET_BOUND_RESOLUTION.md) and
+[evidence](CLAUDE_BUDGET_BOUND_EVIDENCE.json).
+Targeted Independent Review PASS after one P2 documentation fix (workspace
+default requirement); independent67 focused tests PASS12.79s. Changed delivery
+files passed known-pattern secret/path scan; no open offline review finding.
+
+No real env/key read, Live grant, provider request, Owner DB/server change,
+commit/push/merge/tag/release. Prior blocked E2E report is preserved as historical.
+Live requests remain0/1; actual auth/output/usage/API-DB-UI are NOT VERIFIED.
+Owner template is excluded/unread and preserved. No UI change or new browser
+smoke; historical39 groups are not represented as rerun. Await exact-source
+budget/Live approval; do not proceed automatically.
+
+---
+# Claude Live E2E — PREFLIGHT BLOCKED /0 REQUESTS (2026-12-08)
+
+**STOP at V2.0 Final Release Approval Gate.** Owner approved at most1 Haiku5.5
+request/$0.05 only after mandatory source/rate/bounds/guard preflight. Exact
+HEAD1c3ec1272d69c2f6a107c7a95f4f17c5aa327864/source unchanged. Documentary
+model/pricing/schema/output controls checked;60 offline safety tests PASS8.82s
+and separate synthetic one-request50,000 grant test PASS, second dispatch409.
+
+Mandatory full billed input bound remains NOT VERIFIED: inspected structured-
+output docs add billed format instructions without a numeric cap; ticket bytes
+and hardcoded32768 are not verification of the whole provider prompt. No count-
+tokens/model-list/warmup probe. Applied Owner stop-before-Live condition, did not
+load .env/key, create Live grant or start Live API/UI runtime. Physical provider
+requests0, clicks0, no HTTP/elapsed/usage/cost measured, Live auth/output/API→DB→UI/
+restart/edit all NOT VERIFIED. No observed provider authentication/HTTP failure.
+
+[Claude E2E report](CLAUDE_E2E_REPORT.md) and
+[evidence](CLAUDE_E2E_EVIDENCE.json) created;README/TEST_REPORT/HANDOFF updated.
+Offline synthetic cost175 microUSD belongs only to fake grant testing, not Live.
+No Owner DB/server/config change, source/dependency/Git operation or retry.
+Offline managed TestClient/engines closed; no owned E2E server to stop. Existing
+external offline PASS and hosted258/29/93.60% remain valid, not Live proof.
+
+---
+## Published remediation checkpoint
+
+# V2 R3/R4 Git delivery — PUBLISHED / CI PASS (2026-12-08)
+
+**STOP at V2.0 External Remediation Review Gate.** Owner approved the exact
+R3/R4 remediation scope. One20-file commit:
+`1c3ec1272d69c2f6a107c7a95f4f17c5aa327864`, parent reviewed22cf8fa, normally
+pushed to feature/v2.0-customer-support. All20 approved raw hashes/staged blobs/
+diff and known-pattern checks PASS; identity ngotuna23a/confirmed noreply.
+Owner backend/.env.example excluded/unread/metadata preserved; actual .env stays
+ignored/untracked/unread. No application change beyond the approved remediation.
+
+Hosted [CI48022684416](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48022684416)
+PASS at exact1c3ec12, one approved workflow_dispatch on feature ref. Log metrics:
+258 backend PASS39.76s,29 frontend PASS, coverage93.60% (1704 statements/73 misses,
+326 branches/55 partial). Ruff/typecheck/build/secret scan/explicit Mock evaluation
+and fresh dependency installs PASS. Keys were not added to CI; Mock/fake transports
+only, no Live operation. Logs parsed in memory without persisting raw logs/token.
+
+Local HEAD=remote/upstream; main remains26d650634441e91869551ad0a3845cab8bf63f91.
+Annotated v1.0.0 object709fb051672dc79ca7388f87026961d8bbb09a0e and peel remain
+unchanged. Five requested public review documents verified HTTP200/byte-identical
+at exact HEAD. Their statements describe the approved pre-delivery snapshot;
+the Actions run records post-push verification. This completion note and HANDOFF
+are local/uncommitted, not an additional commit or a changed delivery HEAD.
+
+FAIL:none in delivery verification. NOT VERIFIED:new external remediation
+acceptance, actual Claude Live/auth/quality/billing, Owner DB migration/import,
+production deployment/audits and separate egress capture. Prior39 fresh local UI
+groups remain evidence, not a new Git-delivery UI run. No main merge, force push,
+history rewrite, Live request, Owner DB operation, tag/release or new feature.
+Safe execution records:artifacts/v2-remediation-git-delivery-20261208-owner1/.
+
+---
+## Approved pre-delivery remediation snapshot (published in1c3ec12)
+
 # V2 R3/R4 remediation — LOCAL COMPLETE (2026-12-08)
 
 **STOP at V2.0 Remediation Git Approval Gate.** Reviewed baseline/current HEAD

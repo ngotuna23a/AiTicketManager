@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Bangkok",
+  "source_sha": "1c3ec1272d69c2f6a107c7a95f4f17c5aa327864",
+  "branch": "feature/v2.0-customer-support",
+  "overall": "NOT VERIFIED",
+  "stage": "MANDATORY_PREFLIGHT_BLOCKED_BEFORE_LIVE",
+  "gate": "V2.0 Final Release Approval Gate",
+  "authorization": {
+    "provider": "CLAUDE",
+    "model": "claude-haiku-5-5",
+    "maximum_requests": 1,
+    "request_cost_reservation_micro_usd": 50000,
+    "max_output_tokens": 1024,
+    "effort": "low",
+    "sdk_timeout_seconds": 30,
+    "sdk_retries": 0,
+    "redirect": false,
+    "fallback": false,
+    "condition": "Stop before Live if current pricing or conservative bounds cannot be verified"
+  },
+  "preflight": {
+    "source_head_and_no_app_changes": "PASS",
+    "model_rate_output_schema_documentary_check": "PASS",
+    "full_billed_input_bound": "NOT VERIFIED",
+    "blocker_code": "BILLABLE_INPUT_BOUND_NOT_VERIFIED",
+    "reason": "Inspected official structured-output docs add billed format instructions but give no quantitative cap for that extra input. Ticket bytes/static32768 alone do not establish full provider-side bound.",
+    "not_claimed": "No proof the synthetic request would exceed$0.05; no provider failure inferred.",
+    "output_billing": "max_tokens covers thinking+response; usage.output_tokens includes billable thinking",
+    "not_billed_optimization_tokens": "Distinguished from billed structured-format prompt; not all system-added tokens treated as billable",
+    "conditional_nominal_bound_estimate_micro_usd": 18944,
+    "conditional_estimate_is_not_live_cost": true,
+    "sources": [
+      {
+        "title": "Haiku5.5 model",
+        "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+      },
+      {
+        "title": "Pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      {
+        "title": "Structured output prompt modification/token costs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+      },
+      {
+        "title": "Token counting estimates",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+      },
+      {
+        "title": "Thinking output billing/cap",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost"
+      }
+    ],
+    "model_list_count_tokens_warmup_probes": 0
+  },
+  "offline_tests": {
+    "status": "PASS",
+    "tests": 60,
+    "pytest_seconds": 8.82,
+    "junit_seconds": 8.819,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "real_env_loaded": false,
+    "real_keys_read": false,
+    "fake_transports_only": true,
+    "command": "pytest -q tests/v2/test_budget.py tests/v2/test_claude.py tests/v2/test_provider_config.py"
+  },
+  "offline_one_grant_test": {
+    "status": "PASS",
+    "transport": "in-process synthetic fake, no provider HTTP",
+    "fake_calls": 1,
+    "real_provider_requests": 0,
+    "key_lookup": false,
+    "env_file_loaded": false,
+    "one_request_50000_micro_grant": {
+      "provider": "OFFLINE FAKE ONLY",
+      "request_limit": 1,
+      "requests_consumed": 1,
+      "grant_cost_limit_micro_usd": 50000,
+      "reservation_micro_usd": 50000,
+      "synthetic_settled_micro_usd": 175,
+      "synthetic_op_state": "SETTLED",
+      "second_fake_classify_status": 409,
+      "second_dispatch_denied": true
+    },
+    "configured_bounds": {
+      "input_tokens": 32768,
+      "output_tokens": 1024,
+      "nominal_cost_if_input_bound_valid_micro_usd": 18944
+    },
+    "not_live_bound_verification": true,
+    "live_grant_created": false,
+    "owner_db_accessed": false,
+    "owned_servers_started": 0,
+    "cleanup": "managed clients/engines closed"
+  },
+  "live": {
+    "attempted": false,
+    "physical_request_count": 0,
+    "ui_classify_clicks": 0,
+    "application_intents": 0,
+    "model_invoked": null,
+    "http_status": null,
+    "elapsed_seconds": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "estimated_cost_micro_usd": null,
+    "invoice_cost_micro_usd": null,
+    "live_grant_created": false,
+    "live_ledger": null,
+    "live_reservation_created": false,
+    "uncertain_live_reservation": false,
+    "authentication": "NOT VERIFIED",
+    "structured_output": "NOT VERIFIED",
+    "category": null,
+    "priority": null,
+    "summary": null,
+    "classification_source": null,
+    "classified_at": null,
+    "ticket_status_unchanged": "NOT VERIFIED",
+    "api_db_ui": "NOT VERIFIED",
+    "reload_and_backend_restart_persistence": "NOT VERIFIED",
+    "human_review_edit": "NOT VERIFIED",
+    "credential_presence_conflict": "NOT INSPECTED",
+    "private_key_load_executed": false,
+    "retry": 0,
+    "fallback": 0,
+    "extra_grant": 0
+  },
+  "cleanup": {
+    "status": "PASS",
+    "owned_e2e_servers_started": 0,
+    "owned_e2e_servers_stopped": 0,
+    "ports_allocated": [],
+    "managed_offline_clients_engines_closed": true,
+    "owner_servers_stopped": false,
+    "owner_database_accessed": false,
+    "private_env": "unread/unloaded/unmodified/not copied/hashed",
+    "owner_template": "unread/metadata matches initial",
+    "offline_synthetic_db": "retained only under ignored artifacts; never a Live DB/grant"
+  },
+  "PASS": [
+    "exact source",
+    "documentary model/rates/schema/output controls",
+    "60 offline tests",
+    "one-request fake grant/second-dispatch denial",
+    "private config containment",
+    "cleanup"
+  ],
+  "FAIL": [],
+  "NOT VERIFIED": [
+    "mandatory full input bound",
+    "all real Claude authentication/output/E2E/usage/billing/persistence/human-edit criteria"
+  ],
+  "prior_offline_evidence": "External review PASS; hosted258 backend+29 frontend/93.60% remains separate evidence",
+  "documentation_paths": [
+    "README.md",
+    "docs/TEST_REPORT.md",
+    "docs/PROGRESS.md",
+    "docs/HANDOFF.md",
+    "docs/CLAUDE_E2E_REPORT.md",
+    "docs/CLAUDE_E2E_EVIDENCE.json"
+  ],
+  "documentation_security": {
+    "status": "PASS known patterns",
+    "candidate_docs": 6,
+    "findings": [],
+    "limits": "Only safe documentation scanned; private env/Owner template deliberately not inspected"
+  },
+  "source_schema_dependency_changes": false,
+  "git_ref_index_history_mutations": false,
+  "record_scope": "Original root fields are historical blocked-preflight evidence; current_checkpoint supersedes workspace/budget readiness only.",
+  "current_checkpoint": {
+    "date": "2026-12-08",
+    "gate": "FINAL BUDGET EXTERNAL REVIEW GATE",
+    "git_delivery_authorized": true,
+    "workspace_global": {
+      "status": "PASS",
+      "evidence_type": "Owner Console evidence / Owner-provided attestation",
+      "date": "2026-12-08",
+      "workspace_geo": "United States (storage; distinct from inference geography)",
+      "inference_geo": "Global by default, any geo allowed",
+      "admin_api_verification": false,
+      "independently_reobserved_in_this_git_delivery": false,
+      "raw_console_images_committed": false,
+      "workspace_id_committed": false,
+      "credentials_read": false,
+      "scope": "Workspace setting accepted from Owner report of Console image reviewed by Owner and ChatGPT; not proof of runtime authentication or immutable future configuration"
+    },
+    "budget_guard": "PASS offline;265 backend/29 frontend/93.69% combined",
+    "input_bound_tokens": 1000000,
+    "max_output_tokens": 1024,
+    "conservative_estimated_cost_micro_usd": 502560,
+    "approved_reservation_micro_usd": 550000,
+    "global_cap_micro_usd": 5000000,
+    "invoice_hard_cap": false,
+    "claude_live": "NOT VERIFIED",
+    "physical_live_requests": 0,
+    "live_grants_created": 0,
+    "admin_api_requests": 0,
+    "provider_key_loaded": false,
+    "live_approval_required": true,
+    "hosted_ci": "PENDING exact-HEAD publication verification"
+  }
+}

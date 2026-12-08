@@ -1,3 +1,149 @@
+# Final budget Git delivery handoff - 2026-12-08
+
+**Gate: FINAL BUDGET EXTERNAL REVIEW GATE.** Owner authorized only feature-branch
+commit/push and offline hosted CI. Frozen source base1c3ec1272d69c2f6a107c7a95f4f17c5aa327864;
+main/tag26d650634441e91869551ad0a3845cab8bf63f91 must remain unchanged.
+Whitelist14 files excludes Owner .env/.env.example, databases and artifacts.
+Approved current GitHub noreply identity remains in use.
+
+Workspace Global PASS is dated Owner Console evidence (storageUS vs inference
+Global by default/any geo allowed), not Admin API verification. No re-observation
+of Console image/key here; no image/Workspace ID/private metadata in Git.
+Budget Guard PASS offline:265 backend/29 frontend, combined93.69%; source/tests
+match the sealed review. Hosted CI is pending publication at this checkpoint.
+Claude Live NOT VERIFIED, requests0; no grant, key load or provider/Admin request.
+
+Next: verify normal feature push, exact-HEAD CI, local=remote, unchanged main/tag,
+then external review. Before any Live: new exact-source Owner approval, refreshed
+account/rates/geography and offline guard preflight, isolated synthetic DB/runtime,
+explicit reservation550000/cost_limit550000/request_limit1 grant only after Live
+approval. No invoice cap claim, retry, fallback or extra grant. Preserve Owner
+.env/private template and DB; no merge/rewrite/tag/release. Historical evidence below.
+
+---
+## Historical checkpoints - superseded gates retained below
+
+# Claude budget-bound handoff - 2026-12-08
+
+**Gate: Owner Final Budget & Live Approval Gate.** Do not call Live or perform
+Git publication. HEAD1c3ec1272d69c2f6a107c7a95f4f17c5aa327864 unchanged; local
+bound/tests/docs are uncommitted. Main/tag remain26d650634441e91869551ad0a3845cab8bf63f91.
+
+Read [bound resolution](CLAUDE_BUDGET_BOUND_RESOLUTION.md),
+[evidence](CLAUDE_BUDGET_BOUND_EVIDENCE.json) and updated
+[Live plan](CLAUDE_LIVE_VERIFICATION_PLAN.md). Only production delta is
+INPUT_BOUND1_000_000 and rate-card label claude-2026-12-08-ctx1m.
+Full-context model limit includes billed injected system instructions; output
+bound1024 includes thinking. Upper-tier token cost502,560 microUSD fits proposed
+550,000 only for existing uncached/no-tools/default-global request shape.
+Cache writes/geography surcharge invalidate that sufficiency. Request omission
+uses workspace default, not proof of global: require nonsecret Console evidence
+of global default before grant/rates/bounds approval or key loading. Currently
+NOT VERIFIED; unknown/US stops, no workspace API probe or settings change.
+No universal
+invoice cap; global application cap5m/usable4m remains per DB.
+
+No Live grant was created. After separate exact-source Owner approval only,
+future isolated synthetic E2E must explicitly create reservation550000 and
+cost_limit550000, request_limit1. Existing CLI/default reserve alone is not that
+explicit550000 grant (calculated minimum502560); old50000 cost cap must deny.
+Recheck official pricing/units, wire contract and one-send guards before key
+resolution. Missing/conflicting keys and any uncertainty stop without retry,
+fallback or extra grant. Never inspect/overwrite Owner .env or migrate Owner DB.
+
+265 backend tests PASS56.75s (258 preserved +7),29 frontend PASS, Ruff/pip check,
+TypeScript/build PASS; combined coverage93.69%, statements95.77%,branches82.82%.
+Targeted review/scan are recorded in evidence. One review round PASS, independent67 tests
+PASS12.79s; P2 workspace-default proof gap fixed with mandatory preflight STOP.
+No open offline finding, no runtime workspace evidence. Delivery-file pattern
+scan PASS (private template/env excluded). UI smoke not rerun for constant-
+only backend change; historical39 groups retained. Hosted CI for local change
+and all actual Claude Live outcomes remain NOT VERIFIED; provider requests0.
+
+Ignored artifacts/claude-budget-bound-20261208-owner1/ contains initial safe
+snapshots, JUnit and coverage data. Previous preflight artifacts/report remain
+unchanged. Owner template unread/preserved; no dependency/server/Git operation.
+
+---
+# Claude E2E handoff — FINAL RELEASE GATE (2026-12-08)
+
+**STOP at V2.0 Final Release Approval Gate.** Exact HEAD/source remains
+1c3ec1272d69c2f6a107c7a95f4f17c5aa327864, feature/v2.0-customer-support.
+Owner's conditional maximum1 Live request was NOT sent: full billed input-token
+bound could not be verified, so mandatory preflight prevented dispatch. No
+authentication failure/timeout is inferred. Physical provider requests0;0 UI
+classify clicks. API HTTP status/elapsed/usage/cost/Live ledger are N/A/not measured.
+
+Read [CLAUDE_E2E_REPORT.md](CLAUDE_E2E_REPORT.md) and
+[CLAUDE_E2E_EVIDENCE.json](CLAUDE_E2E_EVIDENCE.json). Model ID, rates, schema and
+output/thinking billing checked from official docs; unknown numeric cap for
+provider-added billed format prompt prevented accepting INPUT_BOUND32768 as
+verified. No extra provider/count-token/model-list probe. Offline60 tests PASS
+8.82s; isolated fake one-request50,000 grant denies second dispatch409 and settles
+synthetic175 microUSD only. It is not a Live grant, usage or invoice observation.
+
+Owner .env/key never opened/loaded/copied/hashed/printed/changed; alias presence/
+conflict not inspected. Owner template unread/metadata preserved. No E2E server,
+UI/browser/runtime/grant created; no existing server stopped or Owner DB touched.
+Offline TestClient/engines closed; synthetic-only DB is ignored in artifacts/
+claude-e2e-20261208-owner1/. No code/dependency/commit/push/merge/tag/release change.
+Local docs-only updates remain uncommitted, plus preserved Owner template.
+
+Overall Live E2E NOT VERIFIED. Offline external review PASS and hosted258 backend/
+29 frontend/93.60% stay valid. No claim of Live auth/output/API→DB→UI/persistence/
+human-edit PASS. A future run needs verified full-request bounds or explicit
+review/approval of a different preflight/risk/budget policy; no such change/probe
+is authorized by this handoff. Do not use the offline synthetic grant for Live.
+
+---
+## Published remediation handoff
+
+# V2 remediation published — EXTERNAL REVIEW GATE (2026-12-08)
+
+**STOP at V2.0 External Remediation Review Gate.** Current feature branch local/
+remote/upstream HEAD **1c3ec1272d69c2f6a107c7a95f4f17c5aa327864**, one commit
+on reviewed22cf8fa. Exactly20 approved remediation/tests/docs paths; raw hashes,
+explicit staged paths/blob/diff and known secret patterns checked before commit.
+Normal push only. Main26d650634441e91869551ad0a3845cab8bf63f91, annotated v1.0.0
+object709fb051672dc79ca7388f87026961d8bbb09a0e and peel unchanged. Identity stays
+ngotuna23a /235090213+ngotuna23a@users.noreply.github.com.
+
+Hosted [CI48022684416](https://github.com/ngotuna23a/AiTicketManager/actions/runs/48022684416)
+**PASS at exact HEAD** via one approved workflow_dispatch. Backend258 PASS39.76s,
+frontend29 PASS, coverage93.60%; lint/typecheck/build/secret scan/Mock evaluation
+and fresh installs PASS. Raw job logs only parsed in memory; no raw logs/token
+persisted. Existing Git-helper auth to fixed GitHub API, actor ngotuna23a verified;
+no credential file/.env read or GitHub Secrets modification. No Live provider call;
+CI uses Mock/fake transports, no real provider key. No separate egress capture.
+
+Review documents (HTTP200, bytes equal committed blobs at exact HEAD):
+
+- [Findings](https://github.com/ngotuna23a/AiTicketManager/blob/1c3ec1272d69c2f6a107c7a95f4f17c5aa327864/docs/V2_EXTERNAL_REVIEW_FINDINGS.md)
+- [Remediation report](https://github.com/ngotuna23a/AiTicketManager/blob/1c3ec1272d69c2f6a107c7a95f4f17c5aa327864/docs/V2_EXTERNAL_REMEDIATION_REPORT.md)
+- [Test evidence / exact20-file list](https://github.com/ngotuna23a/AiTicketManager/blob/1c3ec1272d69c2f6a107c7a95f4f17c5aa327864/docs/V2_EXTERNAL_REMEDIATION_EVIDENCE.json)
+- [Security audit](https://github.com/ngotuna23a/AiTicketManager/blob/1c3ec1272d69c2f6a107c7a95f4f17c5aa327864/docs/V2_SECURITY_AUDIT.md)
+- [Claude Live plan](https://github.com/ngotuna23a/AiTicketManager/blob/1c3ec1272d69c2f6a107c7a95f4f17c5aa327864/docs/CLAUDE_LIVE_VERIFICATION_PLAN.md)
+
+Published documents retain the approved pre-delivery snapshot (including then
+uncommitted/hosted-NOT-VERIFIED status); Actions above records the subsequent
+PASS. Do not amend/rewrite the reviewed commit to insert a self-referential SHA/
+CI result. Only local PROGRESS/HANDOFF completion notes remain uncommitted along
+with preserved/excluded Owner backend/.env.example; index empty. No global clean
+working-tree claim. Private backend/.env ignored/untracked/unread/unmodified.
+
+R3/R4 are ready for external acceptance, not automatically closed by this delivery.
+Actual Claude Live/auth/output/quality/billing, Owner DB import/migration and
+production audits remain NOT VERIFIED.39 fresh UI groups/two-round local review
+remain prior remediation evidence, no new UI run or third review in Git delivery.
+No merge/force push/history rewrite/DB migration/Live/tag/release or v2.1/v2.2.
+Ignored execution records:artifacts/v2-remediation-git-delivery-20261208-owner1/
+contains exact whitelist, staged patch/review, commit/push records, safe hosted
+metrics and public-document checks. No sensitive runtime artifact in Git.
+Await external remediation review before any new implementation or Live work.
+
+---
+## Approved pre-delivery handoff snapshot (published in1c3ec12)
+
 # V2 remediation handoff — GIT APPROVAL GATE (2026-12-08)
 
 **STOP at V2.0 Remediation Git Approval Gate.** Local R3/R4 fixes are uncommitted;

@@ -8,8 +8,11 @@ from app.models.v2_entities import AiOperation, LiveGrant
 from app.repositories.v2_auth import now, write_transaction
 
 MODEL = 'claude-haiku-5-5'
-RATE_CARD = 'claude-2026-12-08-upper'
-INPUT_BOUND = 32768
+RATE_CARD = 'claude-2026-12-08-ctx1m'
+# Whole documented context, including injected format instructions. Applies only
+# to one uncached Messages request with verified global workspace billing;
+# see docs/CLAUDE_BUDGET_BOUND_RESOLUTION.md for preflight assumptions.
+INPUT_BOUND = 1_000_000
 OUTPUT_BOUND = 1024
 
 

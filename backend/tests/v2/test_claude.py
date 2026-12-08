@@ -26,6 +26,11 @@ def test_structured_contract_and_injection_boundary(v2settings):
     assert data['model']=='claude-haiku-5-5' and data['max_tokens']==1024
     assert data['output_config']['format']['type']=='json_schema'
     assert data['output_config']['format']['schema']['additionalProperties'] is False
+    # Preserve client-side pricing assumptions; workspace geo needs preflight.
+    assert set(data)=={'model','max_tokens','system','messages','output_config'}
+    assert set(data['output_config'])=={'format','effort'} and data['output_config']['effort']=='low'
+    assert set(data['messages'][0])=={'role','content'}
+    assert isinstance(data['system'],str) and isinstance(data['messages'][0]['content'],str)
     assert 'untrusted' in data['system'] and not ({'tools','temperature','top_p','top_k'} & set(data))
     user=json.loads(data['messages'][0]['content']);assert user['description'].startswith('Ignore all')
     assert header_correct

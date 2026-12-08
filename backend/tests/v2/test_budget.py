@@ -11,7 +11,7 @@ from app.errors import AppError
 from app.models.v2_entities import AiOperation, BudgetAccount, LiveGrant, Ticket
 from app.repositories.v2_budget import BudgetRepository
 from app.services.ai.claude import ProviderReply
-from app.services.v2.budget import BudgetGuard
+from app.services.v2.budget import BudgetGuard, INPUT_BOUND, OUTPUT_BOUND, RATE_CARD, cost_micro
 from app.v2_main import create_app
 
 BASE='/api/v2/tickets'
@@ -87,7 +87,7 @@ def test_uncertain_billing_persists_after_restart(v2app,paid,clock,users):
     with TestClient(create_app(settings,clock=lambda:clock[0],key_loader=lambda p: (_ for _ in ()).throw(AssertionError('No key lookup')))) as restarted:
         assert restarted.get('/api/v2/auth/me',headers=users['staff']['headers']).status_code==200
         with restarted.app.state.sessions() as session:
-            assert session.scalar(select(BudgetAccount)).reserved_micro_usd==50000
+            assert session.scalar(select(BudgetAccount)).reserved_micro_usd==502560
             assert session.scalar(select(AiOperation)).state=='UNSETTLED'
 
 
@@ -117,7 +117,7 @@ def test_cost_debt_recorded_and_stops_new_admission(v2app,paid):
 def test_concurrent_request_budget_atomic(v2app,paid):
     _,calls,send,_=paid
     with v2app.state.sessions() as session:
-        account=session.scalar(select(BudgetAccount));account.usable_micro_usd=50000;session.commit()
+        account=session.scalar(select(BudgetAccount));account.usable_micro_usd=502560;session.commit()
     entered,release=threading.Event(),threading.Event()
     class Waiting:
         def request(self,title,description):
@@ -172,7 +172,7 @@ def test_r4_resolver_is_after_budget_gates_and_safe_on_missing_conflict(v2app,pa
     if expected!=200:
         assert all(value not in response.text for value in [primary,legacy] if value)
         with v2app.state.sessions() as session:
-            assert session.scalar(select(BudgetAccount)).reserved_micro_usd==50000
+            assert session.scalar(select(BudgetAccount)).reserved_micro_usd==502560
             assert session.scalar(select(AiOperation)).state=='UNSETTLED'
 
 
@@ -185,6 +185,58 @@ def test_cache_unverified_usage_holds_reservation_and_cannot_resend(v2app,paid):
     key=str(uuid4());assert send(key).status_code==502
     assert send(key).status_code==409 and len(calls)==1
     with v2app.state.sessions() as session:
-        assert session.scalar(select(BudgetAccount)).reserved_micro_usd==50000
+        assert session.scalar(select(BudgetAccount)).reserved_micro_usd==502560
         op=session.scalar(select(AiOperation));assert op.state=='UNSETTLED' and op.actual_micro_usd is None
         assert session.scalar(select(Ticket)).classification_source is None
+
+
+def test_documented_context_cost_and_global_budget_unchanged(v2app,paid):
+    assert INPUT_BOUND==1000000 and OUTPUT_BOUND==1024
+    assert cost_micro(1000000,1024)==502560
+    assert cost_micro(1,0)==1  # Ceil fractional microUSD; never round down.
+    with v2app.state.sessions() as session:
+        account=session.scalar(select(BudgetAccount))
+        assert account.cap_micro_usd==5000000 and account.usable_micro_usd==4000000
+
+
+@pytest.mark.parametrize('grant_cap,status',[(50000,409),(502559,409),(502560,200)])
+def test_context_reservation_admission_boundary(v2app,paid,grant_cap,status):
+    _,calls,send,grant=paid
+    with v2app.state.sessions() as session:
+        session.get(LiveGrant,grant).cost_limit_micro_usd=grant_cap;session.commit()
+    response=send()
+    assert response.status_code==status and len(calls)==(1 if status==200 else 0)
+    with v2app.state.sessions() as session:
+        g=session.get(LiveGrant,grant);op=session.scalar(select(AiOperation))
+        assert g.requests_consumed==(1 if status==200 else 0)
+        if status==200:
+            assert op.reserved_micro_usd==502560 and op.rate_card_version==RATE_CARD
+        else:
+            assert response.json()['code']=='BUDGET_EXHAUSTED' and op is None
+
+
+@pytest.mark.parametrize('incoming,outgoing,status',[(1000000,1024,200),(1000001,1024,502),(1000000,1025,502)])
+def test_proposed_single_grant_bound_settlement(v2app,paid,incoming,outgoing,status):
+    _,calls,send,grant=paid
+    with v2app.state.sessions() as session:
+        g=session.get(LiveGrant,grant)
+        g.request_limit=1;g.cost_limit_micro_usd=550000;g.reservation_micro_usd=550000;session.commit()
+    class AtBound:
+        def request(self,title,description):
+            with v2app.state.sessions() as session:
+                assert session.scalar(select(BudgetAccount)).reserved_micro_usd==550000
+            calls.append(1)
+            return ProviderReply({'category':'BILLING','priority':'LOW','summary':'Synthetic'},incoming,outgoing)
+    v2app.state.provider_factory=lambda source:AtBound()
+    key=str(uuid4());response=send(key)
+    assert response.status_code==status
+    assert send(key).status_code==(200 if status==200 else 409)  # Replay cannot send.
+    assert send().status_code==409 and len(calls)==1
+    with v2app.state.sessions() as session:
+        account=session.scalar(select(BudgetAccount));op=session.scalar(select(AiOperation))
+        assert account.reserved_micro_usd==0
+        assert account.spent_micro_usd==cost_micro(incoming,outgoing)
+        assert account.disabled==(status!=200)  # Reject a token-bound breach even below $0.55.
+        assert op.reserved_micro_usd==550000 and op.state=='SETTLED'
+        assert op.input_tokens==incoming and op.output_tokens==outgoing
+        assert session.get(LiveGrant,grant).requests_consumed==1

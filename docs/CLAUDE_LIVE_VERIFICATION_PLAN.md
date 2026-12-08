@@ -1,4 +1,72 @@
+# Owner-approved budget / Git delivery checkpoint - 2026-12-08
+
+Stop at **FINAL BUDGET EXTERNAL REVIEW GATE**. This approval publishes frozen
+budget-bound changes only; it does not authorize any Live request or grant.
+Workspace Global is now **PASS from Owner Console evidence**: workspace storage
+geo United States; inference Global by default, any geo allowed. No Admin API
+was called, no key inspected, no settings changed, no raw image/Workspace ID
+committed. The image review is reported by Owner, not re-observed in this task.
+
+Accepted limits: exact claude-haiku-5-5, input1,000,000, output1024, effort low,
+SDK timeout30s/retries0, no redirect/fallback, single-request reservation/cap
+550,000 microUSD; estimated token bound502,560, global cap5m/usable4m unchanged.
+This reservation is not a provider invoice cap. No Live grant has been created.
+
+After external review and a separate exact-source Live approval only: recheck
+Console/account conditions and official model/rates/billing units, confirm global
+inference and no cache/tool/geo surcharge; unknown or US stops. Then use NEW
+synthetic DB/free ports and run offline one-send/budget preflight before lazy key
+resolution. Do not read private configuration outside the approved backend
+runtime. Create an explicit reservation550000/cost_limit550000/request_limit1
+persisted grant only when separately authorized. No model-list/token-count/
+Admin API/warmup probe; no retry/additional grant/fallback if uncertain.
+Actual authentication/structured output/usage/E2E remain NOT VERIFIED; sends0.
+
+See [current report](CLAUDE_BUDGET_BOUND_RESOLUTION.md) and
+[evidence](CLAUDE_BUDGET_BOUND_EVIDENCE.json). Earlier NOT VERIFIED workspace
+statements below are historical, superseded by the dated Owner evidence above.
+
+---
+## Historical Live preparation checkpoints
+
 # Claude Live Verification Plan — NOT AUTHORIZED / NOT EXECUTED
+
+## Current bound checkpoint — 2026-12-08
+
+The [budget bound resolution](CLAUDE_BUDGET_BOUND_RESOLUTION.md) supersedes the
+older 32,768 input assumption and $0.05 proposal below. Previous preflight sent
+zero requests. Current work is offline only; stop at **Owner Final Budget & Live
+Approval Gate**. The local bound change is not part of reviewed HEAD
+`1c3ec1272d69c2f6a107c7a95f4f17c5aa327864`; bind any later approval to exact
+source hashes/review evidence. No Live grant/runtime is created now.
+
+For a future separately approved synthetic E2E: recheck the linked official
+sources and exact adapter request contract; require one request, cost limit
+**550,000**, explicit `reservation_micro_usd=550000`, output1024, effort low,
+HTTP/SDK timeout30s, retries0. Input policy is the full **1,000,000** context;
+upper-tier token cost is **502,560 microUSD**. Global cap5,000,000 / usable4,000,000
+stay unchanged. Do not use a legacy50,000 grant; admission must deny it.
+
+No prompt caching, tools, compaction, batch/agent runtime, fast/service-tier or
+US-geography override is allowed by this proof. Wire omission does not establish
+global: provider uses workspace `default_inference_geo`. Before verifying the
+grant's rates/bounds, require nonsecret Console evidence that the effective
+workspace default is **global**. Currently **NOT VERIFIED**. If US or unknown,
+STOP before credential loading/grant/dispatch; do not call a workspace API probe
+or change account configuration. Check the actual wire shape with fake
+transport before execution. Cache writes/US multiplier invalidate $0.55
+sufficiency. An estimate, env budget variable or local ledger is not an invoice
+cap. Any changed rate/feature/uncertain assumption stops preflight before key
+resolution. Do not add a count-token/model-list/warmup probe.
+
+Only after separate Owner Live approval: isolated NEW synthetic DB and free
+ports, existing lazy alias resolver, no private config overwrite, one UI Classify
+click, then existing API/SQLite/UI/reload/restart/manual-edit checks below. No
+retry/new grant/fallback after any failure. Preserve unknown reservations and
+stop only owned processes. Real key/account availability remains uninspected.
+
+---
+## Historical preparation snapshots — superseded where noted above
 
 ## R3/R4 remediation configuration checkpoint —2026-12-08
 

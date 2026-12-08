@@ -198,7 +198,16 @@ stateDiagram-v2
 3. Calculate upper-bound reservation including system/schema overhead and all
    billable output/thinking units; round up and add margin. Proposed per-request
    minimum reserve50,000 microUSD ($0.05), never use this minimum instead of a
-   larger calculated bound. Until bounds are validated, paid mode remains off.
+   larger calculated bound. The current [context-bound policy](../CLAUDE_BUDGET_BOUND_RESOLUTION.md)
+   computes502,560 microUSD for1M input plus1024 output at upper-tier rates;
+   the future single-E2E proposal explicitly reserves550,000. Cache/geography
+   modifiers are excluded; workspace default must be verified global, since
+   request omission alone does not prove it. Owner Console evidence dated
+   2026-12-08 now accepts workspace inferenceGlobal PASS (storageUS is distinct),
+   not Admin API verification. Recheck before future approved Live; unknown/US
+   stops before Live grant creation/key loading. A50,000-only grant now fails admission. This is a
+   conditional application reservation, not a provider invoice cap. Paid mode
+   remains off pending separate exact-source/budget/Live approval.
    Maximum text bytes/system/schema and total output1024 are hard bounded; no
    character/4 token assumption. No cache/tools/batch/automatic model upgrades.
 4. BEGIN IMMEDIATE (short): check budget and grant expiry/count/cost, unique

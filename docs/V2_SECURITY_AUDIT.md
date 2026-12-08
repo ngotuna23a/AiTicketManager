@@ -1,4 +1,37 @@
+# Final budget Git delivery security checkpoint - 2026-12-08
+
+Workspace Global **PASS according to Owner Console evidence**, not Admin API:
+storage geo United States, inference Global by default/any geo allowed. No raw
+image, Workspace ID, provider key or personal information is committed. No key
+is read or loaded; no .env, Owner DB, account setting or dependency is changed.
+The previous workspace NOT VERIFIED statements below are historical snapshots.
+
+Only the approved Budget Guard constants/tests/docs are published. Exact14-file
+whitelist, raw/staged hashes, staged diff, path/secret scan and current approved
+GitHub noreply identity must pass before commit; Owner template remains excluded.
+Actual Live requests0, no Live grant. Offline guard remains PASS; conditional
+reservation is not an invoice cap. Hosted CI evidence follows publication.
+Stop at FINAL BUDGET EXTERNAL REVIEW GATE. Prior security findings/limits remain.
+
+---
 # V2.0 Final Local Security Audit
+
+## Budget-bound adjustment checkpoint —2026-12-08
+
+Only production change since reviewed1c3ec127: whole-context input policy1M and
+ledger version. Account caps, atomic admission, dispatch/idempotency and unknown-
+usage handling are unchanged. Legacy50,000 grants deny before provider access;
+502,560 is the calculated minimum. The future550,000 one-request proposal needs
+separate Owner approval and an explicit reservation, with no cache/tools/geo
+modifiers and verified global workspace default. Omission alone does not prove
+global; workspace geography is NOT VERIFIED, and unknown/US must stop preflight
+before a Live grant/key load. Over-bound usage still records debt and disables admission. See
+[assumptions and residual billing risks](CLAUDE_BUDGET_BOUND_RESOLUTION.md).
+No real credentials/config/Owner DB were read or changed; Live requests0.
+Local full suite265/29, lint, typecheck/build and pip check PASS. Pattern-scan
+scope/results and targeted Independent Review are recorded in the linked
+[evidence](CLAUDE_BUDGET_BOUND_EVIDENCE.json); this is not a fresh dependency
+advisory-database audit or provider invoice verification.
 
 ## External R3/R4 remediation — current checkpoint2026-12-08
 
