@@ -1,3 +1,38 @@
+# v2.0.0 release verification - 2026-12-08
+
+Frozen source15f40270bd96c55b096baf589bdbec647fd16ff8: full265 backend tests PASS
+66.41s,29 frontend tests PASS, Ruff/pip check/TypeScript/build PASS. Combined
+coverage93.69%: statements1632/1704, branches270/326. Current JUnit/coverage are
+in ignored artifacts/v2-release-20261208-owner1/; public summary/gaps in
+[V2_RELEASE_EVIDENCE.json](V2_RELEASE_EVIDENCE.json). Hosted feature/main CI
+verification follows at exact SHAs before release publication; final run links
+are attached to the GitHub Release receipt.
+
+No UI smoke rerun: prior39 groups/screenshots are historical only. Claude Live
+NOT VERIFIED,0 requests, permission revoked. No fresh dependency-advisory audit
+or clean-clone installation is represented as executed. No source/dependency
+changes. Historical failures/fixes remain below. Gate: V2.0 RELEASE COMPLETED -
+OWNER REVIEW GATE.
+
+---
+## Historical test checkpoints
+
+# Claude E2E UI preflight - 2026-12-08
+
+Exact source15f40270bd96c55b096baf589bdbec647fd16ff8 remains unchanged.
+67 focused budget/Claude/config tests PASS12.18s with synthetic fixtures/fake
+transports; no real env/key or network request. Hosted265/29/93.69% remains prior
+exact-source evidence, not a fresh full-suite/coverage run in this phase.
+UI preflight FAIL: native and browser kernels terminate during Windows sandbox
+setup. Overall Claude Live NOT VERIFIED; app intents0, physical sends0, clicks0.
+No Live DB/grant/runtime/ports, HTTP/elapsed/usage/cost/ledger/restart/edit data.
+Nulls in [current evidence](CLAUDE_E2E_EVIDENCE.json) mean unavailable, not zero
+observed usage. No provider failure inferred. Cleanup PASS; no Owner server/DB
+interaction. Recommend Offline MVP. Gate: V2.0 FINAL RELEASE APPROVAL GATE.
+
+---
+## Historical test checkpoints
+
 # Final budget Git delivery verification checkpoint - 2026-12-08
 
 Frozen application/test hashes match the sealed bound review. Local evidence:

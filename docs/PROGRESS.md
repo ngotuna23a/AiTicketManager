@@ -1,3 +1,57 @@
+# v2.0.0 Offline MVP release package - 2026-12-08
+
+**Final gate: V2.0 RELEASE COMPLETED - OWNER REVIEW GATE.** Owner approved
+publication/PR merge/annotated tag/GitHub Release after exact-HEAD CI PASS.
+Reviewed source15f40270bd96c55b096baf589bdbec647fd16ff8, source/dependencies
+frozen; seven prior doc hashes matched. Whitelist is9 documentation files:
+those7 plus V2_RELEASE_NOTES.md and V2_RELEASE_EVIDENCE.json. No Owner private
+template/config/DB changes.
+
+Local full265 backend PASS66.41s,29 frontend/Ruff/pip check/typecheck/build PASS;
+combined coverage93.69%. README rewritten in English for clean-clone Offline
+Mock/bootstrap/permissions/architecture/security/testing/screenshots/known limits.
+[Release notes](V2_RELEASE_NOTES.md) and [evidence](V2_RELEASE_EVIDENCE.json)
+record actual checks and coverage gaps. UI smoke not rerun;39 historical groups
+remain historical. Production and Claude Live NOT VERIFIED; Live requests0.
+Owner revoked Live permission; no further sandbox investigation/retry/grant.
+
+This is the pre-publication documentation checkpoint. Execution order is normal
+feature push -> exact-feature CI -> PR/merge (no conflict, no history rewrite) ->
+exact-main CI -> annotated v2.0.0 -> publish release. Stop on any conflict/CI FAIL/
+security finding/out-of-scope change. Preserve v1.0.0 tag and Owner template.
+Final main/tag SHAs, PR and hosted CI results are published in the authoritative
+[GitHub Release receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.0.0)
+and final Owner handoff; they cannot be embedded self-referentially in this commit.
+No v2.1/v2.2 work or automatic deployment follows the final gate.
+
+---
+## Historical checkpoints
+
+# Approved Claude E2E stopped at UI preflight - 2026-12-08
+
+**STOP at V2.0 FINAL RELEASE APPROVAL GATE.** Exact approved HEAD
+15f40270bd96c55b096baf589bdbec647fd16ff8, frozen source/dependencies unchanged.
+Official model/rates/context/format billing rechecked; current dated Owner Global
+Console evidence accepted without duplicate screenshot/Admin API.67 focused
+safety tests PASS12.18s (synthetic DB/fake transport, explicit550000/request1).
+
+Preflight FAIL at UI environment: computer-use and cua kernels both exit during
+Windows sandbox helper setup, before a surface/customer/ticket/staff workflow.
+Stopped before real env/key, Live DB/runtime/ports/grant or SDK/provider request.
+App intents0, physical sends0, clicks0; HTTP/elapsed/usage/geography/cost/ledger/
+Live output/reload/restart/edit all NOT VERIFIED. No provider failure inferred.
+No retry, fallback, probe, budget expansion or another remediation cycle.
+
+Updated7 requested docs; historical preflight and Git delivery records preserved
+in report/evidence. Offline fixtures closed; no owned Live server to stop and
+no Owner DB/server/private config change. Owner template content unread;
+metadata verified at seal. No source/dependency/commit/push/merge/tag/release.
+Recommend v2.0 Offline MVP with Claude Live NOT VERIFIED. Future execution needs
+available UI environment and explicit Owner direction after this gate.
+
+---
+## Historical checkpoints
+
 # Final budget Git delivery - 2026-12-08
 
 **STOP at FINAL BUDGET EXTERNAL REVIEW GATE.** Owner approved commit/push only

@@ -1,3 +1,68 @@
+# v2.0.0 Offline MVP release handoff checkpoint - 2026-12-08
+
+**Final stop: V2.0 RELEASE COMPLETED - OWNER REVIEW GATE.** Owner approved
+normal feature publication, PR merge, exact-main CI, annotated v2.0.0 and GitHub
+Release only after checks PASS. Keep v1.0.0/history unchanged; no force push.
+Reviewed source baseline15f40270bd96c55b096baf589bdbec647fd16ff8; application,
+locks and dependencies frozen. All7 initial documentation hashes matched.
+Whitelist9 docs includes README, E2E report/evidence, TEST_REPORT, V2_SECURITY_AUDIT,
+PROGRESS, HANDOFF plus V2_RELEASE_NOTES and V2_RELEASE_EVIDENCE. Owner .env and
+private .env.example remain unread/unmodified/excluded; no Owner DB access.
+
+Local release regression265 backend PASS66.41s,29 frontend PASS,93.69% combined
+coverage; Ruff/pip check/typecheck/build PASS. Hosted exact-feature and merged-main
+CI are publication gates; see the final [GitHub Release receipt](https://github.com/ngotuna23a/AiTicketManager/releases/tag/v2.0.0)
+for actual main/tag SHAs, PR and run URLs after execution. This committed file
+is a pre-publication checkpoint, not a claim that future checks already ran.
+
+Owner accepts Offline MVP and **revokes prior Live authorization**. Actual Claude
+Live requests0, Live NOT VERIFIED; sandbox UI startup failure establishes no key/
+adapter defect. Do not investigate sandbox, retry, create grants or call provider/
+Admin/model/token probes. Retain Claude/Budget Guard; no invoice hard-cap claim.
+UI smoke not rerun (prior39 groups/screenshots historical). Production readiness
+NOT VERIFIED. No dependency/source/migration changes or deployment. Future v2.1
+Conversation/Assignment and v2.2 Admin Portal/Account Management remain backlog.
+
+Final cleanup must preserve Owner changes and leave no owned Live test servers.
+Release scripts/evidence snapshots reside only in ignored artifacts/v2-release-
+20261208-owner1/. Stop after the approved release; no additional work is authorized.
+
+---
+## Historical checkpoints
+
+# Claude E2E handoff - UI preflight blocker (2026-12-08)
+
+**Gate: V2.0 FINAL RELEASE APPROVAL GATE.** Source HEAD remains
+15f40270bd96c55b096baf589bdbec647fd16ff8, feature/v2.0-customer-support.
+Read [current report](CLAUDE_E2E_REPORT.md) and
+[current evidence](CLAUDE_E2E_EVIDENCE.json) current_checkpoint. Historical root
+preflight and checkpoint_history remain unchanged evidence of earlier phases.
+
+Owner approved one Haiku5.5 request/reservation550000, but no request was sent:
+computer-use @oai/sky and cua.getState kernels cannot initialize due to Windows
+sandbox helper setup errors. No UI workflow, customer/ticket/staff identity,
+Live test DB/runtime/ports/grant/key load or SDK construction. Live app intent0,
+physical sends0, clicks0; no HTTP/elapsed/tokens/geography/cost/ledger observations.
+This is an environment blocker, not observed Claude authentication/provider FAIL.
+
+Documentary preflight PASS uses accepted1M context/1024 output and upper rates;
+Workspace Global PASS is Owner's current dated Console evidence, not Admin API.
+67 focused tests PASS12.18s; explicit550000 request1 and physical-send protections
+verified offline only. Prior hosted265/29/93.69% retained, not rerun full coverage.
+No real key/env read/copy/hash/change, Owner DB/server access, source/dependency/
+Git mutation. Synthetic fixtures closed; no owned Live process needs stopping.
+Owner .env.example preserved outside delivery; never read its private contents.
+
+Recommendation: release v2.0 Offline MVP, Claude Live NOT VERIFIED. Do not
+retry via API-only workflow, create grants, expand budget, change source or begin
+another remediation cycle automatically. Future attempt needs available approved
+UI tools and explicit Owner direction. Stop here, no publication/release action.
+Ignored artifacts/claude-live-e2e-20261208-owner2/ has safe initial snapshots and
+JUnit; docs-only changes remain uncommitted for Owner review.
+
+---
+## Historical checkpoints
+
 # Final budget Git delivery handoff - 2026-12-08
 
 **Gate: FINAL BUDGET EXTERNAL REVIEW GATE.** Owner authorized only feature-branch

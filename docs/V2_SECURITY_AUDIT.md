@@ -1,3 +1,41 @@
+# v2.0.0 Offline MVP release security checkpoint - 2026-12-08
+
+Frozen source/lockfiles retained;265 backend/29 frontend, Ruff/typecheck/build,
+pip compatibility and93.69% coverage PASS. Final whitelist/staged known-pattern
+secret/path scan is required before commit; public status recorded in release
+evidence. No real .env/key/Owner DB read or change; private .env.example changes
+remain excluded/unread. No raw Console image, Workspace ID, database or private
+artifact is distributed. Existing dependency advisory results below are historical;
+this release does not claim a fresh advisory scan or production security certification.
+
+Owner accepted Offline MVP, revoked Live permission and stopped further sandbox
+investigation. Claude Live NOT VERIFIED, physical requests0; no inferred key or
+adapter defect. Budget reservations remain conditional per-DB application controls,
+not a provider invoice cap. Mock is deterministic rules, not an LLM. Prior UI
+smoke/screenshots are historical, not rerun. [Release evidence](V2_RELEASE_EVIDENCE.json)
+records gaps/residual risks. Gate: V2.0 RELEASE COMPLETED - OWNER REVIEW GATE.
+
+---
+## Historical security checkpoints
+
+# Claude E2E preflight containment - 2026-12-08
+
+Approved exact SHA15f40270bd96c55b096baf589bdbec647fd16ff8/source unchanged.
+Supported UI kernels failed before UI access; stopped before Live runtime,
+private key loading or grant creation. Provider sends0, Admin/model/token/warmup
+probes0. No Owner env/config/DB/server change, dependency or Git publication.
+67 focused guard/config/send tests PASS12.18s, using synthetic variables/fixtures
+only. Workspace Global remains PASS via current Owner Console attestation, not
+Admin API; no raw image/Workspace ID or credential is added to evidence.
+Live auth/output/usage/geography/settlement remain NOT VERIFIED. Secret-pattern
+scan of changed delivery docs is recorded at final seal; no full history/new
+vulnerability advisory audit is claimed. No invoice cap assertion. Historical
+security findings remain intact. Recommend Offline MVP; no automatic retry or
+remediation cycle. Gate: V2.0 FINAL RELEASE APPROVAL GATE.
+
+---
+## Historical security checkpoints
+
 # Final budget Git delivery security checkpoint - 2026-12-08
 
 Workspace Global **PASS according to Owner Console evidence**, not Admin API:

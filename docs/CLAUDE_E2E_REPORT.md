@@ -1,3 +1,92 @@
+# v2.0.0 Offline MVP release decision - 2026-12-08
+
+Owner accepted the offline release and **revoked all prior Live authorization**.
+Claude Live remains **NOT VERIFIED**, actual requests0. Windows sandbox helper
+startup blocked UI preflight; no key or adapter defect is established. Keep the
+adapter/Budget Guard unchanged for a separately approved future version. No more
+sandbox investigation, Live attempts, grants or provider probes in this release.
+Historical preflight data below is preserved. [Release notes](V2_RELEASE_NOTES.md)
+and [release evidence](V2_RELEASE_EVIDENCE.json) distinguish offline PASS from
+Live/production NOT VERIFIED. Gate: V2.0 RELEASE COMPLETED - OWNER REVIEW GATE.
+
+---
+## Historical preflight checkpoints
+
+# Approved Claude E2E - UI preflight blocked (2026-12-08)
+
+**Overall: NOT VERIFIED. STOP at V2.0 FINAL RELEASE APPROVAL GATE.**
+Exact approved/source SHA: `15f40270bd96c55b096baf589bdbec647fd16ff8`,
+branch `feature/v2.0-customer-support`. Application source/tests/dependencies
+remain frozen. No provider authentication failure or application defect is inferred.
+
+## Remaining blocker and decision
+
+Both supported UI entry points failed before a usable surface existed:
+computer-use `@oai/sky` initialization and browser `cua.getState` each reported
+kernel termination with `windows sandbox failed: helper_unknown_error: setup
+refresh had errors`. This is the automation environment, not a Claude HTTP error.
+The mandated customer/staff UI workflow cannot be performed with these tools.
+No unsupported/custom UI driver or API-only substitute was introduced.
+
+Stopped before credentials, Live DB/runtime/ports or grant creation. No ticket,
+Classify click, SDK construction or provider dispatch. **Live application intents0,
+physical sends0/1**. No retry, fallback, warmup, token/model/Admin API probe or
+additional grant. Do not resume or start another remediation cycle automatically.
+Recommend releasing **v2.0 Offline MVP**, retaining the adapter with **Claude Live
+NOT VERIFIED**. A future run needs an available UI environment and explicit Owner
+direction; no budget expansion or application change is proposed.
+
+## Preflight and acceptance criteria
+
+| Criterion | Result / evidence |
+|---|---|
+| Exact approved source | PASS: HEAD matches, no application/test/dependency/workflow drift; index empty |
+| Official model/rates/billing assumptions | PASS documentary recheck; accepted1M whole-context input covers the billed format system prompt;1024 output includes thinking. No invoice hard-cap claim |
+| Workspace Global and evidence freshness | PASS based on Owner's current dated Console attestation, not Admin API or independent re-observation. Storage United States differs from inference Global by default/any geo allowed. Previously reported expiry is later than this task date; actual credit/key entitlement was not probed. No duplicate screenshot required |
+| Offline reservation/request/send guards | PASS67 tests12.18s: fake transports/synthetic fixtures, explicit550000 reservation/request1, exhausted/uncertain/concurrent/idempotent behavior, physical second-send denial and synthetic missing/conflicting credentials |
+| UI runtime preflight | FAIL: Windows automation kernels unavailable before inventory or any UI action |
+| Customer registration / ticket creation / staff login | NOT VERIFIED: not started |
+| Live authentication / valid Category, Priority, Summary | NOT VERIFIED: no request |
+| Source CLAUDE / classified_at / unchanged ticket status | NOT VERIFIED: no classified ticket |
+| API to SQLite to UI consistency | NOT VERIFIED: no Live runtime/ticket |
+| Reload and backend-restart persistence | NOT VERIFIED: not executed |
+| Human review/edit without another AI request | NOT VERIFIED: no Live output to edit |
+| Actual grant/reservation/settlement/usage ledger | NOT VERIFIED: no Live grant or ledger created; offline fixtures do not count as Live evidence |
+| Returned token/cache/geography metadata | NOT VERIFIED: no provider response |
+| Secret containment / cleanup | PASS: no real key/env read/load/copy/hash/change; no Owner DB/server access; no Live processes to stop |
+
+Approved design limits remain model `claude-haiku-5-5`, input1,000,000/output1024,
+effort low, timeout30s/retries0, reservation/cost cap550,000 microUSD, request1,
+global cap5,000,000/usable4,000,000. Conservative bound502,560 microUSD is a
+design calculation, **not this run's actual cost**. Actual HTTP status, provider
+elapsed time, token usage, returned geography, invoice and settlement are N/A /
+NOT VERIFIED, represented as null in evidence. No uncertain Live reservation exists.
+
+[Model](https://platform.claude.com/docs/en/models/haiku-5-5/overview),
+[pricing](https://platform.claude.com/docs/en/about-claude/pricing),
+[whole-context/thinking semantics](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+and [format-prompt billing](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+were rechecked using public documentation only. No cache/tool/compaction/batch/
+service-tier/US-only feature was enabled. Owner Console evidence is accepted as
+applicable today; it does not prove runtime response geography or future settings.
+
+## Evidence and cleanup
+
+[Sanitized evidence](CLAUDE_E2E_EVIDENCE.json) `current_checkpoint` records this
+attempt. Original root data and `checkpoint_history` preserve earlier blocked
+bound and approved budget/Git delivery evidence. Ignored artifacts under
+`artifacts/claude-live-e2e-20261208-owner2/` contain safe initial doc snapshots
+and focused JUnit.67 tests finished with managed clients/engines closed. No Live
+server/DB/grant/port was created; existing servers were not stopped. Owner private
+template content remains unread and metadata is checked at final seal.
+
+Hosted CI at the approved SHA previously passed265 backend/29 frontend and
+93.69% coverage; this phase ran only the67 focused tests, not another full suite,
+coverage measurement or browser smoke. No commit/push/merge/tag/release.
+
+---
+## Historical E2E and budget checkpoints - preserved below
+
 # Current Claude E2E status - budget Git delivery checkpoint (2026-12-08)
 
 **Claude Live: NOT VERIFIED. Actual provider requests:0.** No Live grant or
