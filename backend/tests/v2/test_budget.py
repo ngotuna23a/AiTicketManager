@@ -142,3 +142,49 @@ def test_revoked_between_reserve_and_dispatch_cancels_safely(v2app,paid,clock,mo
     with v2app.state.sessions() as session:
         assert session.scalar(select(BudgetAccount)).reserved_micro_usd==0
         assert session.scalar(select(AiOperation)).state=='CANCELLED'
+
+
+@pytest.mark.parametrize('primary,legacy,expected',[
+    ('synthetic-primary','',200),('', 'synthetic-legacy',200),
+    ('synthetic-primary','synthetic-conflict',503),('', '',503),
+])
+def test_r4_resolver_is_after_budget_gates_and_safe_on_missing_conflict(v2app,paid,monkeypatch,primary,legacy,expected):
+    import httpx2
+    from app.services.ai.claude import ClaudeClassifier
+    from app.v2_config import provider_key
+    _,_,send,_=paid
+    monkeypatch.setenv('ANTHROPIC_API_KEY',primary);monkeypatch.setenv('CLAUDE_API_KEY',legacy)
+    sent=[];resolved=[]
+    def transport(request):
+        import json
+        sent.append(1)
+        return httpx2.Response(200,json={'id':'msg_synthetic','type':'message','role':'assistant','model':'claude-haiku-5-5',
+            'content':[{'type':'text','text':json.dumps({'category':'BILLING','priority':'LOW','summary':'Synthetic'})}],
+            'stop_reason':'end_turn','stop_sequence':None,'usage':{'input_tokens':100,'output_tokens':50}})
+    def key():resolved.append(1);return provider_key('CLAUDE')
+    v2app.state.provider_factory=lambda source:ClaudeClassifier(v2app.state.settings,key,httpx2.MockTransport(transport))
+    approved=v2app.state.settings
+    v2app.state.settings=replace(approved,live_approved=False)
+    assert send().status_code==503 and not resolved and not sent
+    v2app.state.settings=approved
+    response=send();assert response.status_code==expected and resolved==[1]
+    assert len(sent)==(1 if expected==200 else 0)
+    if expected!=200:
+        assert all(value not in response.text for value in [primary,legacy] if value)
+        with v2app.state.sessions() as session:
+            assert session.scalar(select(BudgetAccount)).reserved_micro_usd==50000
+            assert session.scalar(select(AiOperation)).state=='UNSETTLED'
+
+
+def test_cache_unverified_usage_holds_reservation_and_cannot_resend(v2app,paid):
+    _,calls,send,_=paid
+    class Cached:
+        def request(self,title,description):
+            calls.append(1);return ProviderReply(None,error=AppError(502,'USAGE_UNVERIFIED','Unverified usage.'))
+    v2app.state.provider_factory=lambda source:Cached()
+    key=str(uuid4());assert send(key).status_code==502
+    assert send(key).status_code==409 and len(calls)==1
+    with v2app.state.sessions() as session:
+        assert session.scalar(select(BudgetAccount)).reserved_micro_usd==50000
+        op=session.scalar(select(AiOperation));assert op.state=='UNSETTLED' and op.actual_micro_usd is None
+        assert session.scalar(select(Ticket)).classification_source is None

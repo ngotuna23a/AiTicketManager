@@ -32,13 +32,21 @@ JSON parse; safe errors never echo input/provider/SQL details. No auth token in
 localStorage/sessionStorage/URL. Frontend refresh coalesced per tab; epoch fences
 reject stale reads/mutations after account/session changes without clearing or
 retrying under a new identity. Cross-tab refresh races fail closed, requiring
-reauthentication (accepted limitation).
+reauthentication (accepted limitation). R3 additionally pins active and per-tab
+reload canonical user ID before accepting refresh; mismatch clears and requires
+explicit login. Only nonsecret ID/sign-in marker persist in sessionStorage, never
+tokens/email/passwords. Login/logout notify peers; missed notifications during
+reload are caught by the stored pin. New unpinned tabs may restore legitimately.
 
 Paid admission requires BOTH explicit runtime approval and unexpired persisted
 Owner grant with verified bounds/rates, exact Haiku model and request/cost caps.
 No key lookup before these gates. One physical request hook,SDK retries0,
 redirects disabled,fixed Anthropic HTTPS endpoint; explicit API-key constructor
-avoids SDK credential discovery. SDK2.18 sends Bearer auth; synthetic tests cover
+avoids SDK credential discovery. R4 resolves primary ANTHROPIC_API_KEY or legacy
+CLAUDE_API_KEY lazily; distinct nonempty values fail generic503, equal aliases
+accepted. Historical tuning/budget env names do not override fixed limits;
+see the remediation report/Live plan for the supported contract. SDK2.18 sends
+Bearer auth; synthetic tests cover
 the contract, not real authentication. Keys/headers/raw provider errors never
 enter frontend/reports. Mock independent; Gemini retained in v1 and denied in v2
 pending billing verification. Actual Live approval is absent in this task.

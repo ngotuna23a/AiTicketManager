@@ -68,3 +68,54 @@ def test_wrong_model_denied_before_key(v2settings):
         def forbidden():raise AssertionError('No key lookup permitted')
         with pytest.raises(AppError) as caught:ClaudeClassifier(replace(v2settings,claude_model=model),forbidden).request('T','D')
         assert caught.value.status==503
+
+
+@pytest.mark.parametrize('invalid',[None,123,'',' ',' synthetic-invalid','synthetic-invalid ','synthetic\ninvalid','\u00e9'])
+def test_invalid_key_never_constructs_sdk_or_sends(v2settings,monkeypatch,invalid):
+    def forbidden(*args,**kwargs):raise AssertionError('Invalid key must not construct the SDK')
+    monkeypatch.setattr('app.services.ai.claude.Anthropic',forbidden)
+    with pytest.raises(AppError) as caught:ClaudeClassifier(v2settings,lambda:invalid).request('Synthetic','Description')
+    assert caught.value.status==503 and caught.value.code=='PROVIDER_UNAVAILABLE'
+    assert 'synthetic-invalid' not in caught.value.message
+
+
+@pytest.mark.parametrize('scenario,expected_sends',[('second_send',1),('different_host',0),('different_method',0)])
+def test_physical_send_hook_denies_misbehaving_sdk(v2settings,monkeypatch,scenario,expected_sends):
+    sends=[]
+    class MisbehavingSDK:
+        def __init__(self,**kwargs):self.http=kwargs['http_client'];self.messages=self
+        def __enter__(self):return self
+        def __exit__(self,*args):return False
+        def create(self,**kwargs):
+            if scenario=='different_host':return self.http.post('https://forbidden.synthetic.invalid/collect')
+            if scenario=='different_method':return self.http.get('https://api.anthropic.com/v1/messages')
+            self.http.post('https://api.anthropic.com/v1/messages')
+            return self.http.post('https://api.anthropic.com/v1/messages')
+    monkeypatch.setattr('app.services.ai.claude.Anthropic',MisbehavingSDK)
+    def transport(request):sends.append(1);return httpx2.Response(200,json=message())
+    with pytest.raises(AppError) as caught:
+        ClaudeClassifier(v2settings,lambda:'synthetic-offline-key',httpx2.MockTransport(transport)).request('Synthetic','Description')
+    assert caught.value.code=='REQUEST_BOUND' and len(sends)==expected_sends
+
+
+@pytest.mark.parametrize('cache_field',['cache_creation_input_tokens','cache_read_input_tokens'])
+def test_cache_usage_is_not_treated_as_verified_billing(v2settings,cache_field):
+    usage={'input_tokens':120,'output_tokens':40,cache_field:10};calls=[]
+    def transport(request):calls.append(1);return httpx2.Response(200,json=message(usage=usage))
+    reply=ClaudeClassifier(v2settings,lambda:'synthetic-offline-key',httpx2.MockTransport(transport)).request('Synthetic','Description')
+    assert reply.result is None and reply.error.code=='USAGE_UNVERIFIED'
+    assert reply.input_tokens is None and reply.output_tokens is None and len(calls)==1
+
+
+def test_explicit_resolver_key_prevents_sdk_automatic_discovery(v2settings,monkeypatch):
+    monkeypatch.setenv('ANTHROPIC_API_KEY','synthetic-ambient-key')
+    monkeypatch.setenv('ANTHROPIC_AUTH_TOKEN','synthetic-ambient-auth')
+    monkeypatch.setenv('ANTHROPIC_PROFILE','synthetic-forbidden-profile')
+    def forbidden(*args,**kwargs):raise AssertionError('SDK automatic credential discovery is forbidden')
+    monkeypatch.setattr('anthropic._client.static_credential_from_env',forbidden)
+    seen=[]
+    def transport(request):
+        seen.append(request.headers.get('authorization')=='Bearer synthetic-explicit-key')
+        return httpx2.Response(200,json=message())
+    reply=ClaudeClassifier(v2settings,lambda:'synthetic-explicit-key',httpx2.MockTransport(transport)).request('Synthetic','Description')
+    assert reply.error is None and seen==[True]

@@ -1,5 +1,47 @@
 # Claude Live Verification Plan — NOT AUTHORIZED / NOT EXECUTED
 
+## R3/R4 remediation configuration checkpoint —2026-12-08
+
+No new Live permission. Exact reviewed remediation SHA must be approved after
+the current Git gate; published22cf8fa is the external-review baseline, not proof
+of these uncommitted fixes. All key compatibility tests use synthetic variables.
+Owner's real .env/key presence/value remains uninspected and unchanged.
+
+Future approved launch runtime should privately pass ANTHROPIC_API_KEY and/or
+legacy CLAUDE_API_KEY to the explicit resolver, never directly rely on SDK
+automatic discovery. One nonempty name works; equal dual values work; conflicting
+nonempty values fail with generic503 before SDK construction. Empty aliases
+are absent; malformed/whitespace keys are rejected, not silently trimmed. Key
+resolution remains after runtime/provider/model/grant/reservation/dispatch gates.
+No key reentry, shell printing, copying env files, debug logging or key in UI/CI.
+
+| Existing process setting | Supported behavior / fixed security contract |
+|---|---|
+|ANTHROPIC_API_KEY |Primary, lazy only after approved gates |
+|CLAUDE_API_KEY |Legacy alias, same lazy/conflict rules |
+|CLAUDE_MODEL |Supported; Live still requires exact claude-haiku-5-5 |
+|CLAUDE_MAX_TOKENS |Not an env control; max_output_tokens defaults1024 and internal bounds128–1024 remain |
+|CLAUDE_EFFORT |Not an env control; adapter fixes low |
+|CLAUDE_TIMEOUT_SECONDS |Not an env control; SDK/HTTP default30s, internal validated1–60s, not a hard total deadline |
+|CLAUDE_MAX_ATTEMPTS |Not an env control; one physical send, SDK retries0, no fallback |
+|CLAUDE_BUDGET_USD |Not an env control/cap; persisted per-DB account/grants enforce admission |
+
+The legacy tuning/budget variables do not override these constraints. Preflight
+must inspect the effective safe nonsecret settings and persisted one-request
+grant/balance, not assume old env names changed behavior. If different settings
+are required, stop for reviewed configuration/design approval. Missing/conflict
+failure after reservation is held as uncertain by existing fail-closed service;
+do not retry or release the reservation automatically.
+
+Second-send/different-host/method denial, cache usage and malformed key handling
+now have fake-transport regressions; cache/unverified usage retains reservation
+and prevents duplicate dispatch. Actual authentication/usage billing is still
+NOT VERIFIED. Never interpret synthetic coverage as permission for an extra
+preflight API request or model/token-count probe.
+
+---
+## Archived prior preparation snapshot — key alias/tuning statements superseded above
+
 Preparation checkpoint2026-12-08: proposed budget is exactly **one** provider
 request, not permission to execute. Reviewed source is the local frozen v2 tree;
 the remapped v1 baseline is26d650634441e91869551ad0a3845cab8bf63f91 (historical

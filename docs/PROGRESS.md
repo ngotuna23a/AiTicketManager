@@ -1,3 +1,82 @@
+# V2 R3/R4 remediation — LOCAL COMPLETE (2026-12-08)
+
+**STOP at V2.0 Remediation Git Approval Gate.** Reviewed baseline/current HEAD
+22cf8fa8a7030201084bfc3959e6a1775ebb2473; same feature branch/upstream. External
+review CONDITIONAL PASS supplied R3/R4. Both reproduced before minimal fixes
+using synthetic accounts/process vars/fake transports; no real env/key read.
+
+R3: refresh pins active and saved per-tab canonical user ID; mismatch/peer auth
+change requires explicit login, pending/delayed responses fenced. Nonsecret
+ID/barrier only in sessionStorage; no token/email/password. Same-ID reload and
+new unpinned tab restoration preserved. R4: lazy ANTHROPIC_API_KEY / legacy
+CLAUDE_API_KEY aliases, equal dual values allowed, conflict generic503, no SDK
+discovery. Model/request/price/bounds/persisted budget gates unchanged; legacy
+tuning/budget env names are not overrides. No API/schema/stack change.
+
+Fresh258 backend PASS56.87s (228 retained),29 frontend PASS (14 retained), Ruff/
+pip check/typecheck/build PASS. App coverage93.60% combined,95.72% statements,
+82.52% branches. Fresh39 UI groups PASS (23 v2 +16 legacy),0 JS errors/Live;
+synthetic DBs/ports only and owned listeners stopped. Initial smoke harness
+notification expectation corrected transparently, no app change to hide a fail.
+One existing reviewer/two remediation rounds:Round1 FAIL reload-gap P2; added
+saved-ID pin/fresh-instance regressions; Round2 PASS, independently29 frontend
+and60 focused backend verified. No third round or extra reviewer.
+
+[Findings](V2_EXTERNAL_REVIEW_FINDINGS.md),
+[remediation/config report](V2_EXTERNAL_REMEDIATION_REPORT.md),
+[current test evidence](V2_EXTERNAL_REMEDIATION_EVIDENCE.json), security audit,
+README/design/Live plan updated. All code/evidence remains local/uncommitted;
+Owner template preserved/excluded, private env ignored/untracked/unread.
+No install, stage/commit/push/merge/rewrite/tag/release, Owner DB migration or
+Live request. Prior hosted CI22cf8fa228/14 is historical; hosted remediation CI,
+new external acceptance and actual Claude Live remain NOT VERIFIED.
+
+---
+## Published pre-remediation delivery
+
+# V2 review delivery — PUBLISHED / CI PASS (2026-12-08)
+
+**STOP at V2.0 External Independent Review Gate.** Owner reconfirmed official
+baseline26d650634441e91869551ad0a3845cab8bf63f91; historical8d93819 is tree-equivalent.
+Exactly80 approved files committed in3 groups36/17/27 and normally pushed to
+[feature/v2.0-customer-support](https://github.com/ngotuna23a/AiTicketManager/tree/feature/v2.0-customer-support).
+Each group passed raw approved hashes, exact staged paths/blobs/diff and known
+secret-pattern checks; identity ngotuna23a/confirmed noreply. No implementation
+change, Owner template/private env access or additional file in any commit.
+
+| Commit | Exact SHA |
+|---|---|
+|Backend/API36 files |`dd5636a1ee56e6c355902ab524f021a0e6d2a96d` |
+|Frontend17 files |`aada83f43401078bd05bb5c111770bc9909809ce` |
+|Docs/evidence27 files / delivery HEAD |`22cf8fa8a7030201084bfc3959e6a1775ebb2473` |
+
+Local HEAD=remote feature HEAD; upstream synchronized. Main remains26d6506,
+annotated v1.0.0 object709fb051672dc79ca7388f87026961d8bbb09a0e still peels to
+the same main; existing fix ref unchanged. Owner template was the only dirty
+path immediately after push; index empty. This completion entry and HANDOFF
+are intentionally local/uncommitted, not an extra fourth commit or changed HEAD.
+
+Hosted [CI47994620657](https://github.com/ngotuna23a/AiTicketManager/actions/runs/47994620657)
+PASS at exact22cf8fa, triggered once via approved workflow_dispatch because push
+filter excludes feature/**. Authenticated actor verified ngotuna23a using existing
+Git helper; no credential file opened, token printed/stored or GitHub Secret added.
+Backend228 PASS25.84s; coverage93.00% (1694 statements,80 missed,320 branches,
+59 partial); frontend14 PASS, Ruff/typecheck/build/secret check/Mock evaluation
+steps PASS. Metrics read from hosted job logs in memory; raw logs not persisted.
+CI uses Mock/fake transports and no provider keys; no Live operation dispatched.
+No separate network-egress capture or Live model acceptance claim.
+
+Five requested review documents verified HTTP200/byte-identical at exact HEAD.
+Published packet/evidence intentionally retain their pre-delivery snapshot status;
+the Actions run and this local checkpoint record post-push PASS. External v2
+review and Claude Live remain NOT VERIFIED.32 UI groups remain carried evidence,
+not rerun during Git delivery. No merge/force push/rewrite/DB migration/Live/tag/
+release/v2.1/v2.2 action. Execution evidence stays ignored under
+artifacts/v2-git-delivery-20261208-owner1/.
+
+---
+## Approved preparation snapshot (published in delivery HEAD)
+
 # V2 external review preparation — READY (2026-12-08)
 
 **STOP at V2.0 Git Approval Gate.** Feature Freeze; no application/test/workflow

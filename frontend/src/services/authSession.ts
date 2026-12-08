@@ -22,8 +22,10 @@ export class AuthSession {
   private token: string | null = null;
   private expiresAt = 0;
   private refreshPromise: Promise<boolean> | null = null;
+  private restoreAllowed = true;
+  private restoreIdentity: string | null = null;
   private epoch = 0;
-  private listeners = new Set<() => void>();
+  private listeners = new Set<(event?: 'login' | 'clear') => void>();
   user: SessionUser | null = null;
   ready = false;
   notice = '';
@@ -34,10 +36,11 @@ export class AuthSession {
     this.base = url.origin; this.fetcher = fetcher; this.cookieReader = cookieReader; this.clock = clock;
   }
 
-  subscribe(callback: () => void) { this.listeners.add(callback); return () => { this.listeners.delete(callback); }; }
-  private publish() { for (const listener of this.listeners) listener(); }
+  subscribe(callback: (event?: 'login' | 'clear') => void) { this.listeners.add(callback); return () => { this.listeners.delete(callback); }; }
+  private publish(event?: 'login' | 'clear') { for (const listener of this.listeners) listener(event); }
   clear(notice = '') {
-    this.epoch++; this.token = null; this.expiresAt = 0; this.user = null; this.notice = notice; this.ready = true; this.publish();
+    this.epoch++; this.refreshPromise = null; this.restoreAllowed = false;
+    this.token = null; this.expiresAt = 0; this.user = null; this.notice = notice; this.ready = true; this.publish('clear');
   }
 
   private csrf() {
@@ -46,12 +49,12 @@ export class AuthSession {
     catch { return ''; }
   }
 
-  private accept(data: Access) {
+  private accept(data: Access, event?: 'login') {
     if (typeof data.access_token !== 'string' || !data.access_token || data.access_token.length > 8192 || !Number.isInteger(data.expires_in) || data.expires_in < 1 || data.expires_in > 900
       || !data.user || !['CUSTOMER', 'STAFF', 'ADMIN'].includes(data.user.role)) throw new SessionError('Invalid session response.', 502);
     canonicalId(data.user.id);
     this.token = data.access_token; this.expiresAt = this.clock() + data.expires_in * 1000;
-    this.user = data.user; this.ready = true; this.notice = ''; this.publish();
+    this.user = data.user; this.restoreIdentity = data.user.id; this.restoreAllowed = false; this.ready = true; this.notice = ''; this.publish(event);
   }
 
   private async fetchResponse(path: string, init: RequestInit = {}) {
@@ -76,21 +79,43 @@ export class AuthSession {
   }
 
   async login(email: string, password: string) {
-    const epoch = ++this.epoch;
+    this.clear();
+    const epoch = this.epoch;
     const data = await this.result<Access>(await this.fetchResponse('/api/v2/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }));
-    if (epoch === this.epoch) this.accept(data);
+    if (epoch !== this.epoch) throw new SessionError('Session changed. Sign in again.', 401);
+    this.accept(data, 'login');
+  }
+
+  async restore(expectedUserId: string | null = null): Promise<boolean> {
+    if (!this.ready && !this.user && this.restoreAllowed) {
+      try {
+        if (expectedUserId !== null) {
+          const id = canonicalId(expectedUserId);
+          if (this.restoreIdentity && this.restoreIdentity !== id) throw new SessionError('Conflicting session identity.');
+          this.restoreIdentity = id;
+        }
+      }
+      catch { this.clear('Sign in again to continue.'); return false; }
+    }
+    return this.refresh();
   }
 
   async refresh(): Promise<boolean> {
+    if (!this.user && !this.restoreAllowed) return false;
     if (this.refreshPromise) return this.refreshPromise;
     const csrf = this.csrf();
     if (!csrf) { this.clear(); return false; }
     const epoch = this.epoch;
+    const expectedUserId = this.user?.id || this.restoreIdentity;
     const pending = (async () => {
       try {
         const data = await this.result<Access>(await this.fetchResponse('/api/v2/auth/refresh', { method: 'POST', headers: { 'X-CSRF-Token': csrf } }));
         if (epoch !== this.epoch) return false;
-        this.accept(data); return true;
+        const pinnedUserId = expectedUserId || this.restoreIdentity;
+        if (pinnedUserId && data.user?.id !== pinnedUserId) {
+          this.clear('Account changed in another tab. Sign in again.'); return false;
+        }
+        this.accept(data); return epoch === this.epoch && this.user !== null;
       } catch (error) {
         if (epoch === this.epoch) this.clear(error instanceof SessionError && error.status === 401 ? 'Session expired. Sign in again.' : 'Could not restore your session. Sign in again.');
         return false;
@@ -101,9 +126,13 @@ export class AuthSession {
   }
 
   async logout() {
-    const csrf = this.csrf(); this.epoch++;
-    await this.result<void>(await this.fetchResponse('/api/v2/auth/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrf } }));
-    this.clear();
+    const csrf = this.csrf(); this.clear(); const epoch = this.epoch;
+    try { await this.result<void>(await this.fetchResponse('/api/v2/auth/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrf } })); }
+    catch (error) {
+      if (epoch === this.epoch) this.clear('Could not confirm server sign-out. Sign in again.');
+      throw error;
+    }
+    if (epoch !== this.epoch) throw new SessionError('Session changed. Sign in again.', 401);
   }
 
   async request<T>(path: string, init: RequestInit = {}): Promise<T> {

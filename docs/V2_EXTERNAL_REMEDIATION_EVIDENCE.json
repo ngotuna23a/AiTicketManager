@@ -1,0 +1,1382 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Bangkok",
+  "reviewed_head": "22cf8fa8a7030201084bfc3959e6a1775ebb2473",
+  "branch": "feature/v2.0-customer-support",
+  "gate": "V2.0 Remediation Git Approval Gate",
+  "delivery": "local/uncommitted/not pushed",
+  "findings": {
+    "V2-R3": {
+      "status": "RESOLVED locally; external acceptance pending",
+      "reproduction": {
+        "finding": "V2-R3",
+        "before_fix": true,
+        "silent_identity_switch": true,
+        "pending_request_sent_under_other_account": true,
+        "automatic_restore_after_explicit_clear": true,
+        "transport": "fake only",
+        "live_calls": 0
+      },
+      "fix": "active/reload canonical ID pin, explicit-login barrier, cross-tab signals, epoch guards, no retry under different account"
+    },
+    "V2-R4": {
+      "status": "RESOLVED locally; external acceptance pending",
+      "reproduction": {
+        "finding": "V2-R4",
+        "before_fix": true,
+        "primary_alias_ignored": true,
+        "conflicting_keys_rejected": false,
+        "real_key_read": false,
+        "live_calls": 0
+      },
+      "fix": "lazy primary ANTHROPIC_API_KEY/legacy CLAUDE_API_KEY, generic conflict, paid gates unchanged, explicit SDK key"
+    }
+  },
+  "regression_preservation": {
+    "prior_backend": 228,
+    "prior_frontend": 14,
+    "original_tests": "byte content preserved; focused tests only appended",
+    "protected_paths_unchanged": [
+      "backend/app/models/v2_entities.py",
+      "backend/app/v2_database.py",
+      "backend/migrations/v2/env.py",
+      "backend/migrations/v2/versions/0001_initial.py",
+      "backend/app/services/v2/budget.py",
+      "backend/app/services/ai/claude.py",
+      ".github/workflows/ci.yml",
+      "backend/requirements-dev.txt",
+      "backend/requirements-v2.lock.txt",
+      "evaluation/tickets.json",
+      "evaluation/holdout_tickets.json",
+      "docs/v2/openapi.yaml",
+      "docs/openapi.yaml",
+      "frontend/tests/ticketId.test.mjs"
+    ],
+    "schema_api_stack_dependencies_unchanged": true
+  },
+  "backend": {
+    "status": "PASS",
+    "tests": 258,
+    "new": 30,
+    "pytest_seconds": 56.87,
+    "junit_seconds": 56.863,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "mode": "mock, fake transports, synthetic environment keys only",
+    "command": "cd backend; python -m coverage run --rcfile=../pyproject.toml --data-file=../artifacts/v2-r3-r4-remediation-20261208-owner1/.coverage -m pytest -q"
+  },
+  "frontend": {
+    "status": "PASS",
+    "tests": 29,
+    "new": 15,
+    "typecheck": "PASS",
+    "build": "PASS",
+    "bundle": "index-BRz-AmJF.js",
+    "commands": [
+      "npm test",
+      "npm run typecheck",
+      "npm run build"
+    ]
+  },
+  "focused_backend": {
+    "status": "PASS",
+    "tests": 60,
+    "seconds": 13.84
+  },
+  "ruff": "PASS",
+  "pip_check": "PASS",
+  "coverage": {
+    "scope": "backend/app only; not frontend/migrations/scripts/provider internals",
+    "totals": {
+      "covered_lines": 1631,
+      "num_statements": 1704,
+      "percent_covered": 93.5960591133005,
+      "percent_covered_display": "93.60",
+      "missing_lines": 73,
+      "excluded_lines": 4,
+      "percent_statements_covered": 95.71596244131456,
+      "percent_statements_covered_display": "95.72",
+      "num_branches": 326,
+      "num_partial_branches": 55,
+      "covered_branches": 269,
+      "missing_branches": 57,
+      "percent_branches_covered": 82.51533742331289,
+      "percent_branches_covered_display": "82.52"
+    },
+    "files": {
+      "app/config.py": {
+        "summary": {
+          "covered_lines": 11,
+          "num_statements": 11,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/controllers/dashboard.py": {
+        "summary": {
+          "covered_lines": 9,
+          "num_statements": 9,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/controllers/dependencies.py": {
+        "summary": {
+          "covered_lines": 13,
+          "num_statements": 13,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/controllers/tickets.py": {
+        "summary": {
+          "covered_lines": 32,
+          "num_statements": 32,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 2,
+          "num_partial_branches": 0,
+          "covered_branches": 2,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/controllers/v2_auth.py": {
+        "summary": {
+          "covered_lines": 30,
+          "num_statements": 30,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/controllers/v2_dependencies.py": {
+        "summary": {
+          "covered_lines": 36,
+          "num_statements": 36,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 6,
+          "num_partial_branches": 0,
+          "covered_branches": 6,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/controllers/v2_tickets.py": {
+        "summary": {
+          "covered_lines": 49,
+          "num_statements": 49,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 2,
+          "num_partial_branches": 0,
+          "covered_branches": 2,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/database.py": {
+        "summary": {
+          "covered_lines": 17,
+          "num_statements": 18,
+          "percent_covered": 90.9090909090909,
+          "percent_covered_display": "90.91",
+          "missing_lines": 1,
+          "excluded_lines": 0,
+          "percent_statements_covered": 94.44444444444444,
+          "percent_statements_covered_display": "94.44",
+          "num_branches": 4,
+          "num_partial_branches": 1,
+          "covered_branches": 3,
+          "missing_branches": 1,
+          "percent_branches_covered": 75.0,
+          "percent_branches_covered_display": "75.00"
+        },
+        "missing_lines": [
+          11
+        ],
+        "missing_branches": [
+          [
+            10,
+            11
+          ]
+        ]
+      },
+      "app/errors.py": {
+        "summary": {
+          "covered_lines": 4,
+          "num_statements": 4,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/main.py": {
+        "summary": {
+          "covered_lines": 49,
+          "num_statements": 50,
+          "percent_covered": 98.0,
+          "percent_covered_display": "98.00",
+          "missing_lines": 1,
+          "excluded_lines": 0,
+          "percent_statements_covered": 98.0,
+          "percent_statements_covered_display": "98.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [
+          49
+        ],
+        "missing_branches": []
+      },
+      "app/models/entities.py": {
+        "summary": {
+          "covered_lines": 25,
+          "num_statements": 25,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/models/v2_entities.py": {
+        "summary": {
+          "covered_lines": 102,
+          "num_statements": 102,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/repositories/tickets.py": {
+        "summary": {
+          "covered_lines": 84,
+          "num_statements": 94,
+          "percent_covered": 90.17857142857143,
+          "percent_covered_display": "90.18",
+          "missing_lines": 10,
+          "excluded_lines": 0,
+          "percent_statements_covered": 89.36170212765957,
+          "percent_statements_covered_display": "89.36",
+          "num_branches": 18,
+          "num_partial_branches": 1,
+          "covered_branches": 17,
+          "missing_branches": 1,
+          "percent_branches_covered": 94.44444444444444,
+          "percent_branches_covered_display": "94.44"
+        },
+        "missing_lines": [
+          68,
+          69,
+          70,
+          78,
+          87,
+          88,
+          89,
+          96,
+          97,
+          98
+        ],
+        "missing_branches": [
+          [
+            77,
+            78
+          ]
+        ]
+      },
+      "app/repositories/v2_auth.py": {
+        "summary": {
+          "covered_lines": 52,
+          "num_statements": 52,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 10,
+          "num_partial_branches": 0,
+          "covered_branches": 10,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/repositories/v2_budget.py": {
+        "summary": {
+          "covered_lines": 19,
+          "num_statements": 19,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/repositories/v2_tickets.py": {
+        "summary": {
+          "covered_lines": 58,
+          "num_statements": 64,
+          "percent_covered": 85.0,
+          "percent_covered_display": "85.00",
+          "missing_lines": 6,
+          "excluded_lines": 0,
+          "percent_statements_covered": 90.625,
+          "percent_statements_covered_display": "90.62",
+          "num_branches": 16,
+          "num_partial_branches": 6,
+          "covered_branches": 10,
+          "missing_branches": 6,
+          "percent_branches_covered": 62.5,
+          "percent_branches_covered_display": "62.50"
+        },
+        "missing_lines": [
+          35,
+          37,
+          39,
+          63,
+          70,
+          76
+        ],
+        "missing_branches": [
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            62,
+            63
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            75,
+            76
+          ]
+        ]
+      },
+      "app/schemas/tickets.py": {
+        "summary": {
+          "covered_lines": 88,
+          "num_statements": 88,
+          "percent_covered": 99.0,
+          "percent_covered_display": "99.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 12,
+          "num_partial_branches": 1,
+          "covered_branches": 11,
+          "missing_branches": 1,
+          "percent_branches_covered": 91.66666666666667,
+          "percent_branches_covered_display": "91.67"
+        },
+        "missing_lines": [],
+        "missing_branches": [
+          [
+            58,
+            63
+          ]
+        ]
+      },
+      "app/schemas/v2.py": {
+        "summary": {
+          "covered_lines": 94,
+          "num_statements": 95,
+          "percent_covered": 97.19626168224299,
+          "percent_covered_display": "97.20",
+          "missing_lines": 1,
+          "excluded_lines": 0,
+          "percent_statements_covered": 98.94736842105263,
+          "percent_statements_covered_display": "98.95",
+          "num_branches": 12,
+          "num_partial_branches": 2,
+          "covered_branches": 10,
+          "missing_branches": 2,
+          "percent_branches_covered": 83.33333333333333,
+          "percent_branches_covered_display": "83.33"
+        },
+        "missing_lines": [
+          89
+        ],
+        "missing_branches": [
+          [
+            58,
+            62
+          ],
+          [
+            88,
+            89
+          ]
+        ]
+      },
+      "app/security/__init__.py": {
+        "summary": {
+          "covered_lines": 0,
+          "num_statements": 0,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/security/auth.py": {
+        "summary": {
+          "covered_lines": 57,
+          "num_statements": 64,
+          "percent_covered": 87.17948717948718,
+          "percent_covered_display": "87.18",
+          "missing_lines": 7,
+          "excluded_lines": 0,
+          "percent_statements_covered": 89.0625,
+          "percent_statements_covered_display": "89.06",
+          "num_branches": 14,
+          "num_partial_branches": 3,
+          "covered_branches": 11,
+          "missing_branches": 3,
+          "percent_branches_covered": 78.57142857142857,
+          "percent_branches_covered_display": "78.57"
+        },
+        "missing_lines": [
+          38,
+          39,
+          59,
+          68,
+          90,
+          91,
+          92
+        ],
+        "missing_branches": [
+          [
+            58,
+            59
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            89,
+            90
+          ]
+        ]
+      },
+      "app/security/http.py": {
+        "summary": {
+          "covered_lines": 32,
+          "num_statements": 34,
+          "percent_covered": 90.0,
+          "percent_covered_display": "90.00",
+          "missing_lines": 2,
+          "excluded_lines": 0,
+          "percent_statements_covered": 94.11764705882354,
+          "percent_statements_covered_display": "94.12",
+          "num_branches": 16,
+          "num_partial_branches": 3,
+          "covered_branches": 13,
+          "missing_branches": 3,
+          "percent_branches_covered": 81.25,
+          "percent_branches_covered_display": "81.25"
+        },
+        "missing_lines": [
+          26,
+          43
+        ],
+        "missing_branches": [
+          [
+            25,
+            26
+          ],
+          [
+            31,
+            23
+          ],
+          [
+            40,
+            43
+          ]
+        ]
+      },
+      "app/services/ai/classifiers.py": {
+        "summary": {
+          "covered_lines": 141,
+          "num_statements": 146,
+          "percent_covered": 96.02272727272727,
+          "percent_covered_display": "96.02",
+          "missing_lines": 5,
+          "excluded_lines": 4,
+          "percent_statements_covered": 96.57534246575342,
+          "percent_statements_covered_display": "96.58",
+          "num_branches": 30,
+          "num_partial_branches": 2,
+          "covered_branches": 28,
+          "missing_branches": 2,
+          "percent_branches_covered": 93.33333333333333,
+          "percent_branches_covered_display": "93.33"
+        },
+        "missing_lines": [
+          217,
+          222,
+          228,
+          229,
+          243
+        ],
+        "missing_branches": [
+          [
+            221,
+            222
+          ],
+          [
+            242,
+            243
+          ]
+        ]
+      },
+      "app/services/ai/claude.py": {
+        "summary": {
+          "covered_lines": 56,
+          "num_statements": 61,
+          "percent_covered": 89.33333333333333,
+          "percent_covered_display": "89.33",
+          "missing_lines": 5,
+          "excluded_lines": 0,
+          "percent_statements_covered": 91.80327868852459,
+          "percent_statements_covered_display": "91.80",
+          "num_branches": 14,
+          "num_partial_branches": 1,
+          "covered_branches": 11,
+          "missing_branches": 3,
+          "percent_branches_covered": 78.57142857142857,
+          "percent_branches_covered_display": "78.57"
+        },
+        "missing_lines": [
+          34,
+          82,
+          83,
+          84,
+          85
+        ],
+        "missing_branches": [
+          [
+            33,
+            34
+          ],
+          [
+            83,
+            84
+          ],
+          [
+            83,
+            85
+          ]
+        ]
+      },
+      "app/services/dashboard.py": {
+        "summary": {
+          "covered_lines": 7,
+          "num_statements": 7,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/services/tickets.py": {
+        "summary": {
+          "covered_lines": 48,
+          "num_statements": 50,
+          "percent_covered": 93.33333333333333,
+          "percent_covered_display": "93.33",
+          "missing_lines": 2,
+          "excluded_lines": 0,
+          "percent_statements_covered": 96.0,
+          "percent_statements_covered_display": "96.00",
+          "num_branches": 10,
+          "num_partial_branches": 2,
+          "covered_branches": 8,
+          "missing_branches": 2,
+          "percent_branches_covered": 80.0,
+          "percent_branches_covered_display": "80.00"
+        },
+        "missing_lines": [
+          38,
+          52
+        ],
+        "missing_branches": [
+          [
+            37,
+            38
+          ],
+          [
+            51,
+            52
+          ]
+        ]
+      },
+      "app/services/v2/__init__.py": {
+        "summary": {
+          "covered_lines": 0,
+          "num_statements": 0,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "app/services/v2/auth.py": {
+        "summary": {
+          "covered_lines": 88,
+          "num_statements": 95,
+          "percent_covered": 86.77685950413223,
+          "percent_covered_display": "86.78",
+          "missing_lines": 7,
+          "excluded_lines": 0,
+          "percent_statements_covered": 92.63157894736842,
+          "percent_statements_covered_display": "92.63",
+          "num_branches": 26,
+          "num_partial_branches": 9,
+          "covered_branches": 17,
+          "missing_branches": 9,
+          "percent_branches_covered": 65.38461538461539,
+          "percent_branches_covered_display": "65.38"
+        },
+        "missing_lines": [
+          36,
+          71,
+          81,
+          88,
+          95,
+          96,
+          106
+        ],
+        "missing_branches": [
+          [
+            35,
+            36
+          ],
+          [
+            70,
+            71
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            85,
+            87
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            94,
+            95
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            109,
+            -104
+          ],
+          [
+            111,
+            -104
+          ]
+        ]
+      },
+      "app/services/v2/bootstrap.py": {
+        "summary": {
+          "covered_lines": 21,
+          "num_statements": 23,
+          "percent_covered": 87.09677419354838,
+          "percent_covered_display": "87.10",
+          "missing_lines": 2,
+          "excluded_lines": 0,
+          "percent_statements_covered": 91.30434782608695,
+          "percent_statements_covered_display": "91.30",
+          "num_branches": 8,
+          "num_partial_branches": 2,
+          "covered_branches": 6,
+          "missing_branches": 2,
+          "percent_branches_covered": 75.0,
+          "percent_branches_covered_display": "75.00"
+        },
+        "missing_lines": [
+          18,
+          25
+        ],
+        "missing_branches": [
+          [
+            17,
+            18
+          ],
+          [
+            24,
+            25
+          ]
+        ]
+      },
+      "app/services/v2/budget.py": {
+        "summary": {
+          "covered_lines": 100,
+          "num_statements": 105,
+          "percent_covered": 91.97080291970804,
+          "percent_covered_display": "91.97",
+          "missing_lines": 5,
+          "excluded_lines": 0,
+          "percent_statements_covered": 95.23809523809524,
+          "percent_statements_covered_display": "95.24",
+          "num_branches": 32,
+          "num_partial_branches": 6,
+          "covered_branches": 26,
+          "missing_branches": 6,
+          "percent_branches_covered": 81.25,
+          "percent_branches_covered_display": "81.25"
+        },
+        "missing_lines": [
+          43,
+          54,
+          79,
+          88,
+          110
+        ],
+        "missing_branches": [
+          [
+            42,
+            43
+          ],
+          [
+            53,
+            54
+          ],
+          [
+            78,
+            79
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            99,
+            -96
+          ],
+          [
+            109,
+            110
+          ]
+        ]
+      },
+      "app/services/v2/tickets.py": {
+        "summary": {
+          "covered_lines": 117,
+          "num_statements": 123,
+          "percent_covered": 93.5672514619883,
+          "percent_covered_display": "93.57",
+          "missing_lines": 6,
+          "excluded_lines": 0,
+          "percent_statements_covered": 95.1219512195122,
+          "percent_statements_covered_display": "95.12",
+          "num_branches": 48,
+          "num_partial_branches": 5,
+          "covered_branches": 43,
+          "missing_branches": 5,
+          "percent_branches_covered": 89.58333333333333,
+          "percent_branches_covered_display": "89.58"
+        },
+        "missing_lines": [
+          82,
+          99,
+          116,
+          124,
+          131,
+          132
+        ],
+        "missing_branches": [
+          [
+            81,
+            82
+          ],
+          [
+            98,
+            99
+          ],
+          [
+            113,
+            116
+          ],
+          [
+            118,
+            120
+          ],
+          [
+            122,
+            124
+          ]
+        ]
+      },
+      "app/v2_bootstrap.py": {
+        "summary": {
+          "covered_lines": 25,
+          "num_statements": 26,
+          "percent_covered": 93.75,
+          "percent_covered_display": "93.75",
+          "missing_lines": 1,
+          "excluded_lines": 0,
+          "percent_statements_covered": 96.15384615384616,
+          "percent_statements_covered_display": "96.15",
+          "num_branches": 6,
+          "num_partial_branches": 1,
+          "covered_branches": 5,
+          "missing_branches": 1,
+          "percent_branches_covered": 83.33333333333333,
+          "percent_branches_covered_display": "83.33"
+        },
+        "missing_lines": [
+          34
+        ],
+        "missing_branches": [
+          [
+            33,
+            34
+          ]
+        ]
+      },
+      "app/v2_config.py": {
+        "summary": {
+          "covered_lines": 40,
+          "num_statements": 45,
+          "percent_covered": 84.12698412698413,
+          "percent_covered_display": "84.13",
+          "missing_lines": 5,
+          "excluded_lines": 0,
+          "percent_statements_covered": 88.88888888888889,
+          "percent_statements_covered_display": "88.89",
+          "num_branches": 18,
+          "num_partial_branches": 5,
+          "covered_branches": 13,
+          "missing_branches": 5,
+          "percent_branches_covered": 72.22222222222223,
+          "percent_branches_covered_display": "72.22"
+        },
+        "missing_lines": [
+          29,
+          35,
+          37,
+          39,
+          47
+        ],
+        "missing_branches": [
+          [
+            27,
+            29
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            46,
+            47
+          ]
+        ]
+      },
+      "app/v2_database.py": {
+        "summary": {
+          "covered_lines": 34,
+          "num_statements": 38,
+          "percent_covered": 84.0,
+          "percent_covered_display": "84.00",
+          "missing_lines": 4,
+          "excluded_lines": 0,
+          "percent_statements_covered": 89.47368421052632,
+          "percent_statements_covered_display": "89.47",
+          "num_branches": 12,
+          "num_partial_branches": 4,
+          "covered_branches": 8,
+          "missing_branches": 4,
+          "percent_branches_covered": 66.66666666666667,
+          "percent_branches_covered_display": "66.67"
+        },
+        "missing_lines": [
+          17,
+          20,
+          33,
+          48
+        ],
+        "missing_branches": [
+          [
+            16,
+            17
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            47,
+            48
+          ]
+        ]
+      },
+      "app/v2_grant.py": {
+        "summary": {
+          "covered_lines": 30,
+          "num_statements": 31,
+          "percent_covered": 94.28571428571429,
+          "percent_covered_display": "94.29",
+          "missing_lines": 1,
+          "excluded_lines": 0,
+          "percent_statements_covered": 96.7741935483871,
+          "percent_statements_covered_display": "96.77",
+          "num_branches": 4,
+          "num_partial_branches": 1,
+          "covered_branches": 3,
+          "missing_branches": 1,
+          "percent_branches_covered": 75.0,
+          "percent_branches_covered_display": "75.00"
+        },
+        "missing_lines": [
+          41
+        ],
+        "missing_branches": [
+          [
+            40,
+            41
+          ]
+        ]
+      },
+      "app/v2_main.py": {
+        "summary": {
+          "covered_lines": 63,
+          "num_statements": 65,
+          "percent_covered": 97.1830985915493,
+          "percent_covered_display": "97.18",
+          "missing_lines": 2,
+          "excluded_lines": 0,
+          "percent_statements_covered": 96.92307692307692,
+          "percent_statements_covered_display": "96.92",
+          "num_branches": 6,
+          "num_partial_branches": 0,
+          "covered_branches": 6,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00"
+        },
+        "missing_lines": [
+          68,
+          72
+        ],
+        "missing_branches": []
+      }
+    },
+    "new_exercised_guards": [
+      "second physical send",
+      "different endpoint/method",
+      "invalid keys",
+      "cache usage",
+      "invalid usage reservation hold",
+      "aliases/conflicts"
+    ],
+    "remaining_limits": [
+      "oversized Claude payload/standalone wrapper",
+      "some JWT/CSRF/auth error/expiry/race paths",
+      "v2 Gemini key resolver (paid admission disabled)",
+      "malformed runtime/DB settings",
+      "repository CAS fallbacks"
+    ]
+  },
+  "ui": {
+    "status": "PASS fresh runs",
+    "total_groups": 39,
+    "v2": {
+      "status": "PASS",
+      "checks": [
+        "Unauthenticated protected workspace shows sign-in without private content",
+        "Customer registration/login and role-specific navigation",
+        "Customer create/detail with no staff actions or automatic classification",
+        "Refresh cookie restores customer session after page reload",
+        "Customer cannot open Staff workspace",
+        "Customer mobile360 layout without page overflow",
+        "Logout clears cookies/private UI and survives reload",
+        "BOLA: second Customer cannot read first Customer ticket",
+        "Reused Staff queue has both requests and no customer-create action",
+        "Staff Mock classification and human label/status review preserve provenance",
+        "Vietnamese request follows same explicit Mock workflow",
+        "Dashboard synchronized to CRUD/status with50% resolution rate",
+        "API/SQLite/UI/session persistence after actual backend restart; no paid ledger operations",
+        "Legacy bypass and deferred account-management routes absent",
+        "ADMIN uses shared Staff UI; request text edit clears stale AI metadata",
+        "Admin-only deletion confirmation/cancellation and queue sync",
+        "Fresh peer tab and same-account reload preserve legitimate restoration",
+        "Cross-tab explicit login clears the prior account and sets sign-in barrier",
+        "Prior tab reload cannot adopt shared-cookie account after notification",
+        "Legitimate peer reload does not emit an explicit-login notification",
+        "Cross-tab logout clears peer private UI without silent cookie restoration",
+        "Missed login broadcast across reload is caught by persisted per-tab ID pin",
+        "Active-tab cookie mismatch fails closed without notification; storage contains no token/email"
+      ],
+      "groups": 23,
+      "javascript_exceptions": [],
+      "mode": "MOCK",
+      "live_api_calls": 0,
+      "provider_key_lookup": "blocked by test wrapper",
+      "database": "new synthetic only",
+      "ports": [
+        58457,
+        58458,
+        58459
+      ],
+      "private_env_loaded": false,
+      "owner_db_accessed": false,
+      "restart_verified": true,
+      "legacy_and_future_routes": "absent",
+      "screenshots": [
+        "v2-customer-tickets-mobile.png",
+        "v2-customer-tickets.png",
+        "v2-staff-dashboard.png",
+        "v2-ticket-review.png"
+      ]
+    },
+    "legacy": {
+      "status": "PASS",
+      "ui_groups": 10,
+      "bilingual_ai_groups": 6,
+      "total_groups": 16,
+      "mode": "MOCK",
+      "live_api_calls": 0,
+      "new_database": true,
+      "env_files_loaded": false,
+      "existing_servers_stopped": false,
+      "source_root": "D:\\AI-Ticket-Management",
+      "api_port": 64628,
+      "ui_port": 64629
+    },
+    "legacy_core": {
+      "status": "PASS",
+      "browser": "Chrome headless",
+      "checks": [
+        "empty dashboard and counters",
+        "create and detail deep link",
+        "combined filters",
+        "mock classify and persisted source",
+        "network error retains record and retry succeeds",
+        "edit clears stale AI metadata and preserves priority/category",
+        "dashboard actual counts and mobile viewport",
+        "delete cancellation and confirmed delete",
+        "not-found state",
+        "Swagger renders canonical contract with seven operations"
+      ],
+      "javascript_exceptions": [],
+      "mode": "MOCK",
+      "live_gemini": "NOT VERIFIED"
+    },
+    "legacy_bilingual": {
+      "status": "PASS",
+      "checks": [
+        "Password guide: ACCOUNT/LOW persisted/reloaded in UI",
+        "Refund inquiry: BILLING/MEDIUM persisted/reloaded in UI",
+        "Server outage: TECHNICAL/HIGH persisted/reloaded in UI",
+        "Bản sao hóa đơn: BILLING/LOW persisted/reloaded in UI",
+        "Đăng nhập báo lỗi: ACCOUNT/MEDIUM persisted/reloaded in UI",
+        "Ứng dụng sập: TECHNICAL/HIGH persisted/reloaded in UI"
+      ],
+      "javascript_exceptions": [],
+      "mode": "MOCK",
+      "live_api_calls": 0,
+      "frontend_url": "http://127.0.0.1:64629",
+      "api_url": "http://127.0.0.1:64628"
+    },
+    "owned_listeners_stopped": true,
+    "ports": [
+      58457,
+      58458,
+      58459,
+      64628,
+      64629,
+      9223,
+      9229
+    ],
+    "initial_harness_failure": {
+      "stage": "v2 initial run",
+      "cause": "Harness expected login signal from tab where BroadcastChannel intentionally disabled",
+      "fix": "Harness-only peer explicit-login setup; no application fix after review",
+      "full_rerun": "23 groups PASS"
+    }
+  },
+  "independent_review": {
+    "reviewers": 1,
+    "round_limit": 2,
+    "round1": "FAIL confirmed P2 reload/listener-gap variant of R3",
+    "fix": "saved per-tab canonical ID pin, cannot unpin/rebind; fresh-instance/pending bootstrap regressions",
+    "round2": "PASS",
+    "independent_frontend_tests": 29,
+    "independent_backend_focused_tests": 60,
+    "independent_backend_focused_seconds": 9.17,
+    "parent_evidence_not_reviewer_run": [
+      "full258/coverage",
+      "39 UI groups"
+    ],
+    "third_round": false
+  },
+  "configuration": {
+    "ANTHROPIC_API_KEY": "primary lazy",
+    "CLAUDE_API_KEY": "legacy lazy; same dual accepted/different nonempty generic503",
+    "CLAUDE_MODEL": "supported; exact claude-haiku-5-5 only",
+    "CLAUDE_MAX_TOKENS": "not env control; default1024/internal128..1024",
+    "CLAUDE_EFFORT": "not env control; low fixed",
+    "CLAUDE_TIMEOUT_SECONDS": "not env control; default30s/internal1..60 HTTP timeout",
+    "CLAUDE_MAX_ATTEMPTS": "not env control; one physical send/SDK retries0",
+    "CLAUDE_BUDGET_USD": "not env control; persisted per-DB account/grant only",
+    "SDK_discovery": "explicit key only, fake trap/poisoned env regression PASS",
+    "real_key_presence_value": "NOT INSPECTED"
+  },
+  "security": {
+    "private_env": "ignored/untracked/unread/unmodified",
+    "owner_template": "excluded/unread/original metadata matches",
+    "owner_db": "not accessed or migrated",
+    "provider_live_requests": 0,
+    "real_key_lookups": 0,
+    "new_dependencies": 0,
+    "dependency_advisories": "pins unchanged; same-day prior OSV69/npm0 evidence retained; pip check fresh PASS",
+    "browser_storage": "nonsecret canonical ID + explicit-login marker only; never JWT/refresh token/email/password",
+    "secret_scan": {
+      "status": "PASS",
+      "changed_files": 20,
+      "safe_git_visible_files_checked": 181,
+      "history_blobs_checked": 232,
+      "findings": [],
+      "limitations": "Known formats/credential paths only; not universal guarantee; Owner template excluded before read"
+    }
+  },
+  "changed_files": [
+    "README.md",
+    "backend/app/v2_config.py",
+    "backend/tests/v2/test_budget.py",
+    "backend/tests/v2/test_claude.py",
+    "backend/tests/v2/test_provider_config.py",
+    "backend/v2.env.example",
+    "docs/CLAUDE_LIVE_VERIFICATION_PLAN.md",
+    "docs/HANDOFF.md",
+    "docs/PROGRESS.md",
+    "docs/TEST_REPORT.md",
+    "docs/V2_EXTERNAL_REMEDIATION_EVIDENCE.json",
+    "docs/V2_EXTERNAL_REMEDIATION_REPORT.md",
+    "docs/V2_EXTERNAL_REVIEW_FINDINGS.md",
+    "docs/V2_SECURITY_AUDIT.md",
+    "docs/v2/SECURITY_MODEL.md",
+    "docs/v2/TEST_STRATEGY.md",
+    "docs/v2/UML.md",
+    "frontend/src/features/auth/AuthContext.tsx",
+    "frontend/src/services/authSession.ts",
+    "frontend/tests/authSession.test.mjs"
+  ],
+  "source_test_sha256": {
+    "backend/app/v2_config.py": "ddc1324ba8dd99df18cda3aa9ef0f40f5ed5a5ae90ac1157290f588edf7cad9b",
+    "backend/tests/v2/test_budget.py": "0ec6316d5de5763a2accc65592b7d36be6c13e45814181d79d2d64bedacaf75f",
+    "backend/tests/v2/test_claude.py": "174059b2bbb9cbf8b208e9aa1f9cb4df2b89801fc1c9189e24f39f164a4e0afb",
+    "backend/tests/v2/test_provider_config.py": "d47505e6f774ffdd6ccdb280f9002c7a157afe639ad97c9de5cfe3c2d8cfeb7e",
+    "frontend/src/features/auth/AuthContext.tsx": "93159de210816affc9117a2fabd54066d63e27b9cab5f5dc0e09962f3ad12efd",
+    "frontend/src/services/authSession.ts": "57e1945401ce2b87f3dfe98a950df8ed7cfc69d97f5effeadffd640edf1e5bbe",
+    "frontend/tests/authSession.test.mjs": "fbc388ba218c214b78677526a94968d5394324665ea8eeb79b883deced8331d4"
+  },
+  "PASS": [
+    "reproduced R3/R4",
+    "local fixes/regressions",
+    "258 backend+29 frontend",
+    "lint/typecheck/build",
+    "93.60% coverage",
+    "39 fresh UI/cleanup",
+    "review Round2"
+  ],
+  "FAIL": [],
+  "historical_failures": [
+    "Round1 reload-gap P2 fixed",
+    "initial UI harness expectation fixed; fresh run PASS",
+    "v1 Gemini HTTP504 accepted, not retried"
+  ],
+  "NOT VERIFIED": [
+    "new external acceptance",
+    "hosted CI for uncommitted remediation",
+    "Claude Live auth/output/latency/accuracy/billing",
+    "Owner DB import/migration",
+    "production deployment/security audits",
+    "network-egress capture"
+  ],
+  "git_operations": "no stage/commit/push/merge/history rewrite/tag/release; index empty; remote refs unchanged",
+  "raw_evidence": "artifacts/v2-r3-r4-remediation-20261208-owner1 (ignored; no database/profile/raw sensitive artifacts for Git)"
+}

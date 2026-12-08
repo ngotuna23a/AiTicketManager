@@ -1,5 +1,15 @@
 # v2.0 executed verification scope
 
+R3/R4 remediation checkpoint:258 backend/29 frontend tests PASS, preserving the
+reviewed228/14 cases. New tests cover per-tab refresh/reload identity continuity,
+pending bootstrap pinning, delayed login/logout/cookie races, explicit-login
+barrier, lazy primary/legacy key conflicts, no SDK discovery, second-send/host/
+method denial, invalid keys and cache-usage reservation retention. Fresh UI23 v2
+groups (16 prior+7 cross-tab/reload) plus16 legacy PASS. Exact current coverage
+and two-round remediation review evidence live in
+[V2_EXTERNAL_REMEDIATION_REPORT.md](../V2_EXTERNAL_REMEDIATION_REPORT.md).
+Measurements below retain the earlier implementation snapshot context.
+
 Released baseline8d938195124659a2d8973aa86c96fce7abdf4925;119 original backend and
 5 frontend tests unchanged. tests/v2 is a distinct namespace after fixing an
 initial pytest basename collision, not weakening legacy tests.

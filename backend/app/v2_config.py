@@ -1,5 +1,6 @@
 """Process configuration only. Provider credentials are deliberately lazy."""
 from dataclasses import dataclass, field
+import hmac
 import os
 from urllib.parse import urlsplit
 
@@ -40,4 +41,14 @@ class V2Settings:
 
 def provider_key(provider: str) -> str:
     """Only call AFTER runtime approval and an atomic persisted grant reservation."""
-    return os.getenv('CLAUDE_API_KEY' if provider == 'CLAUDE' else 'GEMINI_API_KEY', '')
+    from app.errors import AppError
+
+    if provider == 'GEMINI':
+        return os.getenv('GEMINI_API_KEY', '')
+    if provider != 'CLAUDE':
+        raise AppError(503, 'PROVIDER_NOT_APPROVED', 'Provider configuration is unavailable.')
+    primary = os.getenv('ANTHROPIC_API_KEY', '')
+    legacy = os.getenv('CLAUDE_API_KEY', '')
+    if primary and legacy and not hmac.compare_digest(primary.encode(), legacy.encode()):
+        raise AppError(503, 'PROVIDER_CONFIGURATION_ERROR', 'Provider configuration is conflicting. Check local settings.')
+    return primary or legacy

@@ -1,5 +1,35 @@
 # V2.0 Final Local Security Audit
 
+## External R3/R4 remediation — current checkpoint2026-12-08
+
+External baseline22cf8fa8a7030201084bfc3959e6a1775ebb2473: CONDITIONAL PASS.
+Both findings reproduced before fixes with synthetic values/fake transports.
+R3 now pins active and reloaded per-tab canonical user ID, rejects cross-cookie
+identity changes, blocks implicit restoration after clear, and fences delayed
+login/logout/refresh. Cross-tab auth notifications invalidate peers. SessionStorage
+holds only nonsecret canonical ID/sign-in marker, never JWT/email/password.
+Same-ID reload and a genuinely new tab without a prior identity remain valid.
+
+R4 explicit lazy resolver supports ANTHROPIC_API_KEY and legacy CLAUDE_API_KEY;
+distinct nonempty values return generic503, equal aliases accepted. Unsupported
+provider rejects before key lookup; actual paid model/budget gates unchanged.
+SDK receives the resolved key explicitly, not auto-discovered credentials.
+Tuning env names are not overrides; documented in the remediation report/Live plan.
+New tests exercise second physical send, wrong method/host, invalid keys,
+cache usage and unresolved reservation retention, all with fake transports.
+
+Fresh backend258 PASS, preserving228; frontend29 PASS, preserving14; combined
+backend coverage93.60%.39 fresh UI groups PASS (23 v2 +16 legacy). Exact
+remaining coverage gaps are recorded in
+[remediation evidence](V2_EXTERNAL_REMEDIATION_EVIDENCE.json).
+Round1 review found a reload listener-gap variant of R3; per-tab ID pin/fresh-
+instance regressions added. Round2 final PASS; no third round. No new dependency,
+real env/key access, Owner DB operation, Live or Git delivery. Hosted CI for
+the uncommitted remediation is NOT VERIFIED; prior228/14 PASS remains historical.
+
+---
+## Archived pre-remediation audit (historical measurements)
+
 Date:2026-12-08 (Asia/Bangkok). Scope: approved local v2.0 subset, baseline
 8d938195124659a2d8973aa86c96fce7abdf4925. **PASS within the offline verification
 scope**, subject to the residuals below. Not a penetration-test certification.

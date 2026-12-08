@@ -1,3 +1,21 @@
+# V2 external remediation verification —2026-12-08
+
+R3/R4 baseline22cf8fa; current local uncommitted fixes:258 backend PASS56.87s,
+29 frontend PASS, Ruff/pip check/TypeScript/build PASS. All228+14 prior regressions
+retained. Combined app coverage93.60%; per-file missing statements/arcs in
+[remediation evidence](V2_EXTERNAL_REMEDIATION_EVIDENCE.json). Fake transports
+cover second-send denial/cache usage/invalid keys and lazy primary/legacy aliases.
+Fresh39 UI groups PASS (23 v2 including cross-tab/reload/missed broadcast +16
+legacy),0 JS exceptions/Live; owned test listeners stopped. Initial harness-only
+notification expectation corrected and full v2 rerun PASS, no hidden app fix.
+One reviewer/two remediation rounds:Round1 FAIL reload-gap P2, pin fix/regressions,
+Round2 PASS. No new hosted run or actual Claude verification. See
+[remediation report](V2_EXTERNAL_REMEDIATION_REPORT.md).
+Gate: **V2.0 Remediation Git Approval Gate**.
+
+---
+## Historical pre-remediation evidence
+
 # v2.0 final local verification — 2026-12-08
 
 **PASS for approved offline scope; stop at V2.0 Final Implementation Review Gate.**

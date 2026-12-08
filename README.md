@@ -14,6 +14,10 @@ Review Gate**. Published v1.0.0 remains the accepted Offline MVP archived below.
 - Argon2id, short JWTs checked against DB sessions/current roles, rotating hashed
   refresh tokens, CSRF/Origin checks and persisted login throttles. Browser access
   tokens stay in memory, never localStorage/sessionStorage/URLs.
+- Cross-tab login/logout and mismatching refresh require explicit login. A
+  nonsecret per-tab canonical user ID/sign-in barrier pins reload identity;
+  no token, password or email is stored. Same-account reload/new-tab restoration
+  remains supported.
 - Haiku-only ClaudeClassifier with strict schema, timeout, one-attempt guard and
   durable Owner grants/cost reservations/idempotency. **Mock default; no Live call
   or real provider-key lookup during implementation.**
@@ -98,10 +102,15 @@ provider/budget tests use synthetic DBs/fake transports. Current implementation,
 test/security reports and handoff record actual results, missed branches and
 review fixes. No v2 hosted-CI or real Claude auth/accuracy claim before verification.
 
-Local result: **228 backend +14 frontend tests PASS**, Ruff/typecheck/build PASS;
-coverage combined93.00%, statements95.28%, branches80.94%. Actual Chrome smoke:
-16 v2 +16 legacy groups PASS, no JavaScript exceptions or Live requests.
-Independent review Round2 PASS after fixing two P2 findings.
+Current R3/R4 remediation: **258 backend +29 frontend tests PASS**, retaining
+the reviewed228/14 baseline; Ruff/typecheck/build PASS. Coverage combined93.60%,
+statements95.72%, branches82.52%. Fresh Chrome smoke:23 v2 +16 legacy groups PASS,
+no JavaScript exceptions or Live requests. Remediation review Round2 PASS after
+fixing the reload/listener-gap variant with a per-tab canonical identity pin.
+These fixes remain local/unpublished pending Remediation Git Approval; hosted
+CI at22cf8fa verifies the historical228/14 baseline. Current evidence:
+[remediation report](docs/V2_EXTERNAL_REMEDIATION_REPORT.md),
+[test/security evidence](docs/V2_EXTERNAL_REMEDIATION_EVIDENCE.json).
 [Implementation report](docs/V2_IMPLEMENTATION_REPORT.md),
 [test evidence and uncovered branches](docs/V2_TEST_EVIDENCE.json),
 [security audit](docs/V2_SECURITY_AUDIT.md),
@@ -114,6 +123,13 @@ Design: [scope](docs/v2/V2_0_SCOPE.md), [architecture](docs/v2/ARCHITECTURE.md),
 Owner approval and bounded quota; it has not been executed. Gemini stays unchanged
 in v1; v2 Gemini admission fails closed pending billing verification. No paid
 fallback. Budget env variables are not enforcement or a vendor invoice guarantee.
+
+R4 credential compatibility: `ANTHROPIC_API_KEY` is primary, `CLAUDE_API_KEY` a
+legacy alias; equal dual values accepted, conflicting nonempty values rejected
+without values in errors. Resolution stays lazy after provider/budget approval.
+Other historical `CLAUDE_*` tuning/budget variables do not override fixed security
+constraints; see [remediation/configuration report](docs/V2_EXTERNAL_REMEDIATION_REPORT.md).
+Do not read/edit Owner env or reenter the key for offline development/tests.
 
 Single-node portfolio MVP; no production hosting, MFA/email verification/recovery
 or penetration-test claim. No Owner database migration/import has been performed.

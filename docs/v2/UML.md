@@ -55,6 +55,7 @@ sequenceDiagram
   UI->>A: JSON credentials + exact Origin
   A->>DB: IP-first throttle; Argon2 verify; session + refresh digest
   A-->>UI: In-memory access JWT + refresh/CSRF cookies
+  Note over UI: Explicit login pins per-tab canonical user ID; notify peers
   UI->>A: Refresh with cookie + CSRF header + Origin
   A->>DB: Atomic consume and rotate
   alt replay
@@ -62,11 +63,14 @@ sequenceDiagram
     A-->>UI: 401 and clear cookies
   else valid
     A-->>UI: New access and rotated cookies
+    UI->>UI: Match active/saved per-tab ID before accept
+    Note over UI: Mismatch clears and requires explicit login; no pending retry
   end
   UI->>A: Logout
   A->>DB: Revoke session family
   A-->>UI: 204 and clear cookies
   Note over UI: Session epoch fences late responses; private views unmount
+  Note over UI: Reload pin catches missed broadcasts; no token/email in storage
 ```
 
 ```mermaid
