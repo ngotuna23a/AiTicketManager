@@ -1,5 +1,18 @@
 # AI Customer Support System - v2.2.0
 
+**Hosted Mock demo:** [https://support-web-production-f3d185f1.up.railway.app](https://support-web-production-f3d185f1.up.railway.app)
+[Railway deployment evidence / Owner guide](docs/RAILWAY_DEPLOYMENT.md).
+Separate deployment branch `deploy/railway-v2.2` (v2.2.0 baseline unchanged).
+Runs on Railway without a local server/laptop; availability depends on Trial
+credit/plan and auto-sleep may cause a cold start. Use synthetic data only.
+Public visitors can register CUSTOMER accounts; privileged demo credentials
+are private and never published. HTTP/API Customer/Staff/Admin workflows,
+HTTPS cookies, direct routes, real restart and redeploy persistence PASS.
+Browser UI smoke and production readiness remain NOT VERIFIED. Live requests0.
+Deployment verification:374 backend +44 frontend tests PASS (all410 release
+regressions retained +8 deployment tests); combined backend coverage93.46%
+including the new startup wrapper. Released core metrics below remain410/94.68%.
+
 **v2.2.0 - Complete Portfolio MVP** | React / TypeScript / Vite / FastAPI / SQLAlchemy / SQLite
 
 All approved Core Modules are complete: Authentication/RBAC, Customer Portal,
@@ -280,7 +293,7 @@ are distributed in the release.
 - Claude Live authentication/output/usage/persistence/geography and actual invoice:
   **NOT VERIFIED**,0 requests. No key/adapter defect was established. Prior Live
   authorization is revoked; future verification needs separate Owner approval.
-- **Production readiness NOT VERIFIED**: no hosted deployment, TLS/proxy operations,
+- **Production readiness NOT VERIFIED**: no formal production audit, TLS/proxy operations,
   formal penetration/load/WCAG certification, MFA, email verification or recovery.
 - SQLite single-node limits, refresh-race re-login and token/throttle maintenance
   remain operational concerns. App caps are local controls; Mock needs human review.
@@ -293,4 +306,5 @@ are distributed in the release.
   scope. Account changes preserve historical assignment references; ADMIN can reassign.
 
 MIT licensed. See [LICENSE](LICENSE). Functional development is complete.
-This release includes no deployment, additional modules or Live verification.
+The v2.2.0 release added no deployment or further modules. The separate Railway
+deployment branch provides the hosted Mock demo above; Live remains unverified.

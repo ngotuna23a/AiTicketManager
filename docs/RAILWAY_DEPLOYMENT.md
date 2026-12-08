@@ -1,3 +1,151 @@
+# Railway deployment - verified hosted Mock demo
+
+**PASS within public HTTP/API scope. STOP AT DEPLOYMENT COMPLETED - OWNER REVIEW GATE.**
+
+- Website: [https://support-web-production-f3d185f1.up.railway.app](https://support-web-production-f3d185f1.up.railway.app)
+- Railway project: [https://railway.com/project/5539c040-1454-48fc-95f1-c9712296c4b1](https://railway.com/project/5539c040-1454-48fc-95f1-c9712296c4b1)
+- Active deployment: `de717190-1e68-4e46-95fd-2c9cf8dddc07`; status SUCCESS.
+- Code branch: deploy/railway-v2.2; runtime source commit
+  `9d9de2022f3b20bb62512972fc5ce97fb9b376ed`, based on released
+  `4e19953fac70d77467c370c85348b7a636d737bf`. Remote runtime source SHA256 matches
+  the allowlisted Git export. Later documentation commits do not change the image.
+
+One Railway Docker service serves React build + FastAPI on the same HTTPS domain.
+Website operation does not require the laptop or local servers. Trial expiry,
+credit exhaustion or platform outages can still stop it; no permanent uptime SLA.
+No main merge, release/tag change, paid upgrade or new Core Module.
+
+## Acceptance results
+
+| Acceptance | Status | Evidence |
+|---|---|---|
+| Remote Docker build and HTTP healthcheck | PASS | Railway SUCCESS; healthcheck / |
+| Public HTML/assets and direct routes | PASS | HTTPS200; same-origin JS; login/customer/staff/admin fallback pages |
+| CUSTOMER register/login/create/track | PASS | Synthetic public API requests |
+| Ticket ownership / IDOR | PASS | Other CUSTOMER foreign Ticket404; admin/dashboard403 |
+| STAFF claim/classify/reply | PASS | Unassigned process403, claim succeeds; structured MOCK source/time; status preserved; reply visible to owner |
+| ADMIN assignment/accounts | PASS | Unassign/assign, list/filter/create STAFF, role/state changes |
+| Account security | PASS | Last active ADMIN409; old access/refresh401; inactive login denied; reactivation does not restore sessions |
+| Human review | PASS | Priority manually changed to LOW; source MOCK retained |
+| SQLite/API consistency | PASS | Synthetic Ticket/message metadata matches readonly SQLite probe |
+| Restart persistence | PASS | Process replacement verified; Ticket/message/JWT session preserved |
+| Redeploy persistence | PASS | New runtime/image redeploy, same Volume records retained |
+| Live disabled | PASS | Forced Mock, forbidden provider resolver;0 paid operations/0 Live grants |
+| Private material | PASS in scope | New remote-generated JWT/passwords;mode0600;private paths404;known-pattern log scan PASS |
+| Prior regression retention | PASS | All366 original backend IDs +44 original frontend tests;8 new backend deployment tests |
+| Deployment tests/lint/build | PASS |374 backend +44 frontend;Ruff,TypeScript,build;remote Docker build |
+| Browser UI interactions/visual/accessibility | NOT VERIFIED | Known Windows sandbox blocker;not investigated or newly claimed |
+| Production readiness / steady monthly cost | NOT VERIFIED | Small hosted demo,not production certification or stable cost forecast |
+| Workspace usage limits | NOT AVAILABLE | Railway rejects Trial limits without active subscription;no upgrade/limit claimed |
+
+## Tests / coverage / resolved preparation issues
+
+Full374 backend tests PASS207.06s;44 frontend tests PASS. Original366 backend
+(classname,name) pairs retained, all44 previous frontend cases retained. Combined
+backend coverage93.46% including93 new deployment-wrapper statements; baseline
+core release coverage94.68% remains historical. Runtime wrapper68.80% unit
+coverage; startup/operator CLI branches have gaps, supplemented by actual Railway
+build/startup/private credential retrieval/restart/redeploy checks. Coverage does
+not include frontend or count remote smoke as unit coverage.
+
+Resolved local issues: SSR Node tests initially had no window; guarded browser
+origin access and retained44 tests. A naive bundle substring check mistook the
+SSR fallback localhost string for the browser API origin; compiled expression
+uses window.location.origin in a browser. Railway rejected dotted healthcheck
+/openapi.json; existing SPA / with explicit HTTP healthcheck succeeded. CLI did
+not discover an explicit SSH key outside ~/.ssh; registered the Owner-approved
+new public key via verified GraphQL API and used isolated native OpenSSH. No
+existing SSH key/config was read/changed. No sandbox investigation or dependency
+installation. Local Docker daemon unavailable; remote Docker build PASS.
+
+## Local verification incident
+
+One unstaged backend-wide Git diff included Owner .env.example once in a local
+subprocess/Python buffer. Its contents were not printed,stored,staged,committed
+or uploaded;no private file was modified. Owner was notified. The failed guard
+was replaced with narrow source paths and explicit template exclusion. Real
+.env/provider keys and Owner databases were not read. No content is retained
+in this report.
+
+## Cost / capacity
+
+Trial remains unchanged. One replica,0.5GB RAM/0.5vCPU ceiling,500MB Volume,
+auto-sleep enabled. Shared credit also funds tuna-shop-demo. Current new-project
+usage snapshot approximately$0.00051347;billing may lag.
+The brief load-test snapshot reached about214MB RAM. At Railway's documented
+$10/GB-month container memory rate,0.214GB kept awake all month is about$2.14
+for RAM alone, plus CPU, egress and used Volume. This is an illustrative component
+estimate, not a measured monthly bill or a total cap. Auto-sleep changes usage;
+actual steady-state projection needs a longer observation period. Resource
+ceilings do not enforce a dollar ceiling. No card/subscription purchase.
+
+Usage limit attempts were rejected (alerts minimum$5;then active subscription
+required). No workspace hard/soft limit was installed or modified, and the old
+project's limits/services are unchanged. Trial credits/expiry apply. Owner must
+review Railway Usage before relying on this CV link long-term. No automatic
+upgrade or budget expansion is authorized.
+
+## Private ADMIN/STAFF access
+
+Owner explicitly approved one new SSH key for Railway. Private key is only at
+`artifacts/railway-deploy-20261208/railway-demo-ed25519`, Git ignored and Windows
+ACL restricted to the current Owner account. It was never uploaded; only its
+public key was registered. No password/JWT/provider key is in Git, logs, reports
+or this guide. Preserve this private key securely; losing it requires registering
+another Owner-authorized key. Do not share privileged demo accounts publicly.
+
+From D:\AI-Ticket-Management, run privately (not in a recorded/shared terminal):
+
+```powershell
+& 'C:\Windows\System32\OpenSSH\ssh.exe' -F NUL `
+  -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none `
+  -o StrictHostKeyChecking=accept-new `
+  -o UserKnownHostsFile=./artifacts/railway-deploy-20261208/railway-known-hosts `
+  -o GlobalKnownHostsFile=NUL `
+  -i ./artifacts/railway-deploy-20261208/railway-demo-ed25519 `
+  f002cd30-7b60-40bc-86f5-92401eefd67d@ssh.railway.com `
+  'cd /app/backend && python -m app.railway_runtime credentials'
+```
+
+This verified operator command displays generated demo ADMIN/STAFF access only;
+never JWT/provider keys. Output stays private: do not paste in chat/README/logs.
+The bootstrap file holds initial credentials and is not an account reset tool.
+Account deactivation/role changes remain authoritative;no automatic reset.
+
+## Restart / redeploy / pause
+
+Use Railway project -> support-web -> Deployments/Settings, or explicit CLI:
+
+```powershell
+railway restart --project 5539c040-1454-48fc-95f1-c9712296c4b1 --service support-web --environment production --yes
+railway redeploy --project 5539c040-1454-48fc-95f1-c9712296c4b1 --service support-web --environment production --yes
+```
+
+To pause safely, open this exact Railway project URL above -> support-web ->
+Deployments -> select the active deployment -> Remove. This stops the running
+service; keep the Volume. Confirm the project/service name before acting. No
+pause or volume deletion was performed during this delivery. Restart/redeploy
+preserve /data and secrets;never delete the Volume to pause. Redeploy availability
+is subject to Railway image retention;future source uploads must use the same
+sanitized allowlist/ignore rules. No automatic GitHub main deployment is configured;
+this deployment uses a reviewed CLI Git-export snapshot from the deployment branch.
+
+## Manual browser checks still required
+
+1. Open the public URL on desktop/mobile;register a fake CUSTOMER and create/track
+   a Ticket. Refresh and open its direct URL.
+2. Owner privately logs in as STAFF:claim,Mock classify,review labels and reply.
+3. Owner logs in as ADMIN:assign/unassign,open Accounts,create a synthetic STAFF,
+   change role/active state and observe sign-in requirements. Keep one active ADMIN.
+4. Confirm forms,toasts,loading/errors,keyboard/responsive layout visually.
+
+HTTP/API checks pass;these manual UI steps remain NOT VERIFIED. Public users
+must use fake data only. No provider calls or additional functional work follows.
+Machine-readable [evidence](RAILWAY_DEPLOYMENT_EVIDENCE.json) contains safe results.
+
+---
+## Historical pre-deployment design / pending-status snapshot
+
 # Railway deployment - v2.2.0
 
 Status: build/public HTTP verification pending. Branch deploy/railway-v2.2;
@@ -55,7 +203,7 @@ HTTP/API smoke will be used. No sandbox repair. Do not claim public success yet.
 In the linked project, an authorized Owner can run:
 
 ```powershell
-railway ssh --service support-web python -m app.railway_runtime credentials
+railway ssh --service support-web --identity-file ./artifacts/railway-deploy-20261208/railway-demo-ed25519 -- python -m app.railway_runtime credentials
 ```
 
 This explicit operator command displays only generated demo ADMIN/STAFF access,
