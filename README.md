@@ -126,6 +126,9 @@ the generated value in the process environment. This demo permits non-Secure
 cookies only on explicit loopback HTTP. The hosted Railway demo separately verifies HTTPS cookies and same-origin
 configuration; this is not production certification. These commands do **not** load `backend/.env`.
 Do not overwrite private configuration. [Public v2 template](backend/v2.env.example).
+[Frontend template](frontend/.env.example) documents public build settings only.
+[Legacy backend template](backend/.env.example) distinguishes v1 from optional v2
+Claude settings; unsupported tuning variables cannot override fixed safety limits.
 
 Start frontend in a second terminal from `frontend/`:
 

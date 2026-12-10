@@ -1,5 +1,16 @@
 # Current progress - 2026-12-10
 
+## Safe environment templates - 2026-12-10
+
+Owner approved updating and publishing backend/frontend example configuration.
+Legacy/v2 process settings are labeled; provider keys and JWT/grant placeholders
+remain empty. Mock/Live-disabled defaults retained; frontend now explicitly uses
+VITE_APP_VERSION=v2. Unsupported Claude tuning variables are comments, not knobs.
+Real .env files, Railway settings and databases are unchanged. Template/config
+validation and11 provider-configuration regressions PASS offline. Exact-HEAD
+hosted CI is recorded in the final publication receipt.
+
+
 **Portfolio Core Modules complete; Owner-approved documentation/screenshot publication.**
 No new functionality, source, schema or dependency changes in this update.
 
