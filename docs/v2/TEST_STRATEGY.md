@@ -1,3 +1,16 @@
+# Hosted UI verification update - 2026-12-10
+
+Seven current screenshots and8 focused read-only Customer/Staff checks PASS through
+existing headless Chrome/CDP, despite the native Windows browser-tool blocker.
+Login, ticket/conversation views, Dashboard reload, Staff Admin-route denial and
+logout verified;390px Customer view has no document overflow. Saved Mock results
+were viewed without classification or data writes. ADMIN, mutation workflows,
+full accessibility and production readiness were not reverified. Older statements
+below describe their dated implementation/release checkpoints.
+[Current screenshots](../screenshots/README.md) | [Test summary](../TEST_REPORT.md).
+
+---
+
 # V2.2 verification overlay
 
 Retain314 backend and36 frontend baseline case IDs. Add focused ADMIN-only,

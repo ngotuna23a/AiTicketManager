@@ -271,5 +271,182 @@
     "policy": "Owner confirmed CUSTOMER/STAFF public;ADMIN private",
     "blocked_admin_action": "Automatic approval review rejected public ADMIN creation/publication;not executed.",
     "readme_credentials_deliberately_public": true
+  },
+  "serverless_verification": {
+    "date": "2026-12-08",
+    "status": "PASS with Hard Usage Limit unavailable within Trial budget",
+    "existing_configuration_already_applied": true,
+    "configuration_changes": false,
+    "redeploy_required": false,
+    "deployment_id": "de717190-1e68-4e46-95fd-2c9cf8dddc07",
+    "before_status": "SLEEPING",
+    "after_status": "SUCCESS",
+    "sleep_applied_to_running_deployment": true,
+    "http_status": 200,
+    "wake_seconds": 8.141,
+    "wake_request_utc": "2026-12-08T16:42:25.854288+00:00",
+    "finite_acceptance_requests": 1,
+    "keepalive_created": false,
+    "replicas": 1,
+    "cpu_limit_vcpu": 0.5,
+    "memory_limit_bytes": 500000000,
+    "volume_mount": "/data",
+    "volume_size_mb": 500,
+    "periodic_network_polling_found": false,
+    "source_check_scope": "backend/app, frontend/src, .github/workflows; targeted scheduling/telemetry search and resource/session reads",
+    "ui_only_timer": "Toast dismissal timeout; no network request",
+    "cron_schedule": null,
+    "tracing_enabled": false,
+    "auto_instrumentation_enabled": false,
+    "healthcheck": "Existing deployment-start check retained; Railway documents no continuous health polling",
+    "cost_control": {
+      "plan": "Trial",
+      "hard_limit_set": false,
+      "documented_minimum_usd": 10,
+      "requested_free_credit_ceiling_usd": 5,
+      "reason": "Trial previously rejected usage limits without an active subscription; documented minimum exceeds free-credit ceiling.",
+      "billing_mutation_executed": false,
+      "automatic_review": "Proposed workspace-wide $5 mutation rejected for lack of explicit amount/scope approval; never executed. Later read-only documentation establishes no qualifying limit.",
+      "upgrade_or_payment_change": false,
+      "storage_may_accrue_charges_while_sleeping": true,
+      "zero_cost_guaranteed": false
+    },
+    "source_changed": false,
+    "tests_rerun": false,
+    "historical_regressions": "374 backend +44 frontend deployment verification; not rerun for configuration audit/docs",
+    "secrets_accessed": false,
+    "provider_requests": 0,
+    "sources": [
+      "https://docs.railway.com/deployments/serverless",
+      "https://docs.railway.com/pricing/cost-control",
+      "https://docs.railway.com/deployments/healthchecks"
+    ],
+    "limitations": [
+      "Cold start delay and possible first-request 502",
+      "No permanent availability guarantee after Trial/credit exhaustion",
+      "Browser UI not rerun",
+      "No newly configured Hard Usage Limit"
+    ]
+  },
+  "portfolio_ui_refresh": {
+    "date": "2026-12-10",
+    "public_url": "https://support-web-production-f3d185f1.up.railway.app",
+    "browser": "Existing Chrome headless via existing CDP helper",
+    "scope": "Read-only UI screenshots; login/logout only, no Ticket/account mutations or AI generation",
+    "screenshots": [
+      {
+        "file": "docs/screenshots/v2-2-hosted-login.png",
+        "width": 1440,
+        "height": 1000,
+        "sha256": "c49cd06539aa0acb6ed0d45d10fc2dd31af19eff8993379e488b3e80b931ef8b",
+        "source": "Actual hosted Railway UI; synthetic shared demo data"
+      },
+      {
+        "file": "docs/screenshots/v2-2-hosted-customer-tickets.png",
+        "width": 1425,
+        "height": 1015,
+        "sha256": "2dfc2ba6d581558d20da161d567d077a66fa5ba5d78c21f96b5e3c6d071826f2",
+        "source": "Actual hosted Railway UI; synthetic shared demo data"
+      },
+      {
+        "file": "docs/screenshots/v2-2-hosted-customer-conversation.png",
+        "width": 1425,
+        "height": 1532,
+        "sha256": "3e2cd4744db322cd678cfdcee1f1edd548930fa4830d8adb27a1e3b987b944b9",
+        "source": "Actual hosted Railway UI; synthetic shared demo data"
+      },
+      {
+        "file": "docs/screenshots/v2-2-hosted-customer-mobile.png",
+        "width": 390,
+        "height": 1320,
+        "sha256": "aab1e822dd438d44ec0e1d11ecf9541a2c3ab9df96a5b6a4a12ef63859fb48d4",
+        "source": "Actual hosted Railway UI; synthetic shared demo data"
+      },
+      {
+        "file": "docs/screenshots/v2-2-hosted-staff-queue.png",
+        "width": 1425,
+        "height": 1232,
+        "sha256": "8acffbe9223fec9c1434c489aec1583e2d58b644f784ff09491c44d632f54cd1",
+        "source": "Actual hosted Railway UI; synthetic shared demo data"
+      },
+      {
+        "file": "docs/screenshots/v2-2-hosted-staff-ticket.png",
+        "width": 1425,
+        "height": 1599,
+        "sha256": "54fb7e9a8135cc91824d44d26a62de8450b5cefb10402b49e29af73711beebac",
+        "source": "Actual hosted Railway UI; synthetic shared demo data"
+      },
+      {
+        "file": "docs/screenshots/v2-2-hosted-staff-dashboard.png",
+        "width": 1425,
+        "height": 1324,
+        "sha256": "46fd34e4197e269253ec161a5e506bbebf866960846ed17f047edbb7f477b551",
+        "source": "Actual hosted Railway UI; synthetic shared demo data"
+      }
+    ],
+    "checks": [
+      "CUSTOMER login and ticket list",
+      "CUSTOMER own ticket detail and conversation render",
+      "STAFF login and ticket list",
+      "STAFF assignment, saved Mock classification and conversation render; no Classify click",
+      "STAFF dashboard KPI and charts render",
+      "Dashboard reload/session restoration",
+      "STAFF admin route denied in UI",
+      "Sign out after each role"
+    ],
+    "owned_browser_cleanup": true,
+    "live_generation_requests": 0,
+    "mobile_no_document_overflow": true,
+    "javascript_exceptions": 0,
+    "status": "PASS",
+    "visually_inspected": true,
+    "source_runtime_sha": "9d9de2022f3b20bb62512972fc5ce97fb9b376ed",
+    "application_source_changes": false,
+    "full_regression_suite_rerun": false,
+    "not_verified": [
+      "ADMIN interaction/screenshots",
+      "Ticket/account write flows",
+      "Fresh persistence restart/redeploy",
+      "Comprehensive accessibility/load",
+      "Claude Live and production readiness"
+    ],
+    "owned_debug_listeners_closed": true
+  },
+  "documentation_cleanup": {
+    "date": "2026-12-10",
+    "status": "PASS",
+    "line_counts": {
+      "PROGRESS.md": {
+        "before": 1108,
+        "after": 37
+      },
+      "HANDOFF.md": {
+        "before": 1383,
+        "after": 56
+      },
+      "TEST_REPORT.md": {
+        "before": 396,
+        "after": 56
+      },
+      "README.md": {
+        "before": 332,
+        "after": 238
+      }
+    },
+    "archive_content_preserved": [
+      "PROGRESS.md",
+      "HANDOFF.md",
+      "TEST_REPORT.md"
+    ],
+    "archive_validation": "Pre-cleanup bytes exactly reconstruct after removing the archive header and reverting relative-link prefixes.",
+    "local_markdown_links": {
+      "files_checked": 12,
+      "missing": 0
+    },
+    "changed_docs_known_secret_pattern_scan": "PASS",
+    "source_or_dependency_changes": false,
+    "full_regression_suite_rerun": false,
+    "deleted_files": 0,
+    "git_publication": "Owner approved docs/image-only commit/push to main on2026-12-10; exact SHA and hosted CI are in final delivery receipt. No deployment source included."
   }
 }

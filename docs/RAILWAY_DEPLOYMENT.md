@@ -13,7 +13,55 @@
 One Railway Docker service serves React build + FastAPI on the same HTTPS domain.
 Website operation does not require the laptop or local servers. Trial expiry,
 credit exhaustion or platform outages can still stop it; no permanent uptime SLA.
-No main merge, release/tag change, paid upgrade or new Core Module.
+Deployment source remains separate from main; public demo documentation was
+merged via PR #5 on2026-12-10. No release/tag change, paid upgrade or new Core Module.
+
+## Current screenshot / browser pass - 2026-12-10
+
+Seven actual hosted screenshots are now available in the [inventory](screenshots/README.md).
+Eight focused read-only Customer/Staff browser checks PASS with0 JS exceptions,
+390px without document overflow; Dashboard reload and Staff Admin-route denial
+verified. Existing Chrome headless/CDP succeeded after the native browser tool
+failed at sandbox initialization; no sandbox/dependency/source change.
+No ADMIN interaction, Ticket/account mutation, classification click or persistence
+restart was rerun. Existing acceptance-table Browser NOT VERIFIED entries below
+refer to the broader interaction/visual/accessibility suite, not this focused pass.
+Historical screenshots/test reports remain labeled; both demo roles signed out,
+owned headless processes stopped. Evidence: portfolio_ui_refresh in the JSON.
+
+## Serverless and resource verification - 2026-12-08
+
+**PASS:** existing Serverless was applied to the actual deployment, not only the
+service setting. Control-plane metadata showed SLEEPING; one finite public HTTPS
+acceptance request returned React HTML with HTTP 200 in 8.141 seconds, after which
+the same deployment was SUCCESS. No redeploy or configuration mutation was needed.
+One replica, 0.5 vCPU / 500,000,000-byte RAM cap; persistent 500 MB Volume at /data
+remains attached. This task did not access credentials or modify database records.
+
+No periodic network polling/keep-alive was found in the targeted application and
+workflow review; the toast timer only dismisses UI. No cron, tracing or automatic
+instrumentation is enabled. No uptime monitor or keep-alive was created. Existing
+startup healthcheck / is retained: Railway documents that it does not continuously
+poll after deployment. Future external visits/monitors can keep a service awake.
+
+**Hard Usage Limit NOT AVAILABLE within the approved free-credit budget:** current
+Trial previously rejected limits without an active subscription, and Railway now
+documents a $10 minimum, above the $5 credit ceiling. The proposed workspace-wide
+$5 mutation was rejected by automatic approval review before execution because
+explicit amount/scope approval was required. No limit was changed. Read-only
+research then established that no qualifying limit can be set; no larger limit,
+upgrade, payment method or subscription was added. A workspace limit would affect
+both projects. Serverless reduces idle compute use but does not guarantee zero
+cost: persistent storage can still accrue usage, and credit/Trial expiry can stop
+the demo. The first visit may be slow or receive a cold-start 502.
+
+Sources: [Serverless](https://docs.railway.com/deployments/serverless),
+[Cost control](https://docs.railway.com/pricing/cost-control),
+[Startup healthchecks](https://docs.railway.com/deployments/healthchecks).
+Evidence: serverless_verification in RAILWAY_DEPLOYMENT_EVIDENCE.json.
+This task changed documentation only; historical automated test results were not
+rerun. Browser UI and stable monthly cost remain NOT VERIFIED. No main merge,
+commit/push, provider request, Owner configuration change or new service.
 
 ## Current public demo access policy
 
